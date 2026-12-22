@@ -1,72 +1,74 @@
-# 첫 화면과 1부의 라이선스 그림 내용입니다. 여기만 고치면 그림이 바뀝니다.
-# shared: 두 라이선스에 모두 있는 제품 / items: 이 라이선스에만 있는 것 / docs: SPD에는 없고 제품 문서에 있는 것
+# 1부의 라이선스 그림과 설명입니다. 여기만 고치면 그림과 설명이 함께 바뀝니다.
+# items: 포함된 것 / shared: 다른 라이선스에도 같은 제품이 있는 것 / inner: 안에 다시 묶음이 있는 것 / docs: 라이선스 원문에는 없고 제품 문서에만 있는 것
+# text: 라이선스 설명 / detail: 안에 든 것이 하는 일
 - family: Tanzu
-  name: Platform
-  link: /part1/tanzu-platform/
-  about: 앱을 올리고 실행하는 플랫폼
-  unit: 1개 = 6유닛
-  basis: 앱과 서비스 인스턴스 개수
-  items:
-    - { name: Core Services, note: Platform 안에서만 }
-    - { name: Data Services, note: Platform 안에서만 }
-    - { name: Image Services, note: Platform 안에서만 }
-    - { name: Spring Services, note: Platform 안에서만 }
-    - { name: AI-ready data foundations, note: 1코어 = 6유닛 }
-    - { name: TKGi, note: 1코어 = 1유닛 }
-  docs: Tanzu Hub
-- family: Tanzu
-  name: Data Intelligence
-  link: /part1/tanzu-data-intelligence/
-  about: 데이터 제품 묶음
-  unit: 제품마다 다름
-  basis: 코어를 유닛으로 환산
-  side: left
-  shared:
-    - { name: Postgres, note: 3코어 = 1유닛 }
-    - { name: MySQL, note: 3코어 = 1유닛 }
-    - { name: Valkey, note: 3코어 = 1유닛 }
-    - { name: RabbitMQ, note: 1코어 = 1유닛 }
-    - { name: Data Services Manager, note: 3코어 = 1유닛 }
-  items:
-    - { name: Greenplum, note: 1코어 = 5유닛 }
-    - { name: GemFire, note: 1코어 = 5유닛 }
-    - { name: Data Flow, note: 2코어 = 1유닛 }
-    - { name: Data Lake, note: 3코어 = 1유닛 }
+  licenses:
+    - name: Tanzu Platform
+      id: tanzu-platform
+      about: 앱을 올리고 실행하는 플랫폼
+      inner:
+        - name: Tanzu Platform 위에서만 사용
+          items: [Core Services, Data Services, Image Services, Spring Services]
+      items: [AI-ready data foundations, TKGi]
+      docs: [Tanzu Hub]
+      text: 개발자는 앱을 올려 실행하고, 운영자는 그 실행 환경을 관리하는 플랫폼입니다. 앱이 쓰는 데이터베이스와 메시지 큐도 이 안에서 만들어 앱에 붙입니다.
+      detail:
+        - [Data Services, "앱에 붙여 쓰는 데이터 서비스입니다. 2026년 4월 원문에는 Postgres, MySQL, Valkey, RabbitMQ, Kafka가 적혀 있었지만, 10월 원문에는 제품 목록이 없습니다."]
+        - [Spring Services, "Spring 앱이 함께 쓰는 서비스입니다. 제품 문서에는 설정 서버와 서비스 등록소가 나옵니다."]
+        - ["Core Services, Image Services", "라이선스 원문에 이름만 있고 세부 목록은 없습니다."]
+        - [AI-ready data foundations, "AI에 쓸 데이터 기반입니다. Greenplum과 GemFire를 이 용도로만 쓸 수 있습니다."]
+        - [TKGi, "쿠버네티스 클러스터를 만들고 운영합니다. 정식 이름은 Tanzu Kubernetes Grid integrated입니다."]
+        - [Tanzu Hub, "Tanzu Platform의 대표 관리 화면입니다. 앱과 실행 환경의 상태, 알려진 취약점을 한곳에서 봅니다."]
+    - name: Tanzu Data Intelligence
+      id: tanzu-data-intelligence
+      about: 데이터 제품 묶음
+      shared: [Postgres, MySQL, Valkey, RabbitMQ, Data Services Manager]
+      items: [Greenplum, GemFire, Data Flow, Data Lake]
+      text: 대용량 분석부터 캐시와 메시지 큐까지 데이터 제품 아홉 가지를 묶었습니다. Tanzu Platform 없이 가상 머신이나 쿠버네티스에 설치하며, 설치할 수 있는 곳은 제품마다 다릅니다. 예전 이름은 Tanzu Data Suite입니다.
+      detail:
+        - [Greenplum, "여러 서버를 하나의 데이터베이스처럼 묶어 대용량 데이터를 분석합니다."]
+        - [GemFire, "데이터를 메모리에 두고 여러 서버에 나눠, 빠르게 읽고 씁니다."]
+        - [Data Flow, "실시간 데이터를 받아 처리하고 보냅니다. Apache Kafka 기반입니다."]
+        - [Data Lake, "형태가 다양한 데이터를 대량으로 쌓아 두는 HDFS 저장소입니다."]
+        - ["Postgres, MySQL", "업무 데이터를 저장하는 관계형 데이터베이스입니다."]
+        - [Valkey, "메모리에서 동작하는 키-값 저장소입니다. 캐시와 로그인 세션에 많이 씁니다."]
+        - [RabbitMQ, "앱과 앱 사이에서 메시지를 받아 전달합니다."]
+        - [Data Services Manager, "vSphere에서 데이터베이스 생성, 백업, 패치를 자동으로 처리합니다."]
 - family: TrueSource
-  name: Data Services
-  link: /part1/truesource-data-services/
-  about: 데이터 엔진 4종과 관리 도구
-  unit: 클러스터 전체 코어
-  basis: 프로세서당 최소 16코어
-  side: right
-  shared:
-    - { name: Postgres }
-    - { name: MySQL }
-    - { name: Valkey }
-    - { name: RabbitMQ }
-    - { name: Data Services Manager }
-- family: TrueSource
-  name: Spring Enterprise
-  link: /part1/truesource-spring-enterprise/
-  about: Spring 상용 지원
-  unit: 1코어 = 1유닛
-  basis: Spring 앱을 실행하는 코어
-  items:
-    - { name: Spring 저장소와 지원 }
-    - { name: Application Advisor }
-    - { name: Tanzu Spring SDK }
-    - { name: "OpenJDK, Tomcat, tc Server" }
-    - { name: Tanzu Build Service, note: 만든 이미지를 실행하는 코어도 셈 }
-  docs: TrueSource Hub
-- family: TrueSource
-  name: Trusted Artifacts
-  link: /part1/truesource-trusted-artifacts/
-  about: 검증된 라이브러리와 이미지
-  unit: 1코어 = 1유닛
-  basis: 앱과 이미지를 실행하는 코어
-  items:
-    - { name: Java 라이브러리 }
-    - { name: Python 라이브러리 }
-    - { name: Node.js 라이브러리 }
-    - { name: 보안 이미지 }
-    - { name: Helm 차트 }
+  licenses:
+    - name: TrueSource Data Services
+      id: truesource-data-services
+      about: 데이터 엔진과 관리 도구
+      shared: [Postgres, MySQL, Valkey, RabbitMQ, Data Services Manager]
+      text: 많이 쓰는 오픈소스 데이터 엔진 네 가지와 관리 도구를 묶었습니다. 물리 서버, 가상 머신, 컨테이너, 쿠버네티스에서 쓸 수 있고, 네 엔진은 오픈소스판도 지원합니다.
+      detail:
+        - ["Postgres, MySQL", "업무 데이터를 저장하는 관계형 데이터베이스입니다."]
+        - [Valkey, "캐시와 로그인 세션에 많이 쓰는 메모리 저장소입니다."]
+        - [RabbitMQ, "앱과 앱 사이에서 메시지를 받아 전달합니다."]
+        - [Data Services Manager, "Postgres와 MySQL의 생성, 확장, 패치, 백업과 복구를 자동으로 처리합니다."]
+    - name: TrueSource Spring Enterprise
+      id: truesource-spring-enterprise
+      about: Spring 상용 지원
+      inner:
+        - name: Tanzu Spring
+          items: [Spring 저장소, Application Advisor, Tanzu Spring SDK, "Spring Boot, Cloud 확장", "OpenJDK, Tomcat, tc Server"]
+      items: [Tanzu Build Service]
+      docs: [TrueSource Hub]
+      text: Spring으로 만든 앱을 위한 기술 지원 구독입니다. 무료 지원이 끝난 Spring 버전도 보안 패치를 계속 받을 수 있어, 업그레이드 시기를 직접 정할 수 있습니다. 예전 이름은 Tanzu Spring Essentials입니다.
+      detail:
+        - [Spring 저장소, "무료 지원이 끝난 버전의 패치와 Spring Boot가 함께 쓰는 라이브러리를 내려받습니다."]
+        - [Application Advisor, "Git 저장소의 앱을 분석해 Spring 버전을 단계별로 올리고, 코드 변경 요청을 만듭니다."]
+        - [Tanzu Spring SDK, "보안 기준 적용과 감사 정보 같은 기능을 앱에 더하는 라이브러리입니다."]
+        - ["Spring Boot, Cloud 확장", "API 게이트웨이처럼 Spring으로 만든 구성 요소의 기업용 버전입니다."]
+        - ["OpenJDK, Tomcat, tc Server", "Java 앱을 실행하는 환경입니다."]
+        - [Tanzu Build Service, "소스 코드로 컨테이너 이미지를 만듭니다."]
+        - [TrueSource Hub, "Tanzu Hub에서 Spring 앱 관리에 필요한 부분만 설치하는 버전입니다."]
+    - name: TrueSource Trusted Artifacts
+      id: truesource-trusted-artifacts
+      about: 검증된 라이브러리와 이미지
+      items: [Java 라이브러리, Python 라이브러리, Node.js 라이브러리, 보안 이미지, Helm 차트]
+      text: 어떤 소스로 어떻게 만들었는지 확인할 수 있게 빌드한 오픈소스 모음입니다. 인터넷의 공개 저장소 대신 여기서 라이브러리와 이미지를 받아 씁니다.
+      detail:
+        - ["Java, Python, Node.js 라이브러리", "소스에서 직접 빌드해 서명하고, 빌드 기록과 구성 목록을 함께 제공합니다."]
+        - [보안 이미지, "알려진 취약점을 거의 없앤 컨테이너 이미지입니다."]
+        - [Helm 차트, "오픈소스 앱을 쿠버네티스에 설치하는 묶음입니다."]

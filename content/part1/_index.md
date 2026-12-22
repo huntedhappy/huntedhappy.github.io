@@ -1,42 +1,43 @@
 ---
 title: "1부. Tanzu와 TrueSource 라이선스"
 linkTitle: "1부. Tanzu와 TrueSource 라이선스"
-description: "어떤 라이선스에 무엇이 들어 있고, 무엇을 기준으로 수량을 세는지 정리합니다."
+description: "어떤 라이선스에 무엇이 포함되어 있고, 각각 무슨 일을 하는지 정리했습니다."
 weight: 1
 part: 1
+cover: /images/covers/licenses.jpg
 toc: false
-cascade:
-  type: docs
+layout: wide
+aliases:
+  - /part1/tanzu-platform/
+  - /part1/tanzu-data-intelligence/
+  - /part1/truesource-spring-enterprise/
+  - /part1/truesource-trusted-artifacts/
+  - /part1/truesource-data-services/
+  - /part1/overlap/
+  - /part1/hub-editions/
+type: docs
 ---
 
-라이선스 원문은 **Tanzu 2개, TrueSource 3개**로 나뉩니다.
+라이선스마다 들어 있는 제품과 쓸 수 있는 곳이 다릅니다. 이름이 같은 제품도 어느 라이선스로 받았는지에 따라 조건이 달라집니다. 먼저 그림에서 무엇이 어디에 들어 있는지 보고, 아래에서 라이선스별 설명을 읽으면 됩니다.
 
 {{< license-map >}}
 
-## 먼저 알아 둘 세 가지
+{{< license-detail >}}
 
-1. **Tanzu Platform에 Tanzu Data Intelligence는 들어 있지 않습니다.** Platform의 Greenplum과 GemFire는 AI-ready data foundations 용도로만 쓸 수 있고, 다른 용도로 쓰려면 라이선스가 따로 필요합니다.
-2. **이름이 비슷해도 다른 권리입니다.** Tanzu Platform의 Data Services는 Platform 안에서만 쓸 수 있습니다. TrueSource Data Services는 물리 서버, 가상 머신, 쿠버네티스에서 씁니다.
-3. **세는 기준이 다릅니다.** Tanzu Platform은 주로 앱과 서비스 개수, 나머지는 코어로 셉니다.
+## 헷갈리기 쉬운 것
 
-## 필요한 것으로 찾기
-
-| 필요한 것 | 볼 라이선스 |
-| --- | --- |
-| 소스를 올려 앱을 빌드하고 실행하는 플랫폼 | [Tanzu Platform](/part1/tanzu-platform/) |
-| Greenplum, GemFire, Data Lake로 대용량 데이터 처리 | [Tanzu Data Intelligence](/part1/tanzu-data-intelligence/) |
-| 오래된 Spring 버전의 보안 패치와 업그레이드 | [TrueSource Spring Enterprise](/part1/truesource-spring-enterprise/) |
-| 검증된 라이브러리, 컨테이너 이미지, Helm 차트 | [TrueSource Trusted Artifacts](/part1/truesource-trusted-artifacts/) |
-| Platform 없이 Postgres, MySQL, Valkey, RabbitMQ 운영 | [TrueSource Data Services](/part1/truesource-data-services/) |
-
-## 세는 기준
-
-| 라이선스 | 기준 | 최소 수량 | 사용량 보고 |
-| --- | --- | --- | --- |
-| Tanzu Platform | 앱 또는 서비스 인스턴스 1개 = 6유닛 | 인스턴스 합계 100개 | 매월 말 이후 10일 안 |
-| Tanzu Data Intelligence | 코어를 제품별 비율로 환산 | 원문에 없음 | 요청 시 6개월마다 |
-| Spring Enterprise | 1코어 = 1유닛 | 원문에 없음 | 원문에 없음 |
-| Trusted Artifacts | 1코어 = 1유닛 | 원문에 없음 | 원문에 없음 |
-| TrueSource Data Services | 클러스터 전체 코어 | 프로세서당 16코어 | 요청 시 6개월마다 |
+- **같은 Postgres라도 쓰는 곳이 다릅니다.** Tanzu Platform에서 실행하는 앱에는 Tanzu Platform의 Data Services를 씁니다. Tanzu Platform 밖에서 쓰려면 Tanzu Data Intelligence나 TrueSource Data Services를 봅니다.
+- **Tanzu Platform에 Tanzu Data Intelligence는 포함되지 않습니다.** Tanzu Hub에도 Data Intelligence라는 메뉴가 있지만, 이 라이선스와는 다른 Tanzu Hub의 기능입니다.
+- **Greenplum, GemFire, Data Flow, Data Lake가 필요하면** TrueSource Data Services가 아니라 Tanzu Data Intelligence를 봅니다.
+- **Spring Boot가 함께 쓰는 라이브러리는 Spring Enterprise에 있습니다.** Trusted Artifacts의 Java 라이브러리에는 들어 있지 않습니다.
+## 출처
 
 {{< written-spd >}}
+
+- [Tanzu Platform, 2026-10-22](https://ftpdocs.broadcom.com/cadocs/0/VMware_Tanzu_Platform_Specific_Program_Documentation_2026_10_22.pdf)
+- [Tanzu Data Intelligence, 2026-05-22](https://ftpdocs.broadcom.com/cadocs/0/VMware_Tanzu_Data_Intelligence_Specific_Program_Documentation_2026_05_22.pdf)
+- [TrueSource Data Services, 2026-09-01](https://ftpdocs.broadcom.com/cadocs/0/TrueSource_Data_Services_Specific_Program_Documentation_2026_09_01.pdf)
+- [TrueSource Spring Enterprise, 2026-10-06](https://ftpdocs.broadcom.com/cadocs/0/TrueSource_Spring_Enterprise_Specific_Program_Documentation_2026_10_06.pdf)
+- [TrueSource Trusted Artifacts, 2026-09-18](https://ftpdocs.broadcom.com/cadocs/0/TrueSource_Trusted_Artifacts_Specific_Program_Documentation_2026_09_18.pdf)
+- 제품 설명: [Tanzu Platform 11.0](https://techdocs.broadcom.com/us/en/vmware-tanzu/platform/tanzu-platform/11-0/about-tnz-platform/index.html), [Tanzu Data Intelligence 11.0](https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-data-intelligence/11-0/tdi/index.html), [TrueSource Data Services](https://www.broadcom.com/products/software/truesource/data-services), [TrueSource Spring Enterprise](https://techdocs.broadcom.com/us/en/truesource-software/platform/truesource-spring-enterprise/commercial/tse/index.html), [TrueSource Trusted Artifacts](https://techdocs.broadcom.com/us/en/truesource-software/platform/truesource-trusted-artifacts/commercial/trusted-artifacts/index.html), [Data Services Manager](https://techdocs.broadcom.com/us/en/vmware-cis/dsm/data-services-manager/9-1/getting-started-with-vmware-data-services-manager.html)
+- [Tanzu Hub 설치 문서](https://techdocs.broadcom.com/us/en/vmware-tanzu/platform/tanzu-hub/11-0/tnz-hub/install-planning.html), [TrueSource Hub 기능 문서](https://techdocs.broadcom.com/us/en/truesource-software/platform/truesource-spring-enterprise/commercial/tse/hub-for-truesource-features-hub-for-truesource.html)

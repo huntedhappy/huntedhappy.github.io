@@ -11,12 +11,9 @@
     <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     <p class="sub">{{ .Description }}</p>
     {{- if eq .Params.part 1 }}
-    {{ partial "license-map.html" . }}
-    <ul class="links">
-      {{- range where .Pages.ByWeight "Weight" "ge" 6 }}
-      <li><a href="{{ .RelPermalink }}"><span class="t">{{ .LinkTitle }}</span><span class="d">{{ .Description }}</span></a></li>
-      {{- end }}
-    </ul>
+    <a class="card wide" href="{{ .RelPermalink }}"><span class="cv"><img src="{{ .Params.cover | relURL }}" alt=""></span>
+      <span class="tx"><span class="t">라이선스 포함 관계와 설명</span>
+      <span class="fam">{{ range hugo.Data.licenses }}<span class="d"><b>{{ .family }}</b>{{ range .licenses }}<span>{{ .name }}<small>{{ .about }}</small></span>{{ end }}</span>{{ end }}</span></span></a>
     {{- else }}
     <h3 class="mini">최근 글</h3>
     <div class="cards">{{ range first 8 .RegularPagesRecursive.ByDate.Reverse }}{{ partial "post-card.html" . }}{{ end }}</div>
