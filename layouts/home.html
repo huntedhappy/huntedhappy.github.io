@@ -1,0 +1,21 @@
+{{ define "main" }}
+<main id="content" class="toc-home">
+  <h1>{{ .Title }}</h1>
+  {{- range where .Site.Sections "Params.part" "!=" nil }}
+  <section class="part">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="sub">{{ .Description }}</p>
+    {{- $pages := .Pages.ByWeight }}
+    {{- if eq .Params.part 1 }}
+      {{ partial "license-map.html" . }}
+      {{- $pages = where $pages "Weight" "ge" 6 }}
+    {{- end }}
+    <ul class="links">
+      {{- range $pages }}
+      <li><a href="{{ .RelPermalink }}"><span class="t">{{ .LinkTitle }}</span><span class="d">{{ .Description }}</span></a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</main>
+{{ end }}

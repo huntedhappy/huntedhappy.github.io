@@ -1,0 +1,72 @@
+# 첫 화면과 1부의 라이선스 그림 내용입니다. 여기만 고치면 그림이 바뀝니다.
+# shared: 두 라이선스에 모두 있는 제품 / items: 이 라이선스에만 있는 것 / docs: SPD에는 없고 제품 문서에 있는 것
+- family: Tanzu
+  name: Platform
+  link: /part1/tanzu-platform/
+  about: 앱을 올리고 실행하는 플랫폼
+  unit: 1개 = 6유닛
+  basis: 앱과 서비스 인스턴스 개수
+  items:
+    - { name: Core Services, note: Platform 안에서만 }
+    - { name: Data Services, note: Platform 안에서만 }
+    - { name: Image Services, note: Platform 안에서만 }
+    - { name: Spring Services, note: Platform 안에서만 }
+    - { name: AI-ready data foundations, note: 1코어 = 6유닛 }
+    - { name: TKGi, note: 1코어 = 1유닛 }
+  docs: Tanzu Hub
+- family: Tanzu
+  name: Data Intelligence
+  link: /part1/tanzu-data-intelligence/
+  about: 데이터 제품 묶음
+  unit: 제품마다 다름
+  basis: 코어를 유닛으로 환산
+  side: left
+  shared:
+    - { name: Postgres, note: 3코어 = 1유닛 }
+    - { name: MySQL, note: 3코어 = 1유닛 }
+    - { name: Valkey, note: 3코어 = 1유닛 }
+    - { name: RabbitMQ, note: 1코어 = 1유닛 }
+    - { name: Data Services Manager, note: 3코어 = 1유닛 }
+  items:
+    - { name: Greenplum, note: 1코어 = 5유닛 }
+    - { name: GemFire, note: 1코어 = 5유닛 }
+    - { name: Data Flow, note: 2코어 = 1유닛 }
+    - { name: Data Lake, note: 3코어 = 1유닛 }
+- family: TrueSource
+  name: Data Services
+  link: /part1/truesource-data-services/
+  about: 데이터 엔진 4종과 관리 도구
+  unit: 클러스터 전체 코어
+  basis: 프로세서당 최소 16코어
+  side: right
+  shared:
+    - { name: Postgres }
+    - { name: MySQL }
+    - { name: Valkey }
+    - { name: RabbitMQ }
+    - { name: Data Services Manager }
+- family: TrueSource
+  name: Spring Enterprise
+  link: /part1/truesource-spring-enterprise/
+  about: Spring 상용 지원
+  unit: 1코어 = 1유닛
+  basis: Spring 앱을 실행하는 코어
+  items:
+    - { name: Spring 저장소와 지원 }
+    - { name: Application Advisor }
+    - { name: Tanzu Spring SDK }
+    - { name: "OpenJDK, Tomcat, tc Server" }
+    - { name: Tanzu Build Service, note: 만든 이미지를 실행하는 코어도 셈 }
+  docs: TrueSource Hub
+- family: TrueSource
+  name: Trusted Artifacts
+  link: /part1/truesource-trusted-artifacts/
+  about: 검증된 라이브러리와 이미지
+  unit: 1코어 = 1유닛
+  basis: 앱과 이미지를 실행하는 코어
+  items:
+    - { name: Java 라이브러리 }
+    - { name: Python 라이브러리 }
+    - { name: Node.js 라이브러리 }
+    - { name: 보안 이미지 }
+    - { name: Helm 차트 }

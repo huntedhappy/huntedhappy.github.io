@@ -1,0 +1,13 @@
+<div class="lic-wrap"><div class="lic">
+{{- range hugo.Data.licenses }}
+<section class="lic-col lic-{{ lower .family }}{{ with .side }} lic-{{ . }}{{ end }}">
+<a class="lic-head" href="{{ .link | relURL }}"><span class="fam">{{ .family }}</span><strong>{{ .name }}</strong><span class="about">{{ .about }}</span></a>
+<p class="lic-unit"><strong>{{ .unit }}</strong><span>{{ .basis }}</span></p>
+<div class="lic-body">
+{{- with .shared }}<div class="lic-shared"><ul>{{ range . }}<li>{{ .name }}{{ with .note }}<small>{{ . }}</small>{{ end }}</li>{{ end }}</ul></div>{{ end }}
+{{- with .items }}<ul class="lic-own">{{ range . }}<li>{{ .name }}{{ with .note }}<small>{{ . }}</small>{{ end }}</li>{{ end }}</ul>{{ end }}
+{{- with .docs }}<p class="lic-docs">{{ . }}*</p>{{ end }}
+</div></section>
+{{- end }}
+</div>
+<p class="lic-key"><span class="shared">두 라이선스에 모두 있는 제품. 계약은 따로입니다</span><span>* 라이선스 원문에는 없고 제품 문서에만 있습니다</span></p></div>

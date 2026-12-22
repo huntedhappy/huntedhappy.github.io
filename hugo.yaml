@@ -1,0 +1,63 @@
+baseURL: "https://huntedhappy.github.io/"
+title: "Dokyung's Tech Notes"
+theme: hextra
+enableRobotsTXT: true
+hasCJKLanguage: true
+defaultContentLanguage: ko
+languages:
+  ko:
+    label: 한국어
+    locale: ko-KR
+    weight: 1
+
+outputs:
+  home: [html, rss]
+  page: [html]
+  section: [html]
+
+taxonomies: {}
+
+markup:
+  highlight:
+    noClasses: false
+  goldmark:
+    renderer:
+      unsafe: true
+
+menu:
+  main:
+    - { identifier: part1, name: "1부 Tanzu 라이선스", pageRef: /part1, weight: 1 }
+    - { identifier: part2, name: "2부 인프라 기록", pageRef: /part2, weight: 2 }
+    - { identifier: about, name: 소개, pageRef: /about, weight: 3 }
+    - { name: Search, weight: 4, params: { type: search } }
+    - { name: GitHub, weight: 5, url: "https://github.com/huntedhappy", params: { icon: github } }
+
+params:
+  description: "Tanzu, TrueSource, 쿠버네티스, 네트워크를 직접 구성하며 남긴 기록"
+  navbar:
+    displayTitle: true
+    displayLogo: false
+    width: wide
+  page:
+    width: wide
+  theme:
+    default: system
+    displayToggle: true
+  footer:
+    displayCopyright: false
+    displayPoweredBy: false
+    width: wide
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch:
+      index: content
+      tokenize: full
+      js: lib/flexsearch.bundle.min.js
+  imageZoom:
+    enable: true
+    js: lib/medium-zoom.min.js
+  highlight:
+    copy: { enable: true, display: hover }
+  editURL:
+    enable: false

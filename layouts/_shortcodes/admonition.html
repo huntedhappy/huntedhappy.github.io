@@ -1,0 +1,6 @@
+{{- $type := .Get 0 | default "note" -}}
+{{- $title := .Get 1 | default "" -}}
+{{- $map := dict "tip" "tip" "info" "info" "note" "info" "example" "info" "warning" "warning" "danger" "danger" -}}
+<div class="adm adm-{{ index $map $type | default "info" }}">
+{{- with $title }}<p class="adm-title">{{ . | markdownify }}</p>{{ end -}}
+<div class="adm-body">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div></div>

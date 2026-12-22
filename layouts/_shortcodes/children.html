@@ -1,0 +1,1 @@
+<ul class="children">{{ range .Page.Pages.ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ with .Description }}<span>{{ . }}</span>{{ end }}</li>{{ end }}</ul>
