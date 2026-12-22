@@ -16,9 +16,9 @@ VMware에서 기본적으로 제공하는 이미지외에 별도로 Custom Image
 호환되는 OS버전은 아래와 같다.
 {{< figure src="/images/tanzu-custom-image/1-1.png" title="지원 하는 OS Version" >}}
 
-1.6 버전 Custom Image 생성 [<i class="fas fa-link"></i> 1.6 Custom-Image ](https://docs.vmware.com/en/VMware-Tanzu-Kubernetes-Grid/1.6/vmware-tanzu-kubernetes-grid-16/GUID-build-images-linux.html)
+1.6 버전 Custom Image 생성 [<i class="fas fa-link"></i> 1.6 Custom-Image ](https://web.archive.org/web/20221208153422/https://docs.vmware.com/en/VMware-Tanzu-Kubernetes-Grid/1.6/vmware-tanzu-kubernetes-grid-16/GUID-build-images-linux.html)
 
-2.1 버전 Custom Image 생성 [<i class="fas fa-link"></i> 2.1 Custom-Image ](https://docs.vmware.com/en/VMware-Tanzu-Kubernetes-Grid/2.1/tkg-deploy-mc-21/mgmt-byoi-linux.html#linux-tkr)
+2.1 버전 Custom Image 생성 [<i class="fas fa-link"></i> Custom-Image(현재 공개된 2.5 문서)](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-kubernetes-grid/2-5/tkg/mgmt-byoi-linux.html)
 
 TANZU 버전별 Sample Download [<i class="fas fa-link"></i> Sample Downloads ](https://developer.vmware.com/samples)
 

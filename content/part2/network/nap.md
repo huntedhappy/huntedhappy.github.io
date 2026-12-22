@@ -83,7 +83,7 @@ git checkout v1.11.3
 {{< figure src="/images/nap/1-7.png" title="git checkout" >}}
 
 라이센스 발급 30일 trial을 받을 수 있다. 가입 필요
-[:(far fa-file-archive fa-fw): NAP 발급 링크](https://www.nginx.com/free-trial-request-nginx-ingress-controller/)
+[NAP 발급 링크](https://www.nginx.com/free-trial-request-nginx-ingress-controller/)
 
 미리 Harbor에 ingress-nginx project 생성이 되어 있어야함
 
@@ -309,7 +309,7 @@ LOG를 좀 가시적이게 표현하기 위해 ELK를 구성
 
 ### 5.1. Elastic 연동
 logstach를 5144로 구성한 이유는 Logstach 구성시 514가 well-known 포트라 5144로 변경
-logstash yaml 파일, [:(far fa-file-archive fa-fw): logstash_test.yaml](logstash_test.yaml).
+logstash yaml 파일, [logstash_test.yaml](/files/logstash_test.yaml).
 
 {{< figure src="/images/nap/5-1.png" title="logstach 확인." >}}
 

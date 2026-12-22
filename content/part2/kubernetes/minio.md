@@ -50,7 +50,7 @@ Erasure Coding은 원본 데이터를 가져와서 데이터가 필요할 때 �
 
 {{< figure src="/images/minio/1-1.png" title="Decode / Encode" >}}
 
-자세한 설명은 링크를 걸어 두도록 하겠다. [<i class="fas fa-link"></i> Minio Erasure Coding](https://docs.min.io/minio/baremetal/concepts/erasure-coding.html)
+자세한 설명은 링크를 걸어 두도록 하겠다. [<i class="fas fa-link"></i> Minio Erasure Coding](https://web.archive.org/web/20220807173706/https://docs.min.io/minio/baremetal/concepts/erasure-coding.html)
 
 참고링크#1 [<i class="fas fa-link"></i> 참고링크#1](https://stonefly.com/blog/understanding-erasure-coding)
 

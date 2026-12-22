@@ -13,7 +13,7 @@ tags: ["vsan", "Erasure Coding RAID-5/RAID-6"]
 
 VSAN SDS(Software Defined Storage), ESXi 호스트의 로컬 스토리지 리소스를 가상화하고, 서비스 품질 요구 사항에 따라 분할하여 가상 시스템 및 애플리케이션에 할당 할 수 있는 스토리지 풀로 변환.
 
-[<i class="fas fa-link"></i> 참고 문헌](https://docs.vmware.com/kr/VMware-vSphere/7.0/com.vmware.vsphere.vsan-planning.doc/GUID-ACC10393-47F6-4C5A-85FC-88051C1806A0.html)
+[<i class="fas fa-link"></i> 참고 문헌](https://web.archive.org/web/20241218000924/https://docs.vmware.com/kr/VMware-vSphere/7.0/com.vmware.vsphere.vsan-planning.doc/GUID-ACC10393-47F6-4C5A-85FC-88051C1806A0.html)
 
 
 ## 2. VSAN Erasure Coding RAID-5 및 RAID-6
@@ -68,7 +68,7 @@ Reed-Solomon 알고리즘에 기반 한다. (알고리즘의 따라 계산 하�
 RAID-5/RAID-6의 경우 vSAN에서 Streched Storage에는 지원 하지 않음, 또한 All-Flash 구성으로 제공해야함. 
 
 #### VSAN Hardware CALCULATE
-> [<i class="fas fa-link"></i> VSAN Hardware CALCULATE](https://vsan.virtualappliances.eu/)
+> [<i class="fas fa-link"></i> VSAN Hardware CALCULATE](https://web.archive.org/web/20250302201334/https://vsan.virtualappliances.eu/)
 
 [<i class="fas fa-link"></i> 참고 문헌](https://cormachogan.com/2016/02/15/vsan-6-2-part-2-raid-5-and-raid-6-configurations/)
 

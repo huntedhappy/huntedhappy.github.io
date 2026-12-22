@@ -15,7 +15,7 @@ tags: ["tanzu", "k8s", "tekton", "jenkins", "devops"]
 
 그래서 TAP에서는 Jenkins와 연동을 제공 하고 있다.
 
-[<i class="fas fa-link"></i> with jenkins](https://docs.vmware.com/en/VMware-Tanzu-Application-Platform/1.5/tap/scc-ootb-supply-chain-testing-with-jenkins.html)
+[<i class="fas fa-link"></i> with jenkins](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/scc-ootb-supply-chain-testing-with-jenkins.html)
 
 사전구성으로 Build Cluster에 Out of the Box Supply Chain With Testing or Out of the Box Supply Chain With Testing and Scanning로 supply_chain 구성이 필요 하다.
 
@@ -145,7 +145,7 @@ EOF
 
 Jenkins에 파라미터를 제공하기 위해 GIT_URL을 작성 해준다. 
 
-** 현재 1.5.2 까지 GIT_URL 및 GIT_REVISION이 JENKINS로 전달 되지 않는 것으로 보인다. 하여 Jenkins파일에 파라미터를 추가를 해주어야 한다.
+※ 현재 1.5.2 까지 GIT_URL 및 GIT_REVISION이 JENKINS로 전달 되지 않는 것으로 보인다. 하여 Jenkins파일에 파라미터를 추가를 해주어야 한다.
 
 이렇게 설정 한 후에 Workload를 실행을 하게 되면 실제적으로 Jenkins를 통해 소스테스트가 이루어지는 것을 확인 할 수 있다.
 ```shell

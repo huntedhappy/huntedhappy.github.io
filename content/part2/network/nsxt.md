@@ -55,7 +55,7 @@ sudo update-alternatives --config python
 ### 2.2. OVF Tool
 OVF Tool 다운로드
 
-[<i class="fas fa-link"></i> OVF Tool 다운로드 링크](https://developer.vmware.com/web/tool/4.4.0/ovf)
+[<i class="fas fa-link"></i> OVF Tool 다운로드 링크](https://developer.broadcom.com/tools/open-virtualization-format-ovf-tool/latest)
 
 {{< figure src="/images/nsxt/1-3.png" title="원하는 버전으로 다운로드 받는다." >}}
 

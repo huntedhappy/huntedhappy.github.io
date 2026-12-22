@@ -39,7 +39,7 @@ TANZU APPLICATION PLATFORM은 여러 이해가 필요 한부분을 workload.yaml
 
 [<i class="fas fa-link"></i> TANZU APPLICATION PLATFORM?](https://huntedhappy.github.io/tanzu-application-platform/)
 
-[<i class="fas fa-link"></i> VMWARE TANZU TAP](https://docs.vmware.com/en/VMware-Tanzu-Application-Platform/1.4/tap/overview.html)
+[<i class="fas fa-link"></i> VMWARE TANZU TAP](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/overview.html)
 
 {{< figure src="/images/supplychain/1-3.png" title="1-3 SUPPLYCHAIN" >}}
 

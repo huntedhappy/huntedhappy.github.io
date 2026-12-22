@@ -60,7 +60,7 @@ cat /var/lib/jenkins/secrets/initialAdminPassword
 {{< figure src="/images/jenkins/1-3.png" title="접속 화면 #3" >}}
 
 ## 2. SSL 설정
-인증서 설치, [:(far fa-file-archive fa-fw): root.sh](root.sh).
+인증서 설치, [root.sh](/files/root.sh).
 
 {{< admonition example "Jenkins SSL 구성" >}}
 인증서 생성

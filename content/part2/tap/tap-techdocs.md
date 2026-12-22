@@ -52,7 +52,7 @@ cd tap-gui-yelb-catalog
 {{< figure src="/images/tap-techdocs/1-3.webp" title="Error" >}}
 
 TANZU에서 TechDocs 관련 LINK는 아래에서 참고 할 수 있지만, 문서를 보면 어떻게 해야 되는지 잘 알지 못할 수도 있습니다.
-[<i class="fas fa-link"></i> TechDocs In TAP 참고링크](https://docs.vmware.com/en/VMware-Tanzu-Application-Platform/1.4/tap/tap-gui-techdocs-usage.html)
+[<i class="fas fa-link"></i> TechDocs In TAP 참고링크](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/tap-gui-techdocs-usage.html)
 
 > 그리고 SAMPLE에서 mkdocs.yml 의 내용을 보면 docs에 index.md, add-docs.md를 읽을 수 있게 구성이 되어져 있는 것을 확인 해 볼 수 있습니다.
 ```shell

@@ -10,7 +10,6 @@ tags: ["argo", "CD", "cicd", "tanzu", "k8s", "devops", "argo slack", "argo slack
 {{< written >}}
 
 gitops explain ing.....
----
 
 ## ARGO?
 CI/CD에서 CD를 아르고로 선택한 이유는 인프라 변경 사항에 대한 추적이 좀 가능 하기도 하며 또한 구성 및 배포가 쉽다라고 생각 했다.
@@ -32,7 +31,7 @@ CD (Continuous Delivery || Continuous Deploy) 두용어는 상호 교환적으�
 
 ## 1. Requirements
 
-helm 설치, [:(far fa-file-archive fa-fw): Helm](https://github.com/helm/helm/releases).
+helm 설치, [Helm](https://github.com/helm/helm/releases).
 
 ## 2. 환경
 vSphere : 7.0
@@ -201,7 +200,7 @@ APP을 추가 해준다.
 새로 만든 APP이 나오는 것을 확인 할 수 있다.
 {{< figure src="/images/ARGO/5-11.png" title="APP 추가#11" >}}
 
-솔직히 여기 잘 나와 있다. [<i class="fas fa-link"></i> SLACK APP 등록 ](https://argocd-notifications.readthedocs.io/en/stable/services/slack/)
+솔직히 여기 잘 나와 있다. [<i class="fas fa-link"></i> SLACK APP 등록 ](https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/services/slack/)
 
 ### 5.2. ARGO 설정
 ARGO 설정은 별도로 UI에서 제공을 하지 않기 때문에 ConfigMap을 좀 수정 해야 한다. Helm에서 제공을 하긴 하는대 현재는 버그가 있는지 배포가 되지 않아 별도의 방법으로 구성한다. 
@@ -241,7 +240,7 @@ data:
 ```
 
 {{< /admonition >}}
-Default Definition 참고. [<i class="fas fa-link"></i> SLACK으로 보낼 내용 정리 ](https://argocd-notifications.readthedocs.io/en/stable/services/slack/)
+Default Definition 참고. [<i class="fas fa-link"></i> SLACK으로 보낼 내용 정리 ](https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/services/slack/)
 
 
 {{< admonition tip "Slack 연동" >}}

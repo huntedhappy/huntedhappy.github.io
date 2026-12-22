@@ -51,7 +51,7 @@ DHCP 구성 - NSXT로 구성을 하였다.
 
 OC를 다운로드 하기 위해 redhat에 가입 하고 Login 필요
 
-OC 다운로드 링크  [<i class="fas fa-link"></i> OC 다운로드 링크 ](https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/auth?client_id=cloud-services&redirect_uri=https%3A%2F%2Fconsole.redhat.com%2Fopenshift%2Finstall&state=3c149436-35f6-4385-9739-68ad3e7cfb3e&response_mode=fragment&response_type=code&scope=openid&nonce=50b0191c-64a2-4655-81da-8ee6e7665375)
+OC 다운로드 링크  [<i class="fas fa-link"></i> OC 다운로드 링크 ](https://console.redhat.com/openshift/install)
 
 {{< figure src="/images/openshift/1-1.png" title="OC 다운로드#1" >}}
 PullSecret을 저장해 둔다. {{< figure src="/images/openshift/1-2.png" title="OC 다운로드#2" >}}
@@ -91,7 +91,7 @@ update-ca-certificates
 
 ## 5. Temp Image
 
-[:(far fa-file-archive fa-fw): RHCOS Download Link](https://mirror.openshift.com/pub/openshift-v4/dependencies/rhcos/latest/latest/)
+[RHCOS Download Link](https://mirror.openshift.com/pub/openshift-v4/dependencies/rhcos/latest/)
 
 ```shell
 wget https://mirror.openshift.com/pub/openshift-v4/dependencies/rhcos/latest/latest/rhcos-vmware.x86_64.ova

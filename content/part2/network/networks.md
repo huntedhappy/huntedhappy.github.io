@@ -125,7 +125,7 @@ Windows Szie는 가변적이므로 통신에 문제가 없으면 Size를 늘리�
 Checksum (16 bits)
 * 16비트 체크섬 필드는 TCP 헤더, 페이로드 및 IP 의사 헤더의 오류 검사에 사용됩니다. 의사 헤더는 소스 IP 주소 , 대상 IP 주소 , TCP 프로토콜의 프로토콜 번호 (6), TCP 헤더 및 페이로드의 길이(바이트)로 구성됩니다.
 
-[<i class="fas fa-link"></i> Sliding Window 참고 블로그 ](https://4network.tistory.com/entry/Sliding-Window-%EA%B0%9C%EB%85%90-%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0?category=286056)
+[<i class="fas fa-link"></i> Sliding Window 참고 블로그 ](https://web.archive.org/web/20190105033924/http://4network.tistory.com:80/entry/Sliding-Window-%EA%B0%9C%EB%85%90-%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0?)
 
 [<i class="fas fa-link"></i> Ethernet frame wiki ](https://en.wikipedia.org/wiki/Ethernet_frame)
 

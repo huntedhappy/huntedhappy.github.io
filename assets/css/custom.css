@@ -34,6 +34,12 @@ body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans
 .ver{font-size:.8em;border:1px solid var(--rule);border-radius:.25rem;padding:.05rem .35rem}
 .content iframe{max-width:100%;height:auto;aspect-ratio:16/9}
 .content figure img{max-width:100%;height:auto}
+.dark .content img{background:#fff}
+html:not(.dark) .content pre :is(.c,.c1,.ch,.cm,.cs,.cp){color:#57616b}
+.content pre .err{color:inherit!important;background:none!important}
+.content figure{margin:1.25rem 0}
+.content figcaption,.content figcaption h4{margin:.5rem 0 0;color:var(--mut);font-size:.925rem;font-weight:400;font-style:normal;line-height:1.55;letter-spacing:0;text-align:center}
+.content blockquote:has(>figure:only-child){border:0;padding:0;margin:0;font-style:normal}
 
 /* 라이선스 그림(첫 화면, 1부) */
 :root{--tz:#0b5394;--ts:#0d5f52;--sh:#fbe6b4;--sh-t:#4a3505;--sh-m:#6b5012;--cell:#f4f6f8}

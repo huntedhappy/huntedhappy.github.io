@@ -19,14 +19,14 @@ ESO의 경우 외부에 AWS Secrets Manager를 통해서 배포 할 수 있기 �
 {{< figure src="/images/sops/1-2.png" title="SOPS" >}}
 {{< figure src="/images/sops/1-3.png" title="ESO" >}}
 
- [<i class="fas fa-link"></i> VMware TANZU GITOPS](https://docs.vmware.com/en/VMware-Tanzu-Application-Platform/1.5/tap/install-gitops-reference.html#choosing-sops-or-eso)
+ [<i class="fas fa-link"></i> VMware TANZU GITOPS](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/install-gitops-reference.html)
 
 ## Prerequisites
 - SOPS CLI to view and edit SOPS encrypted files. To install the SOPS CLI, see[<i class="fas fa-link"></i> SOPS documentation](https://github.com/mozilla/sops/releases)in GitHub.
 - Age CLI to create an ecryption key used to encrypt and decrypt sensitive data. To install the Age CLI, see[<i class="fas fa-link"></i> age documentation ](https://github.com/FiloSottile/age#installation)in GitHub.
-- Completed the [<i class="fas fa-link"></i> Prerequisites.](https://docs.vmware.com/en/VMware-Tanzu-Application-Platform/1.5/tap/prerequisites.html)
-- [<i class="fas fa-link"></i> Accepted Tanzu Application Platform EULA and installed Tanzu CLI](https://docs.vmware.com/en/VMware-Tanzu-Application-Platform/1.5/tap/install-tanzu-cli.html) with any required plug-ins.
-- Installed [<i class="fas fa-link"></i> Cluster Essentials for Tanzu.](https://docs.vmware.com/en/Cluster-Essentials-for-VMware-Tanzu/1.5/cluster-essentials/deploy.html)
+- Completed the [<i class="fas fa-link"></i> Prerequisites.](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/prerequisites.html)
+- [<i class="fas fa-link"></i> Accepted Tanzu Application Platform EULA and installed Tanzu CLI](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/install-tanzu-cli.html) with any required plug-ins.
+- Installed [<i class="fas fa-link"></i> Cluster Essentials for Tanzu.](https://web.archive.org/web/20231209151342/https://docs.vmware.com/en/Cluster-Essentials-for-VMware-Tanzu/1.5/cluster-essentials/deploy.html)
 
 ## Relocate images to a registry
 탄주 네트워크에 있는 도커 이미지들을 내부에 내부 레지스트리에 저장 하는 것을 권장 한다. 탄주 네트워크 레지스트리를 사용 할 시 가동시간을 보장 하지 않기 때문이다.
@@ -51,7 +51,7 @@ export TAP_VERSION=VERSION-NUMBER
 export INSTALL_REPO=TARGET-REPOSITORY
 ```
 
-2. [<i class="fas fa-link"></i> Install the Carvel tool imgpkg CLI.](https://docs.vmware.com/en/Cluster-Essentials-for-VMware-Tanzu/1.5/cluster-essentials/deploy.html#optionally-install-clis-onto-your-path)
+2. [<i class="fas fa-link"></i> Install the Carvel tool imgpkg CLI.](https://web.archive.org/web/20231209151342/https://docs.vmware.com/en/Cluster-Essentials-for-VMware-Tanzu/1.5/cluster-essentials/deploy.html#optionally-install-clis-onto-your-path)
 
 ```shell
 ## 이미지 버전 확인
