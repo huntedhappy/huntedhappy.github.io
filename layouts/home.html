@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
 <main id="content" class="toc-home">
   <div class="top"><h1>{{ .Title }}</h1>{{ with site.GetPage "/part2" }}<a href="#posts">기존 글 {{ len .RegularPagesRecursive }}편 보기</a>{{ end }}</div>
   {{- range where .Site.Sections "Params.part" "!=" nil }}
