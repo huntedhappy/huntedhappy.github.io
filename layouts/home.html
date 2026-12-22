@@ -1,20 +1,25 @@
 {{ define "main" }}
 <main id="content" class="toc-home">
-  <h1>{{ .Title }}</h1>
+  <div class="top"><h1>{{ .Title }}</h1>{{ with site.GetPage "/part2" }}<a href="#posts">기존 글 {{ len .RegularPagesRecursive }}편 보기</a>{{ end }}</div>
   {{- range where .Site.Sections "Params.part" "!=" nil }}
-  <section class="part">
+  <section class="part"{{ if eq .Params.part 2 }} id="posts"{{ end }}>
     <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     <p class="sub">{{ .Description }}</p>
-    {{- $pages := .Pages.ByWeight }}
     {{- if eq .Params.part 1 }}
-      {{ partial "license-map.html" . }}
-      {{- $pages = where $pages "Weight" "ge" 6 }}
-    {{- end }}
+    {{ partial "license-map.html" . }}
     <ul class="links">
-      {{- range $pages }}
+      {{- range where .Pages.ByWeight "Weight" "ge" 6 }}
       <li><a href="{{ .RelPermalink }}"><span class="t">{{ .LinkTitle }}</span><span class="d">{{ .Description }}</span></a></li>
       {{- end }}
     </ul>
+    {{- else }}
+    <div class="topics">
+      {{- range .Sections.ByWeight }}
+      <section><h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> <small>{{ len .RegularPages }}편</small></h3>
+        <ul>{{ range .RegularPages.ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}{{ if not .Date.IsZero }}<time>{{ .Date.Format "2006.01" }}</time>{{ end }}</a></li>{{ end }}</ul></section>
+      {{- end }}
+    </div>
+    {{- end }}
   </section>
   {{- end }}
 </main>

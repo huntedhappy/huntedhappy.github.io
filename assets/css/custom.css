@@ -3,6 +3,7 @@
 body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 .toc-home{width:100%;max-width:90rem;margin:0 auto;padding:1.25rem 1.5rem 5rem}
 .toc-home h1{color:var(--mut);font-size:1rem;line-height:1.6}
+.toc-home .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1.5rem}.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--acc);text-decoration:underline;text-underline-offset:.2em}#posts{scroll-margin-top:5rem}
 .part{margin-top:.25rem}.part+.part{margin-top:4rem}
 .part h2{font-size:clamp(1.6rem,3vw,2.25rem);font-weight:700;line-height:1.25;letter-spacing:-.02em}
 .part h2 a:hover,.links a:hover .t{color:var(--acc)}
@@ -14,6 +15,15 @@ body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans
 .links a{display:block;padding:.85rem 0;min-height:44px}
 .links .t{display:block;font-weight:600}
 .links .d{display:block;color:var(--mut);font-size:.925rem;margin-top:.15rem;line-height:1.55}
+.topics{display:grid;gap:2rem;margin-top:1.25rem}
+@media(min-width:640px){.topics{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.topics{grid-template-columns:repeat(3,1fr)}}
+.topics h3{font-size:1.1rem;font-weight:700;padding-bottom:.5rem;border-bottom:2px solid currentColor}
+.topics small{color:var(--mut);font-weight:400;font-size:.875rem}
+.topics li{border-bottom:1px solid var(--rule)}
+.topics li a{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;min-height:44px;line-height:1.5}
+.topics a:hover{color:var(--acc)}
+.topics time{flex:none;color:var(--mut);font-size:.875rem}
 .children{margin-top:1.25rem;border-top:1px solid var(--rule);list-style:none!important;padding:0!important;margin-left:0!important}
 .children li{border-bottom:1px solid var(--rule);padding:.75rem 0;margin:0!important}
 .children a{font-weight:600}.children span{display:block;color:var(--mut);font-size:.925rem}

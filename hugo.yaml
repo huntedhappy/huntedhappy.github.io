@@ -27,7 +27,7 @@ markup:
 menu:
   main:
     - { identifier: part1, name: "1부 Tanzu 라이선스", pageRef: /part1, weight: 1 }
-    - { identifier: part2, name: "2부 인프라 기록", pageRef: /part2, weight: 2 }
+    - { identifier: part2, name: "기존 글 33편", pageRef: /part2, weight: 2 }
     - { identifier: about, name: 소개, pageRef: /about, weight: 3 }
     - { name: Search, weight: 4, params: { type: search } }
     - { name: GitHub, weight: 5, url: "https://github.com/huntedhappy", params: { icon: github } }
