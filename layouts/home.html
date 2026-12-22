@@ -4,16 +4,14 @@
   <header class="me">
     <img src="{{ "images/avatar.png" | relURL }}" alt="" width="80" height="80">
     <div><h1>{{ .Site.Title }}</h1><p>{{ .Title }}</p></div>
-    <nav aria-label="프로필 링크"><a href="#posts">글 {{ with site.GetPage "/part2" }}{{ len .RegularPagesRecursive }}{{ end }}편</a><a href="{{ "tags/" | relURL }}">태그</a><a href="https://github.com/huntedhappy">GitHub</a><a href="https://linkedin.com/in/huntedhappy">LinkedIn</a><a href="mailto:huntedhappy@gmail.com">이메일</a><a href="{{ "index.xml" | relURL }}">RSS</a></nav>
+    <nav aria-label="프로필 링크"><a href="#posts">글 {{ add (len (site.GetPage "/part1").RegularPagesRecursive) (len (site.GetPage "/part2").RegularPagesRecursive) }}편</a><a href="{{ "tags/" | relURL }}">태그</a><a href="https://github.com/huntedhappy">GitHub</a><a href="https://linkedin.com/in/huntedhappy">LinkedIn</a><a href="mailto:huntedhappy@gmail.com">이메일</a><a href="{{ "index.xml" | relURL }}">RSS</a></nav>
   </header>
   {{- range where .Site.Sections "Params.part" "!=" nil }}
-  <section class="part"{{ if eq .Params.part 2 }} id="posts"{{ end }}>
+  <section class="part"{{ if eq .Params.part 1 }} id="posts"{{ end }}>
     <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     <p class="sub">{{ .Description }}</p>
     {{- if eq .Params.part 1 }}
-    <a class="card wide" href="{{ .RelPermalink }}"><span class="cv"><img src="{{ .Params.cover | relURL }}" alt=""></span>
-      <span class="tx"><span class="t">라이선스 포함 관계와 설명</span>
-      <span class="fam">{{ range hugo.Data.licenses }}<span class="d"><b>{{ .family }}</b>{{ range .licenses }}<span>{{ .name }}<small>{{ .about }}</small></span>{{ end }}</span>{{ end }}</span></span></a>
+    <div class="cards">{{ range .RegularPages.ByWeight }}{{ partial "post-card.html" . }}{{ end }}</div>
     {{- else }}
     <h3 class="mini">최근 글</h3>
     <div class="cards">{{ range first 8 .RegularPagesRecursive.ByDate.Reverse }}{{ partial "post-card.html" . }}{{ end }}</div>

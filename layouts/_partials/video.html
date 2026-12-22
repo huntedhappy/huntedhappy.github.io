@@ -1,0 +1,2 @@
+<figure class="post-video"><video controls playsinline preload="none" width="1920" height="1080" poster="{{ .Params.cover | relURL }}" aria-label="{{ .Title }} 화면 녹화"><source src="{{ .Params.video.src | relURL }}" type="video/mp4"><a href="{{ .Params.video.src | relURL }}">영상 내려받기</a></video>
+<figcaption>화면 녹화 {{ .Params.video.length }}, 소리 없음</figcaption></figure>

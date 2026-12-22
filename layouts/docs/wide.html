@@ -1,10 +1,12 @@
 {{ define "main" }}
 {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
 <main id="content" class="toc-home">
+  {{ partial "breadcrumb.html" (dict "page" . "enable" true) }}
   <div class="content">
     <h1 class="big">{{ .Title }}</h1>
     <p class="wide-sub">{{ .Description }}</p>
     {{ .Content }}
   </div>
+  {{ partial "components/pager.html" . }}
 </main>
 {{ end }}

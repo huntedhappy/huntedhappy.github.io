@@ -11,7 +11,7 @@
               <h1 class="hx:mb-0">{{ .Title }}</h1>
             </div>
           {{ end }}
-          {{ with .Params.cover }}<img class="post-cover" src="{{ . | relURL }}" alt="">{{ end }}
+          {{ if .Params.video }}{{ partial "video.html" . }}{{ else }}{{ with .Params.cover }}<img class="post-cover" src="{{ . | relURL }}" alt="">{{ end }}{{ end }}
           {{ .Content }}
           {{ with .GetTerms "tags" }}<ul class="tags">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>{{ end }}
         </div>
