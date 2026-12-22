@@ -1,7 +1,11 @@
 {{ define "main" }}
 {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
 <main id="content" class="toc-home">
-  <div class="top"><h1>{{ .Title }}</h1>{{ with site.GetPage "/part2" }}<a href="#posts">기존 글 {{ len .RegularPagesRecursive }}편 보기</a>{{ end }}</div>
+  <header class="me">
+    <img src="{{ "images/avatar.png" | relURL }}" alt="" width="80" height="80">
+    <div><h1>{{ .Site.Title }}</h1><p>{{ .Title }}</p></div>
+    <nav aria-label="프로필 링크"><a href="#posts">글 {{ with site.GetPage "/part2" }}{{ len .RegularPagesRecursive }}{{ end }}편</a><a href="{{ "tags/" | relURL }}">태그</a><a href="https://github.com/huntedhappy">GitHub</a><a href="https://linkedin.com/in/huntedhappy">LinkedIn</a><a href="mailto:huntedhappy@gmail.com">이메일</a><a href="{{ "index.xml" | relURL }}">RSS</a></nav>
+  </header>
   {{- range where .Site.Sections "Params.part" "!=" nil }}
   <section class="part"{{ if eq .Params.part 2 }} id="posts"{{ end }}>
     <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
@@ -14,9 +18,14 @@
       {{- end }}
     </ul>
     {{- else }}
+    <h3 class="mini">최근 글</h3>
+    <div class="cards">{{ range first 8 .RegularPagesRecursive.ByDate.Reverse }}{{ partial "post-card.html" . }}{{ end }}</div>
+    <h3 class="mini">자주 쓴 태그</h3>
+    <ul class="tags">{{ range first 24 site.Taxonomies.tags.ByCount }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <small>{{ .Count }}</small></a></li>{{ end }}<li><a href="{{ "tags/" | relURL }}">전체 태그</a></li></ul>
+    <h3 class="mini">주제별 전체 글</h3>
     <div class="topics">
       {{- range .Sections.ByWeight }}
-      <section><h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> <small>{{ len .RegularPages }}편</small></h3>
+      <section><h4><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> <small>{{ len .RegularPages }}편</small></h4>
         <ul>{{ range .RegularPages.ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}{{ if not .Date.IsZero }}<time>{{ .Date.Format "2006.01" }}</time>{{ end }}</a></li>{{ end }}</ul></section>
       {{- end }}
     </div>

@@ -1,0 +1,1 @@
+<a class="card" href="{{ .RelPermalink }}">{{ with .Params.cover }}<span class="cv"><img src="{{ . | relURL }}" alt="" loading="lazy"></span>{{ end }}<span class="t">{{ .LinkTitle }}</span><span class="d">{{ if not .Date.IsZero }}{{ .Date.Format "2006.01" }}, {{ end }}{{ .Parent.LinkTitle }}</span></a>

@@ -3,6 +3,8 @@ title: "Tanzu Community Edition에 TAP 설치"
 date: 2022-12-06T20:51:50+09:00
 weight: 6
 aliases: ["/tce/", "/ko/tce/"]
+cover: /images/covers/tce.png
+tags: ["tanzu", "k8s", "TCE", "TAP", "iterage", "devops"]
 ---
 
 {{< written >}}

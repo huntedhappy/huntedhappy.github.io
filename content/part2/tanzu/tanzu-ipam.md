@@ -3,6 +3,8 @@ title: "Tanzu에서 IPAM 쓰기"
 date: 2023-05-24T01:42:56+09:00
 weight: 2
 aliases: ["/tanzu-ipam/", "/ko/tanzu-ipam/"]
+cover: /images/covers/tanzu-ipam.png
+tags: ["tanzu", "k8s", "ipam", "devops"]
 ---
 
 {{< written >}}

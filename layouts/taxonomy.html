@@ -1,0 +1,5 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+<main id="content" class="toc-home"><section class="part"><h1 class="big">태그</h1>
+<ul class="tags all">{{ range .Data.Terms.ByCount }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <small>{{ .Count }}</small></a></li>{{ end }}</ul></section></main>
+{{ end }}

@@ -3,6 +3,8 @@ title: "OpenShift 설치"
 date: 2022-01-13T15:48:11+09:00
 weight: 2
 aliases: ["/openshift/", "/ko/openshift/"]
+cover: /images/covers/openshift.jpg
+tags: ["openshift", "k8s", "devops", "ldap연동", "openshift ldap"]
 ---
 
 {{< written >}}

@@ -3,6 +3,8 @@ title: "Tanzu와 Okta 연동"
 date: 2022-07-15T17:17:42+09:00
 weight: 4
 aliases: ["/tanzu-okta/", "/ko/tanzu-okta/"]
+cover: /images/covers/tanzu-okta.png
+tags: ["tanzu", "k8s", "OKTA", "OIDC", "devops"]
 ---
 
 {{< written >}}

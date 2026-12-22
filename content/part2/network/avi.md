@@ -3,6 +3,8 @@ title: "Tanzu와 Avi 로드 밸런서"
 date: 2022-04-05T21:51:21+09:00
 weight: 2
 aliases: ["/avi/", "/ko/avi/"]
+cover: /images/covers/avi.png
+tags: ["tanzu", "avi", "tanzu integration avi", "AVIinfrasetting", "ClusterIP", "AVI BGP", "AVI AutoScalling", "NodePort", "NodePortLocal", "avi rhi"]
 ---
 
 {{< written >}}

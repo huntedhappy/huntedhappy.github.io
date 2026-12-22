@@ -15,7 +15,7 @@ outputs:
   page: [html]
   section: [html]
 
-taxonomies: {}
+taxonomies: { tag: tags }
 
 markup:
   highlight:

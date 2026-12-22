@@ -3,6 +3,8 @@ title: "Tanzu 사용자 지정 이미지 만들기"
 date: 2023-03-01T11:10:02+09:00
 weight: 5
 aliases: ["/tanzu-custom-image/", "/ko/tanzu-custom-image/"]
+cover: /images/covers/tanzu-custom-image.png
+tags: ["tanzu", "k8s", "TAP", "tanzu Custom Image", "devops"]
 ---
 
 {{< written >}}

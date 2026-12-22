@@ -3,6 +3,8 @@ title: "Amazon EKS"
 date: 2022-01-13T14:02:41+09:00
 weight: 3
 aliases: ["/eks/", "/ko/eks/"]
+cover: /images/covers/eks.png
+tags: ["EKS", "k8s"]
 ---
 
 {{< written >}}

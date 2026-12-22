@@ -3,6 +3,8 @@ title: "Tanzu와 Keycloak 연동"
 date: 2022-07-15T17:49:37+09:00
 weight: 3
 aliases: ["/tanzu-keycloak/", "/ko/tanzu-keycloak/"]
+cover: /images/covers/tanzu-keycloak.png
+tags: ["tanzu", "k8s", "KEYCLOAK", "OIDC", "devops"]
 ---
 
 {{< written >}}

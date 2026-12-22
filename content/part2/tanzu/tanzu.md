@@ -3,6 +3,8 @@ title: "Tanzu란"
 date: 2022-01-01T17:50:00+09:00
 weight: 1
 aliases: ["/tanzu/", "/ko/tanzu/"]
+cover: /images/covers/tanzu.png
+tags: ["tanzu", "k8s", "devops"]
 ---
 
 {{< written >}}

@@ -3,6 +3,8 @@ title: "Harbor"
 date: 2023-01-07T19:00:14+09:00
 weight: 4
 aliases: ["/harbor/", "/ko/harbor/"]
+cover: /images/covers/harbor.png
+tags: ["harbor", "tanzu", "k8s", "devops", "slack", "notification"]
 ---
 
 {{< written >}}

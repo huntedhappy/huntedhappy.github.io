@@ -3,6 +3,8 @@ title: "SOPS로 TAP GitOps 설치"
 date: 2023-06-20T19:22:18+09:00
 weight: 7
 aliases: ["/sops/", "/ko/sops/"]
+cover: /images/covers/sops.png
+tags: ["tanzu", "k8s", "devops"]
 ---
 
 {{< written >}}

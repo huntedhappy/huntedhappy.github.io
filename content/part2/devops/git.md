@@ -3,6 +3,8 @@ title: "GitLab 설치(2,000명 구조)"
 date: 2024-02-14T22:43:06+09:00
 weight: 1
 aliases: ["/git/", "/ko/git/"]
+cover: /images/covers/git.png
+tags: ["gitLab", "gitLab ha", "gitLab install", "devops"]
 ---
 
 {{< written >}}

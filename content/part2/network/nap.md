@@ -3,6 +3,8 @@ title: "NGINX App Protect(NAP)"
 date: 2022-01-13T18:10:20+09:00
 weight: 4
 aliases: ["/nap/", "/ko/nap/"]
+cover: /images/covers/nap.png
+tags: ["nap", "tanzu", "k8s", "devops"]
 ---
 
 {{< written >}}

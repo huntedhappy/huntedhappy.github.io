@@ -3,6 +3,8 @@ title: "Argo CD"
 date: 2021-12-31T20:05:51+09:00
 weight: 3
 aliases: ["/argo/", "/ko/argo/"]
+cover: /images/covers/argo.png
+tags: ["argo", "CD", "cicd", "tanzu", "k8s", "devops", "argo slack", "argo slack 연동", "argocd", "argocd slack", "notification"]
 ---
 
 {{< written >}}

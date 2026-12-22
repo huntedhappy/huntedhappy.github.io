@@ -3,6 +3,8 @@ title: "OpenShift에 TAP 설치"
 date: 2023-01-29T21:55:28+09:00
 weight: 2
 aliases: ["/tapandopenshift/", "/ko/tapandopenshift/"]
+cover: /images/covers/tapandopenshift.png
+tags: ["tanzu", "k8s", "openshift", "tap on openshift", "devops"]
 ---
 
 {{< written >}}

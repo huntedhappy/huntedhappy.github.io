@@ -3,6 +3,8 @@ title: "쿠버네티스 구성"
 date: 2022-01-08T14:32:33+09:00
 weight: 1
 aliases: ["/k8s/", "/ko/k8s/"]
+cover: /images/covers/k8s.png
+tags: ["tanzu", "k8s", "devops", "avi", "ako"]
 ---
 
 {{< written >}}

@@ -3,6 +3,8 @@ title: "쿠버네티스 실습"
 date: 2022-01-20T23:06:47+09:00
 weight: 6
 aliases: ["/pratics/", "/ko/pratics/"]
+cover: /images/covers/pratics.jpg
+tags: ["practice"]
 ---
 
 {{< written >}}

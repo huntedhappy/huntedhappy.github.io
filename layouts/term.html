@@ -1,0 +1,5 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+<main id="content" class="toc-home"><section class="part"><p class="sub"><a href="{{ "tags/" | relURL }}">태그</a></p><h1 class="big">{{ .LinkTitle }}</h1>
+<div class="cards">{{ range .Pages.ByDate.Reverse }}{{ partial "post-card.html" . }}{{ end }}</div></section></main>
+{{ end }}

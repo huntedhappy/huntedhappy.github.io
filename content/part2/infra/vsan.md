@@ -3,6 +3,8 @@ title: "vSAN"
 date: 2022-01-20T10:50:23+09:00
 weight: 1
 aliases: ["/vsan/", "/ko/vsan/"]
+cover: /images/covers/vsan.jpg
+tags: ["vsan", "Erasure Coding RAID-5/RAID-6"]
 ---
 
 {{< written >}}

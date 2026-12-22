@@ -3,6 +3,8 @@ title: "TAP 공급망(Supply Chain)"
 date: 2023-03-24T19:46:06+09:00
 weight: 3
 aliases: ["/cicd/", "/ko/cicd/"]
+cover: /images/covers/cicd.png
+tags: ["supplychain", "tap supplychain", "argo", "jenkins", "visual studio", "cicd", "harbor", "tanzu", "k8s", "devops", "tap supplychain add"]
 ---
 
 {{< written >}}

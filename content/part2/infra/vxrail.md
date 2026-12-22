@@ -3,6 +3,8 @@ title: "VxRail"
 date: 2022-03-28T22:55:27+09:00
 weight: 2
 aliases: ["/vxrail/", "/ko/vxrail/"]
+cover: /images/covers/vxrail.png
+tags: ["VxRail", "HCI"]
 ---
 
 {{< written >}}

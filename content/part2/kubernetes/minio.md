@@ -3,6 +3,8 @@ title: "MinIO 설치"
 date: 2022-01-06T23:47:23+09:00
 weight: 5
 aliases: ["/minio/", "/ko/minio/"]
+cover: /images/covers/minio.png
+tags: ["minio", "object storage", "tanzu", "k8s", "devops", "notification"]
 ---
 
 {{< written >}}

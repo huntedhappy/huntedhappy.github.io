@@ -3,6 +3,8 @@ title: "VS Code에서 TAP 쓰기"
 date: 2023-09-17T00:29:40+09:00
 weight: 6
 aliases: ["/tap-ide/", "/ko/tap-ide/"]
+cover: /images/covers/tap-ide.png
+tags: ["tanzu", "k8s", "devops"]
 ---
 
 {{< written >}}

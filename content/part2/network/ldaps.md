@@ -3,6 +3,8 @@ title: "LDAPS(AD) 구성"
 date: 2022-01-16T22:32:20+09:00
 weight: 6
 aliases: ["/ldaps/", "/ko/ldaps/"]
+cover: /images/covers/ldaps.jpg
+tags: ["Ldpas"]
 ---
 
 {{< written >}}

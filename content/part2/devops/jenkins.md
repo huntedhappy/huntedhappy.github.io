@@ -3,6 +3,8 @@ title: "Jenkins"
 date: 2021-12-31T20:49:26+09:00
 weight: 2
 aliases: ["/jenkins/", "/ko/jenkins/"]
+cover: /images/covers/jenkins.png
+tags: ["jenkins", "CI/CD", "tanzu", "k8s", "devops", "jenkins slack", "slack", "jenkins slack 연동", "notification"]
 ---
 
 {{< written >}}

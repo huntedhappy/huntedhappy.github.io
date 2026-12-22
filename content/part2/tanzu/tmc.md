@@ -3,6 +3,8 @@ title: "Tanzu Mission Control 소개"
 date: 2023-03-24T20:51:50+09:00
 weight: 7
 aliases: ["/tmc/", "/ko/tmc/"]
+cover: /images/covers/tmc.png
+tags: ["tanzu", "k8s", "tmc", "tsm", "to", "devops"]
 ---
 
 {{< written >}}

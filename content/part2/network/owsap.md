@@ -3,6 +3,8 @@ title: "OWASP"
 date: 2022-01-20T13:37:45+09:00
 weight: 5
 aliases: ["/owsap/", "/ko/owsap/"]
+cover: /images/covers/owsap.png
+tags: ["OWASP"]
 ---
 
 {{< written >}}

@@ -2,6 +2,8 @@
 title: "WordPress와 NGINX 설치"
 weight: 3
 aliases: ["/wordpress/", "/ko/wordpress/"]
+cover: /images/covers/wordpress.jpg
+tags: ["nginx", "wordpress"]
 ---
 
 {{< written >}}

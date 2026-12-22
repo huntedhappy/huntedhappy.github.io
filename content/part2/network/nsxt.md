@@ -3,6 +3,8 @@ title: "NSX-T와 Ansible"
 date: 2022-01-19T09:27:33+09:00
 weight: 3
 aliases: ["/nsxt/", "/ko/nsxt/"]
+cover: /images/covers/nsxt.png
+tags: ["nsxt", "tanzu", "devops"]
 ---
 
 {{< written >}}

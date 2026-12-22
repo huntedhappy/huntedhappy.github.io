@@ -3,6 +3,8 @@ title: "TAP 설치"
 date: 2022-03-09T11:09:57+09:00
 weight: 1
 aliases: ["/tanzu-application-platform/", "/ko/tanzu-application-platform/"]
+cover: /images/covers/tanzu-application-platform.png
+tags: ["tanzu", "k8s", "TAP", "tanzu application platform", "devops", "tap 1.0.1", "tap 1.1.0", "vmware tap 1.0.1", "vmware tap 1.1.0", "tap multicluster"]
 ---
 
 {{< written >}}
