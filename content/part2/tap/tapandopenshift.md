@@ -5,7 +5,8 @@ weight: 2
 description: "OpenShift에 Tanzu Application Platform(TAP)을 설치하는 과정입니다. kapp-controller 준비, 내부 Harbor로 이미지 옮기기, 패키지 설치를 다룹니다."
 aliases: ["/tapandopenshift/", "/ko/tapandopenshift/"]
 cover: /images/covers/tapandopenshift.png
-tags: ["tanzu", "k8s", "openshift", "tap on openshift", "devops"]
+tags: ["Tanzu", "TAP", "OpenShift"]
+changed: "TAP 1.4.0과 OpenShift 4.11 기준입니다. registry.tanzu.vmware.com은 2024년 7월 29일에 닫혔습니다. 지금은 Broadcom 저장소(tanzu.packages.broadcom.com)에서 이미지를 받아 자기 저장소로 옮긴 뒤 설치해야 합니다."
 ---
 
 {{< written >}}
@@ -43,9 +44,9 @@ AVI 와 Openshift를 연동시 생성 되는 VIP가 많아서 이 부분도 당�
 
 ```shell
 ## package를 설치 할 수 있게 kapp-contoller 설치
-kubectl apply -f https://github.com/vmware-tanzu/carvel-kapp-controller/releases/latest/download/release.yml
+kubectl apply -f https://github.com/carvel-dev/kapp-controller/releases/latest/download/release.yml
 
-## tanzu에서 secret을 생성 할 수 있게 secretget-controller 설치
+## tanzu에서 secret을 생성 할 수 있게 secretgen-controller 설치
 kubectl apply -f https://github.com/carvel-dev/secretgen-controller/releases/latest/download/release.yml
 
 ```
@@ -64,7 +65,7 @@ secret contoller를 설치를 안할 경우 발생하는 에러
 ## Error: exit status 1
 ```
 
-## 3. TANZU FRAMEWORK 및 Pcakage Image Repository 업로드
+## 3. TANZU FRAMEWORK 및 Package Image Repository 업로드
 TANZU FRAMEWORK다운로드는 Tanzu Net에서 다운로드를 받을 수 있다. 
 TANZU APPLICATION PLATFORM 설치는 1.4.0으로 진행 
 
@@ -92,18 +93,18 @@ kubectl create secret docker-registry registry-credentials --docker-server=infra
 
 ## package repository 추가
 tanzu package repository add tanzu-tap-repository \
-  --url harbor-infra.huntedhappy.kro.kr/tap-packages/1.4.0 \
+  --url infra-harbor.huntedhappy.kro.kr/tap-packages/1.4.0:1.4.0 \
   --namespace tap-install
 
 ## TBS 설치
 imgpkg copy -b registry.tanzu.vmware.com/tanzu-application-platform/full-tbs-deps-package-repo:1.9.0 --to-tar=tbs-full-deps-1.9.0.tar
 
 ## TBS Harobr업로드
-imgpkg copy --tar tbs-full-deps-1.9.0.tar --to-repo harbor-infra.huntedhappy.kro.kr/tap/tbs-full-deps/1.9.0 --include-non-distributable-layers
+imgpkg copy --tar tbs-full-deps-1.9.0.tar --to-repo infra-harbor.huntedhappy.kro.kr/tap/tbs-full-deps/1.9.0 --include-non-distributable-layers
 
 ## TBS Repository 등록
 tanzu package repository add tbs-full-deps-repository \
-  --url infra-harbor.huntedhappy.kro.kr/tap/tbs-full-deps/1.9.0 \
+  --url infra-harbor.huntedhappy.kro.kr/tap/tbs-full-deps/1.9.0:1.9.0 \
   --namespace tap-install
 ```
 
@@ -131,7 +132,7 @@ springboot_conventions:
   autoConfigureActuators: true
 
 policy:
-  tuf_enable: true
+  tuf_enabled: true
 
 accelerator:
   domain: huntedhappy.kro.kr
@@ -149,6 +150,7 @@ accelerator:
 
 shared:
   kubernetes_distribution: "openshift" # To be passed only for OpenShift. Defaults to "".
+  kubernetes_version: "1.24.1" # OpenShift 4.11
   ingress_issuer: default-ca-issuer
   image_registry:
     secret:
@@ -234,8 +236,9 @@ tap_gui:
 
 
 contour:
-  certificates.duration: 87600h
-  certificates.renewBefore: 360h
+  certificates:
+    duration: 87600h
+    renewBefore: 360h
   envoy:
     service:
       type: LoadBalancer
@@ -362,7 +365,7 @@ rules:
 EOF
 ```
 ```shell
-## rolebding 설정
+## rolebinding 설정
 cat << EOF | kubectl apply -f -
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -447,6 +450,6 @@ Sample App Test를 하게 될 경우 아래와 같은 문구가 나오는대 왜
 {{< figure src="/images/tapandopenshift/1-6.png" title="TAP GUI 화면#2" >}}
 {{< figure src="/images/tapandopenshift/1-7.png" title="TAP GUI 화면#2" >}}
 
-설치가 완료 되면 TAP의 대해서는 Visual Sutudio Code, IntelliJ 환경에서도 잘 동작하는 것을 확인 할 수 있습니다.
+설치가 완료 되면 TAP의 대해서는 Visual Studio Code, IntelliJ 환경에서도 잘 동작하는 것을 확인 할 수 있습니다.
 
 * 나중에 추가적인 설명을 할 수 있으면 적을 수 있도록 하겠습니다.

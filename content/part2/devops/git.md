@@ -5,13 +5,14 @@ weight: 1
 description: "사용자 2,000명 규모의 GitLab 참조 구조를 설치하는 방법입니다. PostgreSQL, Redis, Gitaly, 애플리케이션 서버를 나누어 구성하는 설정을 순서대로 정리했습니다."
 aliases: ["/git/", "/ko/git/"]
 cover: /images/covers/git.png
-tags: ["gitLab", "gitLab ha", "gitLab install", "devops"]
+tags: ["GitLab", "PostgreSQL", "Redis", "MinIO"]
+changed: "GitLab 16.8.1 기준입니다. GitLab 18.0부터 git_data_dirs 설정이 없어져 그대로 쓸 수 없습니다. MinIO 공개 저장소는 2026년 4월에 보관 처리되어 더는 관리되지 않습니다."
 ---
 
 {{< written >}}
 
 ## 1. GitLab 접속 유저별 아키텍쳐
-GitLab은 1000명 2000명 3000명 4000명 5000명 10,000명 25,000명 50,000명 구성을 제공하고 있다. 여기서는 2000명정도 유저가 있을 경우 GIT을 배포 하는 방법에 대해서 설명하고자 한다.
+GitLab은 1000명 2000명 3000명 5000명 10,000명 25,000명 50,000명 구성을 제공하고 있다. 여기서는 2000명정도 유저가 있을 경우 GIT을 배포 하는 방법에 대해서 설명하고자 한다.
 
 
 2000 유저 구조에서는 고가용성을 제공하고 있지 않기 때문에 모든 Components에 대해서 고가용성을 가져가고 싶다면 3000 유저 이상의 구조로 가져가면 좋을거 같다.
@@ -21,7 +22,7 @@ GitLab은 1000명 2000명 3000명 4000명 5000명 10,000명 25,000명 50,000명 
 
 구성도는 GitLab에서 아래와 같이 제공 하고 있다. 
 
-{{< figure src="/images/GitLab/1-1.png" title="구성도" >}}
+{{< figure src="/images/GitLab/1-1.png" title="단일 서버 구성도(1,000명 이하)" >}}
 
 > * Target Load: API: 40 RPS, Web: 4 RPS, Git (Pull): 4 RPS, Git (Push): 1 RPS
 > * High Availability: No. For a highly-available environment, you can follow a modified 3K reference architecture.
@@ -31,40 +32,40 @@ GitLab은 1000명 2000명 3000명 4000명 5000명 10,000명 25,000명 50,000명 
 
 |     Service     | Nodes   | Configuration          | GCP            | AWS        | AZURE  |
 | --------------- | :-----: | -------------          | ---            | ---        | -----  |
-| Load balancer3  |	  1     | 2 vCPU, 1.8 GB memory  |	n1-highcpu-2  |	c5.large   | F2s v2 |
-| PostgreSQL1 	  |   1     | 2 vCPU, 7.5 GB memory  | 	n1-standard-2 | m5.large   | D2s v3 |
-| Redis2 	      |   1     | 1 vCPU, 3.75 GB memory | 	n1-standard-1 | m5.large   | D2s v3 |
-| Gitaly5 	      |   1     | 4 vCPU, 15 GB memory5  |	n1-standard-4 | m5.xlarge  | D4s v3 |
-| Sidekiq6 	      |   1     | 4 vCPU, 15 GB memory   |	n1-standard-4 | m5.xlarge  | D4s v3 |
-| GitLab Rails6   |   2     | 8 vCPU, 7.2 GB memory  | 	n1-highcpu-8  |	c5.2xlarge | F8s v2 |
+| Load balancer  |	  1     | 2 vCPU, 1.8 GB memory  |	n1-highcpu-2  |	c5.large   | F2s v2 |
+| PostgreSQL 	  |   1     | 2 vCPU, 7.5 GB memory  | 	n1-standard-2 | m5.large   | D2s v3 |
+| Redis 	      |   1     | 1 vCPU, 3.75 GB memory | 	n1-standard-1 | m5.large   | D2s v3 |
+| Gitaly 	      |   1     | 4 vCPU, 15 GB memory  |	n1-standard-4 | m5.xlarge  | D4s v3 |
+| Sidekiq 	      |   1     | 4 vCPU, 15 GB memory   |	n1-standard-4 | m5.xlarge  | D4s v3 |
+| GitLab Rails   |   2     | 8 vCPU, 7.2 GB memory  | 	n1-highcpu-8  |	c5.2xlarge | F8s v2 |
 | Monitoring node |   1	    | 2 vCPU, 1.8 GB memory  | 	n1-highcpu-2  |	c5.large   | F2s v2 |
-| Object storage4 |   -     | - 	                 |-               |	-          |	-   |
+| Object storage |   -     | - 	                 |-               |	-          |	-   |
 
 
-{{< figure src="/images/GitLab/1-2.png" title="FLOW" >}}
+{{< figure src="/images/GitLab/1-2.png" title="2,000명 구성도" >}}
 
 |     Service     | Platform   | IP                             |
 | --------------- | :-----:    | -------------                  |
-| Load balancer3  |	  AVI      | AVI Clustering                 |
-| PostgreSQL1 	  |   UBUNTU   | 10.10.126.123                 |
-| Redis2 	      |   UBUNTU   | 10.10.126.120                 |
-| Gitaly5 	      |   UBUNTU   | 10.10.126.129                 |
-| Sidekiq6 	      |   UBUNTU   | 10.10.126.132,10.10.126.133  |
-| GitLab Rails6   |   UBUNTU   | 10.10.126.132,10.10.126.133  |
-| Object storage4 |   MINIO(UBUNTU)    | MINIO Clustring                |
+| Load balancer  |	  AVI      | AVI Clustering                 |
+| PostgreSQL 	  |   UBUNTU   | 10.10.126.123                 |
+| Redis 	      |   UBUNTU   | 10.10.126.120                 |
+| Gitaly 	      |   UBUNTU   | 10.10.126.129                 |
+| Sidekiq 	      |   UBUNTU   | 10.10.126.132,10.10.126.133  |
+| GitLab Rails   |   UBUNTU   | 10.10.126.132,10.10.126.133  |
+| Object storage |   MINIO(UBUNTU)    | MINIO Clustering                |
 
 위와 같이 설정.
 
 * #### POSTGRESQL을 아래와 같이 설정 한다.
 ```shell
-## postgresql에 사용할 패스워드를 hsah로 생성 한다.
+## postgresql에 사용할 패스워드를 hash로 생성 한다.
 sudo gitlab-ctl pg-password-md5 gitlab
 
 Enter password:
 Confirm password:
 
 ## 생성된 HASH값
-b7a289c0600988fe8e709dd2887e4d37
+<생성된-HASH값>
 
 * 아래 파일을 수정한다.
 vim /etc/gitlab/gitlab.rb
@@ -76,14 +77,14 @@ roles(['postgres_role'])
 node_exporter['listen_address'] = '0.0.0.0:9100'
 postgres_exporter['listen_address'] = '0.0.0.0:9187'
 postgres_exporter['dbname'] = 'gitlabhq_production'
-postgres_exporter['password'] = '<생성한 해시 값>' ## << ADD
+postgres_exporter['password'] = '<생성된-HASH값>' ## << ADD
 
 # Set the PostgreSQL address and port
 postgresql['listen_address'] = '0.0.0.0'
 postgresql['port'] = 5432
 
 # Replace POSTGRESQL_PASSWORD_HASH with a generated md5 value
-postgresql['sql_user_password'] = '<생성한 해시 값>' ## << ADD
+postgresql['sql_user_password'] = '<생성된-HASH값>' ## << ADD
 
 # Replace APPLICATION_SERVER_IP_BLOCK with the CIDR address of the application node
 postgresql['trust_auth_cidr_addresses'] = %w(127.0.0.1/32 10.10.126.0/24)
@@ -124,6 +125,9 @@ redis_exporter['flags'] = {
       'redis.addr' => 'redis://0.0.0.0:6379',
       'redis.password' => 'SECRET_PASSWORD_HERE',
 }
+
+## 저장 후 적용
+gitlab-ctl reconfigure
 
 ```
 
@@ -179,7 +183,7 @@ gitaly['configuration'] = {
       #
       # Gitaly's authentication token is used to authenticate gRPC requests to Gitaly. This must match
       # the respective value in GitLab Rails application setup.
-      token: '<직접-발급한-값>',
+      token: 'gitalysecret',
    },
    # Gitaly Pack-objects cache
    # Recommended to be enabled for improved performance but can notably increase disk I/O
@@ -195,6 +199,9 @@ gitaly['configuration'] = {
       },
    ],
 }
+
+## 저장 후 적용
+gitlab-ctl reconfigure
 
 ```
 
@@ -229,7 +236,7 @@ gitlab_rails['db_password'] = 'Password'
 ## Redis connection details
 gitlab_rails['redis_port'] = '6379'
 gitlab_rails['redis_host'] = '10.10.126.120' # IP/hostname of Redis server
-gitlab_rails['redis_password'] = 'Password'
+gitlab_rails['redis_password'] = 'SECRET_PASSWORD_HERE' # REDIS 서버의 redis['password']와 같은 값
 
 ## Prevent database migrations from running on upgrade automatically
 gitlab_rails['auto_migrate'] = false
@@ -243,7 +250,7 @@ puma['listen'] = '0.0.0.0'
 sidekiq['enable'] = true
 sidekiq['listen_address'] = "0.0.0.0"
 
-# Configure Sidekiq with 2 workers and 20 max concurrency
+# Configure Sidekiq with 4 workers and 20 max concurrency
 sidekiq['max_concurrency'] = 20
 sidekiq['queue_groups'] = ['*'] * 4
 
@@ -304,7 +311,7 @@ sudo /opt/gitlab/embedded/bin/gitaly check /var/opt/gitlab/gitaly/config.toml
 
 ## 2. MINIO에 저장 확인
 
-> * 아래와 같이 MINIO 오프젝트 스토리지에 저장 된 것을 확인 할 수 있다.
+> * 아래와 같이 MINIO 오브젝트 스토리지에 저장 된 것을 확인 할 수 있다.
 
 ##### * 프로젝트 생성
 {{< figure src="/images/GitLab/2-1.png" title="프로젝트 생성" >}}

@@ -5,7 +5,8 @@ weight: 7
 description: "Tanzu Application Platform(TAP)을 GitOps 방식으로 설치하는 방법입니다. SOPS와 Age로 비밀 값을 암호화해 Git에서 배포하는 과정을 정리했습니다."
 aliases: ["/sops/", "/ko/sops/"]
 cover: /images/covers/sops.png
-tags: ["tanzu", "k8s", "devops"]
+tags: ["Tanzu", "TAP", "GitOps", "SOPS"]
+changed: "TAP 1.5 기준입니다. GitOps 설치는 1.12 문서에서도 아직 베타이며 운영 환경에는 쓰지 말라고 안내합니다. registry.tanzu.vmware.com은 2024년 7월 29일에 닫혔습니다. 지금은 Broadcom 저장소(tanzu.packages.broadcom.com)에서 이미지를 받아 자기 저장소로 옮긴 뒤 설치해야 합니다."
 ---
 
 {{< written >}}
@@ -20,22 +21,22 @@ ESO의 경우 외부에 AWS Secrets Manager를 통해서 배포 할 수 있기 �
 {{< figure src="/images/sops/1-2.png" title="SOPS" >}}
 {{< figure src="/images/sops/1-3.png" title="ESO" >}}
 
- [<i class="fas fa-link"></i> VMware TANZU GITOPS](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/install-gitops-reference.html)
+ [VMware TANZU GITOPS](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/install-gitops-reference.html)
 
 ## Prerequisites
-- SOPS CLI to view and edit SOPS encrypted files. To install the SOPS CLI, see[<i class="fas fa-link"></i> SOPS documentation](https://github.com/mozilla/sops/releases)in GitHub.
-- Age CLI to create an ecryption key used to encrypt and decrypt sensitive data. To install the Age CLI, see[<i class="fas fa-link"></i> age documentation ](https://github.com/FiloSottile/age#installation)in GitHub.
-- Completed the [<i class="fas fa-link"></i> Prerequisites.](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/prerequisites.html)
-- [<i class="fas fa-link"></i> Accepted Tanzu Application Platform EULA and installed Tanzu CLI](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/install-tanzu-cli.html) with any required plug-ins.
-- Installed [<i class="fas fa-link"></i> Cluster Essentials for Tanzu.](https://web.archive.org/web/20231209151342/https://docs.vmware.com/en/Cluster-Essentials-for-VMware-Tanzu/1.5/cluster-essentials/deploy.html)
+- SOPS CLI to view and edit SOPS encrypted files. To install the SOPS CLI, see[SOPS documentation](https://github.com/getsops/sops/releases)in GitHub.
+- Age CLI to create an encryption key used to encrypt and decrypt sensitive data. To install the Age CLI, see[age documentation ](https://github.com/FiloSottile/age#installation)in GitHub.
+- Completed the [Prerequisites.](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/prerequisites.html)
+- [Accepted Tanzu Application Platform EULA and installed Tanzu CLI](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/install-tanzu-cli.html) with any required plug-ins.
+- Installed [Cluster Essentials for Tanzu.](https://web.archive.org/web/20231209151342/https://docs.vmware.com/en/Cluster-Essentials-for-VMware-Tanzu/1.5/cluster-essentials/deploy.html)
 
 ## Relocate images to a registry
 탄주 네트워크에 있는 도커 이미지들을 내부에 내부 레지스트리에 저장 하는 것을 권장 한다. 탄주 네트워크 레지스트리를 사용 할 시 가동시간을 보장 하지 않기 때문이다.
 지원되는 레지스트리는 Harbor, Azure Container Registry, Google Container Registry 및 Quay.io를 제공하고 있습니다. 설정 방법을 알아 보려면 다음 문서를 참조 하면 된다.
 
-- [<i class="fas fa-link"></i> Harbor documentation](https://goharbor.io/docs/2.5.0/)
-- [<i class="fas fa-link"></i> Google Container Registry documentation](https://cloud.google.com/container-registry/docs)
-- [<i class="fas fa-link"></i> Quay.io documentation](https://docs.projectquay.io/welcome.html)
+- [Harbor documentation](https://goharbor.io/docs/2.5.0/)
+- [Google Container Registry documentation](https://cloud.google.com/container-registry/docs)
+- [Quay.io documentation](https://docs.projectquay.io/welcome.html)
 
 1. environment variables를 설정 한다.
 ```shell
@@ -52,7 +53,7 @@ export TAP_VERSION=VERSION-NUMBER
 export INSTALL_REPO=TARGET-REPOSITORY
 ```
 
-2. [<i class="fas fa-link"></i> Install the Carvel tool imgpkg CLI.](https://web.archive.org/web/20231209151342/https://docs.vmware.com/en/Cluster-Essentials-for-VMware-Tanzu/1.5/cluster-essentials/deploy.html#optionally-install-clis-onto-your-path)
+2. [Install the Carvel tool imgpkg CLI.](https://web.archive.org/web/20231209151342/https://docs.vmware.com/en/Cluster-Essentials-for-VMware-Tanzu/1.5/cluster-essentials/deploy.html#optionally-install-clis-onto-your-path)
 
 ```shell
 ## 이미지 버전 확인
@@ -83,7 +84,7 @@ tar xvf tanzu-gitops-ri-*.tgz -C $HOME/tap-gitops
 cd $HOME/tap-gitops
 
 git add . && git commit -m "Initialize Tanzu GitOps RI"
-git push -u origin
+git push -u origin HEAD
 ```
 
 ### Create cluster configuration
@@ -94,7 +95,7 @@ kubectl config get-contexts
 
 cd $HOME/tap-gitops
 
-./setup-repo.sh CLUSTER-NAME sops
+./setup-repo.sh full-tap-cluster sops
 
 ## Git에 업로드 
 git add . && git commit -m "Add full-tap-cluster"

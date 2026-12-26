@@ -5,7 +5,8 @@ weight: 3
 description: "Ansible로 NSX-T를 자동 구성하는 방법입니다. 파이썬과 OVF Tool 설치, NSX-T Ansible 모듈 준비, 실행 순서를 정리했습니다."
 aliases: ["/nsxt/", "/ko/nsxt/"]
 cover: /images/covers/nsxt.png
-tags: ["nsxt", "tanzu", "devops"]
+tags: ["NSX", "Ansible", "VMware"]
+changed: "NSX-T 3.1은 지원이 끝난 버전이며, 4.0부터 제품 이름은 VMware NSX입니다. VMware의 NSX-T용 Ansible 저장소도 2026년 1월에 보관 처리되었습니다."
 ---
 
 {{< written >}}
@@ -17,7 +18,7 @@ Ansible의 대한 보충 설명을 할 수 있으면 추후에 진행 하기로 
 
 먼저.. 이 부분을 블로그로 쓰는게 맞을까라는 고민을 좀 했다. 
 
-이유는 우선 Ansible로 구성이 되어 있기 때문에 코드가 들어가 있다. 그래서 NSXT Ansible Module을 다운로드 받고 나서 추가 된 부분을 Git Hub에 올려 두었다.
+이유는 우선 Ansible로 구성이 되어 있기 때문에 코드가 들어가 있다. 그래서 NSXT Ansible Module을 다운로드 받고 나서 추가 된 부분을 GitHub에 올려 두었다.
 
 ## 2. 설치
 
@@ -26,13 +27,16 @@ Ansible의 대한 보충 설명을 할 수 있으면 추후에 진행 하기로 
 ```shell
 yum update -y
 
+## OS 버전에 맞는 것 하나만 설치한다.
+## CentOS/RHEL 7
 rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 
+## CentOS/RHEL 8
 rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 
 yum install epel-release yum-utils python3-pip -y
 
-pip3 install --upgrade pip setuptools ansible pyvmomi pyvim requests ruamel.yaml
+pip3 install --upgrade pip setuptools ansible pyvmomi requests ruamel.yaml
 
 dnf install libnsl -y
 ```
@@ -40,7 +44,8 @@ dnf install libnsl -y
 파이썬을 설치 후 버전을 변경 하고 싶으면 아래 처럼 구성
 ```shell
 sudo rm /usr/bin/python
-sudo update-alternatives --install /usr/bin/python python /usr/bin/python(TAB) ## 설치되어 있는 버전을 확인 할 수 있다.
+## 아래까지 입력하고 TAB 키를 누르면 설치되어 있는 버전을 확인 할 수 있다.
+sudo update-alternatives --install /usr/bin/python python /usr/bin/python
 ```
 {{< figure src="/images/nsxt/1-1.png" title="파이썬 버전 확인" >}}
 
@@ -56,7 +61,7 @@ sudo update-alternatives --config python
 ### 2.2. OVF Tool
 OVF Tool 다운로드
 
-[<i class="fas fa-link"></i> OVF Tool 다운로드 링크](https://developer.broadcom.com/tools/open-virtualization-format-ovf-tool/latest)
+[OVF Tool 다운로드 링크](https://developer.broadcom.com/tools/open-virtualization-format-ovf-tool/latest)
 
 {{< figure src="/images/nsxt/1-3.png" title="원하는 버전으로 다운로드 받는다." >}}
 
@@ -68,7 +73,7 @@ OVF Tool 다운로드
 
 ### 2.4. Ansible 실행
 ```shell
-ovftool -v 에러가 나오면 dnf install libnsl 설치
+ovftool -v ## 에러가 나오면 dnf install libnsl 설치
 ansible-playbook 01_deploy_first_node.yml -vvv
 ```
 {{< figure src="/images/nsxt/1-5.png" title="에러 발생시 dnf install libnsl 설치." >}}
@@ -77,10 +82,12 @@ ansible-playbook 01_deploy_first_node.yml -vvv
 
 다운로드 NSXT Ansible Module을 압축을 해제 하면 되는대, 그 부분을 별도로 github에 올려두었다.
 
-추가적으로 vars라는 폴더와, 00 ~ 10 번 , answerfile,yml이 추가 된 것을 확인 할 수 있다.
+추가적으로 vars라는 폴더와, 00 ~ 10 번 , answerfile.yml이 추가 된 것을 확인 할 수 있다.
 
 코드를 하나 하나 설명을 하기에는.. 좀 벅찬 느낌이 든다.
 
 ```shell
 git clone https://github.com/huntedhappy/nsxt3.1
+cd nsxt3.1
+## vars 폴더의 값과 answerfile.yml을 내 환경에 맞게 고친 뒤 2.4의 ansible-playbook을 실행한다.
 ```

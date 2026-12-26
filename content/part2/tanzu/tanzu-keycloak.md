@@ -5,7 +5,8 @@ weight: 3
 description: "Tanzu Kubernetes Grid의 사용자 인증을 Keycloak(OIDC)과 연동하는 방법입니다. Keycloak 설치와 클라이언트 설정, Tanzu 구성, 로그인 확인까지 다룹니다."
 aliases: ["/tanzu-keycloak/", "/ko/tanzu-keycloak/"]
 cover: /images/covers/tanzu-keycloak.png
-tags: ["tanzu", "k8s", "KEYCLOAK", "OIDC", "devops"]
+tags: ["Tanzu", "TKG", "Keycloak", "OIDC"]
+changed: "Keycloak의 관리자 계정 환경 변수는 KC_BOOTSTRAP_ADMIN_USERNAME과 KC_BOOTSTRAP_ADMIN_PASSWORD로 바뀌었습니다. 독립형 Tanzu Kubernetes Grid(TKG)는 2.5.4가 마지막 정식 버전입니다. Broadcom은 vSphere Supervisor와 VKS(vSphere Kubernetes Service)로 옮기도록 안내합니다."
 ---
 
 {{< written >}}
@@ -16,7 +17,7 @@ TANZU는 기본적으로 LDAPS 또는 OIDC와 연동이 가능합니다. 그 중
 
 ## 2. KEYCLOAK 구성
 
-[<i class="fas fa-link"></i> KEYCLOAK DOWNLOAD LINK](https://www.keycloak.org/downloads)
+[KEYCLOAK DOWNLOAD LINK](https://www.keycloak.org/downloads)
 
 {{< figure src="/images/keycloak/1-1.png" title="keycloak download" >}}
 
@@ -33,7 +34,7 @@ export KEYCLOAK_ADMIN_PASSWORD=''
 bin/kc.sh start-dev --https-certificate-file {인증서} --https-certificate-key-file {인증서 KEY} --https-port 8443 --hostname {hostname} &
 ```
 
-reaml 생성
+realm 생성
 {{< figure src="/images/keycloak/1-2.png" title="realm 생성" >}}
 
 필요한 Client Scopes
@@ -55,6 +56,8 @@ Clients 생성
 {{< figure src="/images/keycloak/1-12.png" title="Groups 설정" >}}
 {{< figure src="/images/keycloak/1-13.png" title="Groups 설정" >}}
 
+Token Claim Name에는 `groups`를 입력한다.
+
 Roles
 {{< figure src="/images/keycloak/1-14.png" title="Roles 설정" >}}
 
@@ -68,7 +71,7 @@ Users
 
 User Password 설정
 {{< figure src="/images/keycloak/1-19.png" title="User Password 설정" >}}
-{{< figure src="/images/keycloak/1-20.png" title="User Password 설정" >}}
+{{< figure src="/images/keycloak/1-20.png" title="Role Mappings 확인" >}}
 {{< figure src="/images/keycloak/1-21.png" title="Group에 할당" >}}
 
 ## 3. TANZU 구성
@@ -80,7 +83,7 @@ OIDC 추출
 ## management cluster 변경
 cluster=tkgm02
 
-echo $IDENTITY_MANAGEMENT_TYPE
+echo $IDENTITY_MANAGEMENT_TYPE   # none이면 export IDENTITY_MANAGEMENT_TYPE=oidc
 export _TKG_CLUSTER_FORCE_ROLE="management"
 export FILTER_BY_ADDON_TYPE="authentication/pinniped"
 
@@ -98,7 +101,7 @@ metadata:
     clusterctl.cluster.x-k8s.io/move: ""
     tkg.tanzu.vmware.com/addon-name: pinniped
     tkg.tanzu.vmware.com/cluster-name: tkgm02
-  name: cjenm-tkgm02-pinniped-addon
+  name: tkgm02-pinniped-addon
   namespace: tkg-system
 stringData:
   values.yaml: |
@@ -122,7 +125,7 @@ stringData:
       supervisor_svc_external_dns: null
       upstream_oidc_client_id: {CLIENT ID}
       upstream_oidc_client_secret: {CLIENT SECRET}
-      upstream_oidc_issuer_url: https://{KEYCLAOK FQDN}:8443/realms/access
+      upstream_oidc_issuer_url: https://{KEYCLOAK FQDN}:8443/realms/access
       upstream_oidc_tls_ca_data: {base64로 CA인증서}
       upstream_oidc_additional_scopes:
       - openid
@@ -145,7 +148,7 @@ type: tkg.tanzu.vmware.com/addon
 kubectl apply -f $cluster-example-secret.yaml -n tkg-system
 ```
 
-4. 완료 후 테스트
+## 4. 완료 후 테스트
 
 
 ```shell

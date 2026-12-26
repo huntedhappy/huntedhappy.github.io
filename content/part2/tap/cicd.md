@@ -5,7 +5,8 @@ weight: 3
 description: "Tanzu Application Platform(TAP) 공급망이 소스 변경부터 테스트, 이미지 빌드, 배포까지 이어지는 흐름을 설명합니다."
 aliases: ["/cicd/", "/ko/cicd/"]
 cover: /images/covers/cicd.png
-tags: ["supplychain", "tap supplychain", "argo", "jenkins", "visual studio", "cicd", "harbor", "tanzu", "k8s", "devops", "tap supplychain add"]
+tags: ["Tanzu", "TAP", "CI/CD"]
+changed: "2023년 TAP 기준입니다. TAP 1.12부터 테스트와 보안 검사를 함께 하는 공급망의 기본 검사 방식이 Scan 2.0으로 바뀌었습니다."
 ---
 
 {{< written >}}
@@ -33,18 +34,18 @@ CI/CD는 (Continuous Integration/Continuous Delivery) 지속적인 통합 및 �
 
 {{< figure src="/images/supplychain/1-2.png" title="1-2 SLACK ALERT" >}}
 
-위와 같이 JENKINS와 ARGO 를 통해 CI/CD를 구성 할 수 있습니다. 하지만 각각 구성하기 위해서는 JENKINS 그리고 ARGO의 대해서도 이해가 필요 합니다. 또한 K8S에 배포를 하기 위해서는 MANIFEST의 대해서도 이해가 필요 합니다. 가령 Deployment, statfulset, ingress 등등의 대해서도, 이해가 필요 하며 HELM 또는 KUSTOMIZAION을 사용한다면 해당 오픈소스의 대해서도 이해가 필요 합니다.
+위와 같이 JENKINS와 ARGO 를 통해 CI/CD를 구성 할 수 있습니다. 하지만 각각 구성하기 위해서는 JENKINS 그리고 ARGO의 대해서도 이해가 필요 합니다. 또한 K8S에 배포를 하기 위해서는 MANIFEST의 대해서도 이해가 필요 합니다. 가령 Deployment, statefulset, ingress 등등의 대해서도, 이해가 필요 하며 HELM 또는 KUSTOMIZATION을 사용한다면 해당 오픈소스의 대해서도 이해가 필요 합니다.
 
 TANZU APPLICATION PLATFORM은 여러 이해가 필요 한부분을 workload.yaml을 구성하면 SUPPLYCHAIN을 통해 CI/CD 구성을 사용자가 각각 구성 할 필요 없이 제공을 하고 있습니다. 
 
 
-[<i class="fas fa-link"></i> TANZU APPLICATION PLATFORM?](https://huntedhappy.github.io/tanzu-application-platform/)
+[TANZU APPLICATION PLATFORM?](https://huntedhappy.github.io/tanzu-application-platform/)
 
-[<i class="fas fa-link"></i> VMWARE TANZU TAP](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/overview.html)
+[VMWARE TANZU TAP](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/overview.html)
 
 {{< figure src="/images/supplychain/1-3.png" title="1-3 SUPPLYCHAIN" >}}
 
-기본적으로 하나의 클러스터에 3가지중 하나의 SUPPLYCHAIN을 제공 하고 있습니다. DEFULAT의 경우 위의 설명 드린 대로 사용자는 workload.yaml을 적절하게 작성을 하게 되면 CI/CD가 동작 합니다. 
+기본적으로 하나의 클러스터에 3가지중 하나의 SUPPLYCHAIN을 제공 하고 있습니다. DEFAULT의 경우 위의 설명 드린 대로 사용자는 workload.yaml을 적절하게 작성을 하게 되면 CI/CD가 동작 합니다. 
 
 아래 그림과 같이 workload.yaml 실행을 통해 supplychain이 순차적으로 동작을 하게 됩니다.
 {{< figure src="/images/supplychain/1-4.png" title="1-4 SUPPLYCHAIN" >}}

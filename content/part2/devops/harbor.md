@@ -5,7 +5,8 @@ weight: 4
 description: "Harbor 디스크가 부족할 때 용량을 늘리는 방법입니다. VM 디스크 증설과 Tanzu 패키지로 설치한 Harbor의 PVC 용량 증설을 나누어 설명합니다."
 aliases: ["/harbor/", "/ko/harbor/"]
 cover: /images/covers/harbor.png
-tags: ["harbor", "tanzu", "k8s", "devops", "slack", "notification"]
+tags: ["Harbor", "Tanzu", "Kubernetes"]
+changed: "독립형 Tanzu Kubernetes Grid(TKG)는 2.5.4가 마지막 정식 버전입니다. Broadcom은 vSphere Supervisor와 VKS(vSphere Kubernetes Service)로 옮기도록 안내합니다."
 ---
 
 {{< written >}}
@@ -58,8 +59,9 @@ resize2fs -p /dev/mapper/ubuntu--vg-ubuntu--lv
 {{< figure src="/images/harbor/1-7.png" title="Disk 확인 및 증설#1" >}}
 {{< figure src="/images/harbor/1-8.png" title="Disk 확인 및 증설#2" >}}
 
-## 2. TANZU에 Pacakge로 설치 한 Harbor 사이즈 증설
+## 2. TANZU에 Package로 설치 한 Harbor 사이즈 증설
 ```shell
+## 여기서 나온 kapp.k14s.io/app, kapp.k14s.io/association 값을 아래 yaml의 labels에 넣는다. (환경마다 다름)
 kubectl -n tanzu-system-registry get pvc --selector=component=registry --show-labels
 
 ## 아래 storage 용량을 설정한다.
@@ -87,6 +89,7 @@ spec:
   volumeMode: Filesystem
 EOF
 
+## 패키지로 설치한 Harbor는 kapp-controller가 주기적으로 원래 상태로 되돌린다. 작업하는 동안 PackageInstall의 spec.paused를 true로 두고, 끝나면 되돌린다.
 ## 그리고 pvc 생성 후 pod를 삭제 하기 위해 0으로 변경
 kubectl -n tanzu-system-registry apply -f harbor-registry-pvc.yaml
 kubectl -n tanzu-system-registry scale deployment harbor-registry --replicas=0
@@ -114,7 +117,7 @@ kubectl -n tanzu-system-registry edit deployment harbor-registry
           name: registry-data2
 
 ## 아래 항목을 찾는다.
-    volumes:
+      volumes:
       - name: registry-htpasswd
         secret:
           defaultMode: 420
@@ -160,6 +163,7 @@ newpvc=$(kubectl get pv |grep 200gb | awk '{print $1}')
 kubectl patch pv $newpvc -p '{"spec":{"persistentVolumeReclaimPolicy":"Retain"}}'
 
 kubectl get pv | grep harbor-registry
+## 주의: 기존 PVC도 함께 삭제된다. 기존 PV가 Delete 정책이면 원본 데이터도 지워지므로 복사 결과를 먼저 확인한다.
 kubectl -n tanzu-system-registry delete pvc --selector=component=registry
 
 ## pv에서 아래 내용 삭제
@@ -170,7 +174,7 @@ kubectl edit pv $newpv
   claimRef:
     apiVersion: v1
     kind: PersistentVolumeClaim
-    name: harbor-registry-100gb
+    name: harbor-registry-200gb
     namespace: tanzu-system-registry
     resourceVersion: "5894668"
     uid: 326b24df-dd6f-4679-af84-6530013aed22

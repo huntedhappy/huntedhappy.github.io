@@ -5,7 +5,7 @@ weight: 4
 description: "Java 8과 Spring Boot 2.7로 만든 앱을 Tanzu Application Advisor로 Spring Boot 4.1까지 10단계로 올린 기록입니다. 단계별 적용 방법, 취약점 변화, 그대로 되지 않은 부분을 정리했습니다."
 cover: /images/covers/app-advisor.jpg
 video: { src: /videos/app-advisor.mp4, length: "56초" }
-tags: ["tanzu", "TrueSource", "Application Advisor", "CVE", "Spring"]
+tags: ["Tanzu", "TrueSource", "Application Advisor", "CVE", "Spring"]
 ---
 
 취약점은 찾는 것보다 고치는 것이 더 어렵다. 목록을 받아도 무엇을 어디까지 올려야 하는지, 올리면 코드가 깨지지 않는지 알기 어렵다. Application Advisor는 올리는 순서를 정해 주고 소스도 직접 고쳐 준다.

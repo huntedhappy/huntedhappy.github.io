@@ -5,7 +5,8 @@ weight: 2
 description: "Tanzu에서 Avi 로드 밸런서(AKO)를 쓰는 방법입니다. NodePort, ClusterIP, NodePortLocal 전환과 서비스 엔진 설정, 자동 확장, BGP 연동을 정리했습니다."
 aliases: ["/avi/", "/ko/avi/"]
 cover: /images/covers/avi.png
-tags: ["tanzu", "avi", "tanzu integration avi", "AVIinfrasetting", "ClusterIP", "AVI BGP", "AVI AutoScalling", "NodePort", "NodePortLocal", "avi rhi"]
+tags: ["Avi", "Tanzu", "Kubernetes", "BGP"]
+changed: "NSX Advanced Load Balancer는 VMware Avi Load Balancer로 이름이 바뀌었습니다. 5장의 networking.x-k8s.io/v1alpha1 대신 AKO 1.12.1부터는 Gateway API v1을 씁니다. 독립형 Tanzu Kubernetes Grid(TKG)는 2.5.4가 마지막 정식 버전입니다. Broadcom은 vSphere Supervisor와 VKS(vSphere Kubernetes Service)로 옮기도록 안내합니다."
 ---
 
 {{< written >}}
@@ -251,23 +252,24 @@ kubectl patch ing hello --patch '{"spec": {"ingressClassName": "other-infra"}}'
 
 ```
 
-현재는 SE가 기존의 
+현재는 SE가 기존 그룹에만 배포되어 있다.
 {{< figure src="/images/avi/2-5.png" title="기존 SE 배포 전" >}}
 {{< figure src="/images/avi/2-7.png" title="다른 SE 그룹으로 변경 후 " >}}
 {{< figure src="/images/avi/2-6.png" title="다른 SE 그룹으로 변경 후 " >}}
 
 위와 같은 방법으로 동일한 클러스터 내에서 FQDN별로 SE-GROUP 또는 IP 대역을 분리 할 수 있다.
 
-## 3. AVI AutoScalling
-{{< figure src="/images/avi/3-1.png" title="AVI Autoscalling 기본 동작 " >}}
+## 3. AVI AutoScaling
+{{< figure src="/images/avi/3-1.png" title="AVI Autoscaling 기본 동작 " >}}
 
-{{< admonition tip "autoscalling 재 조정값" >}}
+{{< admonition tip "autoscaling 재 조정값" >}}
 
 ```shell
 ## AVI Controller SSH접속 
 
 switchto tenant admin
 switchto cloud Default-Cloud
+configure serviceenginegroup Default-Group
 auto_rebalance
 save
 
@@ -306,7 +308,7 @@ save
 {{< figure src="/images/avi/3-2.png" title="auto_rebalance 변경 전" >}}
 {{< figure src="/images/avi/3-3.png" title="auto_rebalance 변경 후" >}}
 
-{{< figure src="/images/avi/3-4.png" title="auto scallingout " >}}
+{{< figure src="/images/avi/3-4.png" title="auto scaling out " >}}
 
 
 
@@ -360,7 +362,7 @@ SVC를 생성하면 생성하는 만큼 IP가 생성이 되기때문에 IP를 �
 
 {{< figure src="/images/avi/5-1.png" title="GATEWAYCLASS 연계" >}}
 
-구성을 하기 위해서는 클러스터에서 servicesAPI: true 를 True로 변경 필요 및 AutoFQDN와 DefaultDomain이 필요하다.
+구성을 하기 위해서는 클러스터에서 servicesAPI: false 를 true로 변경 필요 및 AutoFQDN와 DefaultDomain이 필요하다.
 
 위에서 언급한 AVIINFRASETTING을 한 후 GATEWAYCLASS를 생성한다.
 
@@ -449,8 +451,11 @@ EOF
 ```shell
 kubectl create deploy hello --image=paulbouwer/hello-kubernetes:1.7 --replicas=3 --port=8080
 kubectl expose deployment hello --type=LoadBalancer --port=80 --target-port=8080 -l 'ako.vmware.com/gateway-namespace=default','ako.vmware.com/gateway-name=avi-alb-gw'
+
+kubectl create deploy hello8080 --image=paulbouwer/hello-kubernetes:1.7 --replicas=3 --port=8080
+kubectl expose deployment hello8080 --type=LoadBalancer --port=8080 --target-port=8080 -l 'ako.vmware.com/gateway-namespace=default','ako.vmware.com/gateway-name=avi-alb-gw'
 ```
-아래와 같이 동일한 IP로 두개의 SVC를 동일한 IP로 Port(80 , 8080)만 다른게 구성 할 수 있다.
+아래와 같이 동일한 IP로 두개의 SVC를 동일한 IP로 Port(80 , 8080)만 다르게 구성 할 수 있다.
 {{< figure src="/images/avi/5-2.png" title="VS상태#1" >}}
 {{< figure src="/images/avi/5-3.png" title="VS상태#2" >}}
 {{< figure src="/images/avi/5-4.png" title="VS상태#2" >}}

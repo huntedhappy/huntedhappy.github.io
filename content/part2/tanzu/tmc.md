@@ -5,7 +5,8 @@ weight: 7
 description: "Tanzu 제품군의 구성과, 멀티 클러스터 관리(TMC), 서비스 메시(TSM), 모니터링(TO)의 역할을 데모 영상과 함께 소개합니다."
 aliases: ["/tmc/", "/ko/tmc/"]
 cover: /images/covers/tmc.png
-tags: ["tanzu", "k8s", "tmc", "tsm", "to", "devops"]
+tags: ["Tanzu", "TMC", "Kubernetes"]
+changed: "글에서 소개한 SaaS는 모두 종료되었습니다(TO 2025년 10월 31일, TMC SaaS 2025년 11월 15일, TSM 2025년 11월 30일). TMC는 직접 설치하는 Self-Managed 버전만 이어지고 있습니다."
 ---
 
 {{< written >}}

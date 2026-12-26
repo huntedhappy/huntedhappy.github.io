@@ -5,39 +5,41 @@ weight: 2
 description: "vSphere에 OpenShift를 설치하는 과정입니다. DNS와 DHCP 준비, 템플릿 이미지, NGINX, NSX-T L4 구성부터 로그인 연동까지 순서대로 정리했습니다."
 aliases: ["/openshift/", "/ko/openshift/"]
 cover: /images/covers/openshift.jpg
-tags: ["openshift", "k8s", "devops", "ldap연동", "openshift ldap"]
+tags: ["OpenShift", "Kubernetes", "LDAP", "vSphere"]
+changed: "지원이 끝난 OpenShift 4.7 기준입니다. OpenShift SDN은 4.17에서 없어졌고, CronJob의 batch/v1beta1은 쿠버네티스 1.25부터 쓸 수 없어 batch/v1로 바꿔야 합니다."
 ---
 
 {{< written >}}
 
 ## 1. Openshift
-`오픈시프트 오리진(OpenShift Origin)`은 오픈시프트 온라인, 오픈시프트 데디케이티드, 오픈시프트 컨테이너 플랫폼에 사용되는 업스트림 커뮤니티 프로젝트이다. 도커 컨테이너 패키징 코어와 쿠버네티스 컨테이너 클러스터 관리 기능을 기반에 두고 개발된 오리진은 애플리케이션 수명 관리 기능과 데브옵스 도구를 통해 증강된다. 오리진은 오픈 소스 애플리케이션 컨테이너 플랫폼을 제공한다. 오리진 프로젝트의 모든 소스 코드는 깃허브에서 아파치 라이선스 (버전 2.0)을 통해 이용이 가능하다.[4]
+`OKD(예전 이름 오픈시프트 오리진, OpenShift Origin)`는 오픈시프트 온라인, 오픈시프트 데디케이티드, 오픈시프트 컨테이너 플랫폼에 사용되는 업스트림 커뮤니티 프로젝트이다. 도커 컨테이너 패키징 코어와 쿠버네티스 컨테이너 클러스터 관리 기능을 기반에 두고 개발된 오리진은 애플리케이션 수명 관리 기능과 데브옵스 도구를 통해 증강된다. 오리진은 오픈 소스 애플리케이션 컨테이너 플랫폼을 제공한다. 오리진 프로젝트의 모든 소스 코드는 깃허브에서 아파치 라이선스 (버전 2.0)을 통해 이용이 가능하다.
 
-`오픈시프트 온라인(OpenShift Online)`은 레드햇의 퍼블릭 클라우드 애플리케이션 개발 및 호스팅 서비스이다. 온라인은 오리진 프로젝트 소스 코드의 버전 2를 제공하였으며, 아파치 라이선스 버전 2.0 하에서 이용이 가능하다.[5] 온라인은 리소스 할당 기어(gear) 하에서 구동되는 미리 빌드된 카트리지를 통해 다양한 언어, 프레임워크 데이터베이스를 지원한다. 개발자들은 오픈시프트 카트리지 API를 통해 다른 언어, 데이터베이스, 구성 요소를 추가할 수 있다.[6] 오픈시프트 3의 선호로 사용이 권장되지 않는다(deprecated).
+`오픈시프트 온라인(OpenShift Online)`은 레드햇의 퍼블릭 클라우드 애플리케이션 개발 및 호스팅 서비스이다. 온라인은 오리진 프로젝트 소스 코드의 버전 2를 제공하였으며, 아파치 라이선스 버전 2.0 하에서 이용이 가능하다. 온라인은 리소스 할당 기어(gear) 하에서 구동되는 미리 빌드된 카트리지를 통해 다양한 언어, 프레임워크 데이터베이스를 지원한다. 개발자들은 오픈시프트 카트리지 API를 통해 다른 언어, 데이터베이스, 구성 요소를 추가할 수 있다. 오픈시프트 3의 선호로 사용이 권장되지 않는다(deprecated).
 
 `오픈시프트 데디케이티드(OpenShift Dedicated)`는 레드햇의 매니지드 프라이빗 클러스터 기능으로, 도커가 제공하는 애플리케이션 컨테이너의 코어를 기반으로 빌드되며 레드햇 엔터프라이즈 리눅스의 토대 위에 쿠버네티스가 제공하는 오케스트레이션 및 관리가 포함되어 있다. 아마존 웹 서비스(AWS)와 구글 클라우드 플랫폼(GCP) 마켓플레이스를 통해 이용이 가능하다.
 
-`오픈시프트 컨테이너 플랫폼(OpenShift Container Platform)`은 레드햇의 사내(on-premises) 프라이빗 PaaS 제품으로, 도커가 제공하는 애플리케이션 컨테이너의 코어를 기반으로 빌드되며 레드햇 엔터프라이즈 리눅스의 토대 위에 쿠버네티스가 제공하는 오케스트레이션 및 관리가 포함되어 있다.
+`오픈시프트 컨테이너 플랫폼(OpenShift Container Platform)`은 레드햇의 사내(on-premises) 프라이빗 PaaS 제품으로, 도커가 제공하는 애플리케이션 컨테이너의 코어를 기반으로 빌드되며 레드햇 엔터프라이즈 리눅스의 토대 위에 쿠버네티스가 제공하는 오케스트레이션 및 관리가 포함되어 있다. (버전 4부터는 도커 대신 CRI-O를 쓴다.)
 
-참고문헌  [<i class="fas fa-link"></i> Openshift ](https://ko.wikipedia.org/wiki/%EC%98%A4%ED%94%88%EC%8B%9C%ED%94%84%ED%8A%B8)
+참고문헌  [Openshift ](https://ko.wikipedia.org/wiki/%EC%98%A4%ED%94%88%EC%8B%9C%ED%94%84%ED%8A%B8)
 
 ## 2. 사전구성
 ### 2.1. DNS 구성
 
 |  Common  | Component Name | Cluster Name | BaseDomain | A Record |
 | ------------------------- | -------------- | ------------ | ---------- | -------- |
-|          | api | openshift | vcf.local | 10.10.107.254 |
-|          | api-int| openshift | vcf.local | 10.10.107.254 |
-|     *    | apps| openshift | vcf.local | 10.10.107.10 |
-| console-openshift-console | apps| openshift | vcf.local | 10.10.107.10 |
-|     *    | apps| openshift | vcf.local | 10.10.107.10 |
-|          | bootstrap| openshift | vcf.local | 10.10.107.10 |
-|          | master0 | openshift | vcf.local | 10.10.107.11 |
-|          | master1 | openshift | vcf.local | 10.10.107.12 |
-|          | master2 | openshift | vcf.local | 10.10.107.13 |
-|          | worker1 | openshift | vcf.local | 10.10.107.14 |
-|          | worker2 | openshift | vcf.local | 10.10.107.15 |
-|          | worker3 | openshift | vcf.local | 10.10.107.16 |
+|          | api | ocp | vcf.local | 10.10.107.254 |
+|          | api-int| ocp | vcf.local | 10.10.107.254 |
+|     *    | apps| ocp | vcf.local | 10.10.107.10 |
+| console-openshift-console | apps| ocp | vcf.local | 10.10.107.10 |
+|          | bootstrap| ocp | vcf.local | 10.10.107.10 |
+|          | master1 | ocp | vcf.local | 10.10.107.11 |
+|          | master2 | ocp | vcf.local | 10.10.107.12 |
+|          | master3 | ocp | vcf.local | 10.10.107.13 |
+|          | worker1 | ocp | vcf.local | 10.10.107.14 |
+|          | worker2 | ocp | vcf.local | 10.10.107.15 |
+|          | worker3 | ocp | vcf.local | 10.10.107.16 |
+
+※ `*.apps`에는 80/443을 worker(라우터)로 보내 주는 L4 VIP 주소를 넣어야 한다. 표의 값은 당시 기록 그대로이다.
 
 {{< figure src="/images/openshift/1-3.png" title="DNS 구성" >}}
 
@@ -52,7 +54,7 @@ DHCP 구성 - NSXT로 구성을 하였다.
 
 OC를 다운로드 하기 위해 redhat에 가입 하고 Login 필요
 
-OC 다운로드 링크  [<i class="fas fa-link"></i> OC 다운로드 링크 ](https://console.redhat.com/openshift/install)
+OC 다운로드 링크  [OC 다운로드 링크 ](https://console.redhat.com/openshift/install)
 
 {{< figure src="/images/openshift/1-1.png" title="OC 다운로드#1" >}}
 PullSecret을 저장해 둔다. {{< figure src="/images/openshift/1-2.png" title="OC 다운로드#2" >}}
@@ -80,7 +82,7 @@ ssh-add ~/.ssh/id_rsa
 ```
 
 
-## 4. vCenter SSH thumbprint 얻기
+## 4. vCenter 인증서 등록
 ```shell
 openssl s_client -servername vcsa01.vcf.local -connect vcsa01.vcf.local:443 | openssl x509 | tee ca.crt
 
@@ -95,11 +97,11 @@ update-ca-certificates
 [RHCOS Download Link](https://mirror.openshift.com/pub/openshift-v4/dependencies/rhcos/latest/)
 
 ```shell
-wget https://mirror.openshift.com/pub/openshift-v4/dependencies/rhcos/latest/latest/rhcos-vmware.x86_64.ova
+wget https://mirror.openshift.com/pub/openshift-v4/dependencies/rhcos/4.7/latest/rhcos-vmware.x86_64.ova
 ```
 또는 아래와 같이 GUI에서 다운로드 받을 수 있다.
 
-{{< figure src="/images/openshift/5-1.png" title="RHCOS OVA GUI 다운로드#2" >}}
+{{< figure src="/images/openshift/5-1.png" title="RHCOS OVA GUI 다운로드#1" >}}
 {{< figure src="/images/openshift/5-2.png" title="RHCOS OVA GUI 다운로드#2" >}}
 {{< figure src="/images/openshift/5-3.png" title="RHCOS OVA GUI 다운로드#3" >}}
 {{< figure src="/images/openshift/5-4.png" title="RHCOS OVA GUI 다운로드#4" >}}
@@ -115,7 +117,7 @@ wget https://mirror.openshift.com/pub/openshift-v4/dependencies/rhcos/latest/lat
 {{< figure src="/images/openshift/5-12.png" title="vSphere Temp Upload#8" >}}
 
 ## 6. OC Install
-{{< admonition tip "SSL 구성" >}}
+{{< admonition tip "install-config 구성" >}}
 
 install-config.yaml 참조
 ```shell
@@ -141,22 +143,22 @@ networking:
   - cidr: 10.128.0.0/14
     hostPrefix: 23
   machineNetwork:
-  - cidr: 10.0.0.0/16
+  - cidr: 10.10.107.0/24
   networkType: OpenShiftSDN
   serviceNetwork:
   - 172.30.0.0/16
 platform:
   vsphere:
     apiVIP: 10.10.107.254
-    cluster: OBCLUSTER
-    datacenter: OBDC
+    cluster: CLUSTER01
+    datacenter: DC01
     defaultDatastore: vsanDatastore
     ingressVIP: 10.10.107.253
     network: LS-MGMT-10.10.107.x
     password: <직접-발급한-값>
     username: administrator@vsphere.local
-    vCenter: vcsa01.vcf.local
-  fips: false
+    vcenter: vcsa01.vcf.local
+fips: false
 publish: External
 pullSecret: 'full secret 넣어줘야함'
 sshKey: |
@@ -194,7 +196,9 @@ status: {}
 ```
 ignition 실행
 ```shell
+cd ~
 openshift-install create ignition-configs --dir ocp
+cd ~/ocp
 ```
 L4 VIP로 설정 필요
 ```shell
@@ -204,7 +208,7 @@ cat << EOF | tee append-bootstrap.ign
     "config": {
       "merge": [
         {
-          "source": "http://10.10.107.254:8080/bootstrap.ign" ## L4 VIP로 변경
+          "source": "http://10.10.107.254:8080/bootstrap.ign"
         }
       ] 
     },
@@ -233,8 +237,8 @@ NGINX 설치
 ```shell
 apt update && apt upgrade -y
 
-make로 설치
-apt install gcc libpcre3 libpcre3-dev libssl-dev make -y
+## make로 설치
+apt install gcc libpcre3 libpcre3-dev libssl-dev zlib1g-dev libgd-dev make -y
 
 mkdir -p /var/tmp/src && cd /var/tmp/src
 wget http://nginx.org/download/nginx-1.20.2.tar.gz
@@ -269,7 +273,7 @@ WantedBy=multi-user.target
 nginx.conf 설정 
 ```shell
 ## 아래 내용 추가
-vi etc/nginx/nginx.conf 
+vi /etc/nginx/nginx.conf 
 
 worker_processes auto;                    ## 추가  
 error_log /var/log/nginx/error.log;       ## 추가
@@ -308,12 +312,14 @@ http {
         location = /50x.html {
             root   html;
         }
+    }
     include /etc/nginx/conf.d/*.conf;   ## 추가
 }
 
 ```
 웹 구성
 ```shell
+mkdir -p /etc/nginx/conf.d /etc/nginx/stream.conf.d
 cat << EOF | tee /etc/nginx/conf.d/openshift.conf
 server {
     listen       8080;
@@ -351,6 +357,7 @@ systemctl enable nginx
 {{< figure src="/images/openshift/8-3.png" title="Image 구성#3" >}}
 base64로 변경한 값을 여기서 넣어 준다.
 bootstrap : cat append-bootstrap.64 , 마스터 : cat master.64 , Worker : cat worker.64 의 값을 넣어 주면 됨
+그리고 VM Options > Advanced > Configuration Parameters 에 disk.EnableUUID = TRUE 도 추가 해준다.
 {{< figure src="/images/openshift/8-4.png" title="Image 구성#4" >}}
 
 ## 9. L4 구성
@@ -441,6 +448,9 @@ systemctl restart nginx
 ```
 ## 10. 완료 후 확인
 ```shell
+## bootstrap 완료를 기다린 뒤 L4에서 bootstrap 제거
+openshift-install wait-for bootstrap-complete --dir ~/ocp --log-level=info
+
 export KUBECONFIG=<installation_directory>/auth/kubeconfig
 
 예시
@@ -452,7 +462,7 @@ oc get clusterversion
 ```
 {{< figure src="/images/openshift/10-1.png" title="완료#1" >}}
 
-```sehll
+```shell
 oc get clusteroperators
 
 oc describe clusterversion
@@ -538,8 +548,9 @@ oc whoami --show-token
 
 ### 12.2. AD 연동
 
-LDPAS를 구성하기 위한 configmap 생성
-```sehll
+LDAPS를 구성하기 위한 configmap 생성
+```shell
+oc create secret generic ldap-secret --from-literal=bindPassword=<LDAP-비밀번호> -n openshift-config
 oc create configmap ca-config-map --from-file=ca.crt=/path/to/ca -n openshift-config
 ```
 만약 LDAPS로 구성을 하지 않았으면 insecure: true, ca 항목을 삭제, url을 ldap으로 변경을 해주면 된다.
@@ -607,7 +618,7 @@ rfc2307:
         derefAliases: never
         pageSize: 0
     userUIDAttribute: dn
-    userNameAttributes: [ cn ]
+    userNameAttributes: [ sAMAccountName ]
     tolerateMemberNotFoundErrors: true
     tolerateMemberOutOfScopeErrors: true
     
@@ -653,15 +664,6 @@ metadata:
     app: cronjob-ldap-group-sync
 
 ---
-kind: ServiceAccount
-apiVersion: v1
-metadata:
-  name: ldap-group-syncer
-  namespace: openshift-authentication
-  labels:
-    app: cronjob-ldap-group-sync
-root@ubuntu:/var/tmp/oc/ldaps#
-root@ubuntu:/var/tmp/oc/ldaps# cat clusterrole.yaml
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
@@ -699,7 +701,7 @@ EOF
 ```
 
 LDAP의 자동 Sync를 구성하기 위해 config-map 및 job 설정
-witelist / balcklist의 경우 ldapsearch에서 distinguishedName: CN=test test,OU=tanzu,DC=tkg,DC=io 이부분의 이름으로 넣어야함. , 만약 별도로 witelist / blacklist가 필요 없으면 제거 해도 된다.
+whitelist / blacklist의 경우 ldapsearch에서 distinguishedName: CN=test test,OU=tanzu,DC=tkg,DC=io 이부분의 이름으로 넣어야함. , 만약 별도로 whitelist / blacklist가 필요 없으면 제거 해도 된다.
 
 ```shell
 cat << EOF | tee ldap-sync-cm-cron.yaml
@@ -829,8 +831,13 @@ spec:
 EOF
 ```
 
-이후에 자동으로 싱크가 되는 것을 알수 있다. 만약에 그룹을 추가 했는대 그 그룹만 막고 싶으면 blacklist, 또는 기존에 있는 것만 하고 자동 싱크 하고 싶으면 witelist를 적용 하면된다. 
-흠 생각에는 그냥 witelist 방식으로만 적용하면 될 것으로 보인다. 만약에 필요 하다면 필요 없이 모든 그룹을 자동 싱크 하겠따면 witelist / blaklist는 필요 없다.
+아래와 같이 적용 해준다.
+```shell
+oc apply -f ldap-sync-sa-clusterrole.yaml
+oc apply -f ldap-sync-cm-cron.yaml
+```
+이후에 자동으로 싱크가 되는 것을 알수 있다. 만약에 그룹을 추가 했는대 그 그룹만 막고 싶으면 blacklist, 또는 기존에 있는 것만 하고 자동 싱크 하고 싶으면 whitelist를 적용 하면된다. 
+흠 생각에는 그냥 whitelist 방식으로만 적용하면 될 것으로 보인다. 만약에 모든 그룹을 자동 싱크 하겠다면 whitelist / blacklist는 필요 없다.
 
 자동 싱크가 되었으면 해당하는 그룹에 권한을 준다.
 ```shell

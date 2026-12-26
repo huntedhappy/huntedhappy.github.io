@@ -5,13 +5,14 @@ weight: 4
 description: "쿠버네티스 Ingress에 NGINX App Protect(NAP)를 설치하고 WAF 정책을 적용해 웹 공격 차단을 시험하는 과정을 정리했습니다."
 aliases: ["/nap/", "/ko/nap/"]
 cover: /images/covers/nap.png
-tags: ["nap", "tanzu", "k8s", "devops"]
+tags: ["NGINX", "WAF", "Kubernetes", "보안"]
+changed: "NGINX App Protect WAF는 F5 WAF for NGINX로 이름이 바뀌었습니다. 글의 Ingress v1beta1은 쿠버네티스 1.22에서, PodSecurityPolicy는 1.25에서 없어졌습니다. NGINX Ingress Controller 4.0부터는 NGINX Plus 실행에 JWT 라이선스도 필요합니다."
 ---
 
 {{< written >}}
 
 ## 1. NAP?
-NAP(NGINX App Protect)은 WAF and DoS Protection을 제공 한다. NGINX Plus에서 제공을 하며 컨테이너 환경에서 App을 보호 하기 위한 솔루션이다. 대부분 컨테이너 환경에서 Ingress를 NGINX로 많이 사용 할 것이다. NGINX PLUS 라이센스를 구매 하면 NAP을 사용 할 수 있다.
+NAP(NGINX App Protect)은 WAF and DoS Protection을 제공 한다. NGINX Plus에서 제공을 하며 컨테이너 환경에서 App을 보호 하기 위한 솔루션이다. 대부분 컨테이너 환경에서 Ingress를 NGINX로 많이 사용 할 것이다. NGINX Plus 위에서 동작하며, NAP은 별도 구독(라이센스)이 있어야 사용 할 수 있다.
 
 ## 2. 사전 구성
 * Docker v18.09+
@@ -20,7 +21,7 @@ NAP(NGINX App Protect)은 WAF and DoS Protection을 제공 한다. NGINX Plus에
 * Helm3
 * OpenSSL
 * https://github.com/OpenVPN/easy-rsa.git
-* apt install git \  make \ make-guile 
+* apt install git make 
 
 ## 3. 설치
 Namespace 생성 후 easy-rsa git clone
@@ -69,7 +70,7 @@ kubectl get secret -n ingress-nginx
 cd /var/tmp
 
 ## nap을 위한 yaml파일 다운로드
-git clone https://github.com/nginxinc/kubernetes-ingress/
+git clone https://github.com/nginx/kubernetes-ingress/
 
 ## nap을 위한 helm repo 주소 추가
 helm repo add nginx-stable https://helm.nginx.com/stable
@@ -84,14 +85,14 @@ git checkout v1.11.3
 {{< figure src="/images/nap/1-7.png" title="git checkout" >}}
 
 라이센스 발급 30일 trial을 받을 수 있다. 가입 필요
-[NAP 발급 링크](https://www.nginx.com/free-trial-request-nginx-ingress-controller/)
+[NAP 발급 링크](https://www.f5.com/trials)
 
 미리 Harbor에 ingress-nginx project 생성이 되어 있어야함
 
 ```shell
-REGISTRY=<registry IP or FQDN>
-NS=<your namespace>
-REGISTRY=10.10.110.4
+## REGISTRY={registry IP or FQDN}
+## NS={your namespace}
+REGISTRY=10.10.106.46
 NS=ingress-nginx
 ```
 {{< figure src="/images/nap/1-8.png" title="Harbor 확인" >}}
@@ -134,7 +135,7 @@ cp values-plus.yaml values-plus.yaml.orig
 ```
 {{< figure src="/images/nap/1-15.png" title="Helm Value 복사" >}}
 
-복사한 파일을 열어 보면 아래와 같이 되어 있는대 수정해줘야 하는 부분을 수정 해준다.
+복사한 파일을 열어 보면 아래와 같이 되어 있는데 수정해줘야 하는 부분을 수정 해준다.
 
 ```shell
 ## vi 편집
@@ -175,7 +176,7 @@ controller:
     imagePullSecretName: "regcred"
 ```
 
-PSP를 혀용하기 위해 해당 파일을 실행 해준다.
+PSP를 허용하기 위해 해당 파일을 실행 해준다.
 ```shell
 kubectl apply -f https://raw.githubusercontent.com/f5devcentral/f5-bd-tanzu-tkg-nginxplus/main/nginx-psp.yaml
 ```
@@ -185,7 +186,7 @@ HELM 실행
 ```shell
 kubectl create secret generic regcred --from-file=.dockerconfigjson=$HOME/.docker/config.json --type=kubernetes.io/dockerconfigjson -n ingress-nginx
 
-helm install nap nginx-stable/nginx-ingress -f values-plus.yaml -n ingress-nginx
+helm install nap nginx-stable/nginx-ingress --version 0.9.3 -f values-plus.yaml -n ingress-nginx
 ```
 
 {{< figure src="/images/nap/1-17.png" title="helm으로 nap 설치" >}}
@@ -207,6 +208,7 @@ wget https://raw.githubusercontent.com/f5devcentral/f5-bd-tanzu-tkg-nginxplus/ma
 wget https://raw.githubusercontent.com/f5devcentral/f5-bd-tanzu-tkg-nginxplus/main/cafe.yaml
 wget https://raw.githubusercontent.com/f5devcentral/f5-bd-tanzu-tkg-nginxplus/main/cafe-ingress.yaml
 
+kubectl create ns test
 kubectl apply -f cafe-rbac.yaml -n test
 kubectl apply -f cafe.yaml -n test
 
@@ -238,14 +240,14 @@ wget https://raw.githubusercontent.com/f5devcentral/f5-bd-tanzu-tkg-nginxplus/ma
 wget https://raw.githubusercontent.com/f5devcentral/f5-bd-tanzu-tkg-nginxplus/main/ap-logconf.yaml
 
 kubectl apply -f  ap-apple-uds.yaml -n test
-kubeclt apply -f  ap-dataguard-alarm-policy.yaml -n test
+kubectl apply -f  ap-dataguard-alarm-policy.yaml -n test
 kubectl apply -f  ap-logconf.yaml -n test
 ```
 
 ingress에 annotation을 설정
 ```shell
 wget https://raw.githubusercontent.com/f5devcentral/f5-bd-tanzu-tkg-nginxplus/main/cafe-ingress-ap.yaml
-kubectl get pod -n ingress-nginx -o wide
+kubectl get pod,svc -n ingress-nginx -o wide
 
 ## vi 편집 실행
 vi cafe-ingress-ap.yaml
@@ -262,7 +264,8 @@ metadata:
     appprotect.f5.com/app-protect-security-log-destination: "syslog:server=SYSLOG:514"
 spec:
   ingressClassName: nginx # use only with k8s version >= 1.18.0
-  tls:  - hosts:
+  tls:
+  - hosts:
     - cafe.vcf.local  ## 인증서와 동일한 도메인으로 변경
   rules:
   - host: cafe.vcf.local ## 인증서와 동일한 도메인으로 변경
@@ -290,7 +293,7 @@ kubectl apply -n test -f cafe-ingress-ap-syslog.yaml
 kubectl get ingress -n test
 
 ## 아래 명령어로 annotation을 확인 할 수 있다.
-kubrectl get ingress cafe-ingress -n test -o yaml
+kubectl get ingress cafe-ingress -n test -o yaml
 ```
 
 {{< figure src="/images/nap/2-4.png" title="Annotation 확인." >}}
@@ -298,7 +301,7 @@ kubrectl get ingress cafe-ingress -n test -o yaml
 ```shell
 kubectl get pod -n ingress-nginx
 
-LOG 확인
+## LOG 확인
 kubectl -n ingress-nginx exec -it syslog-65d847447d-ghbvq -- tail -f /var/log/messages
 ```
 {{< figure src="/images/nap/2-5.png" title="syslog pod 확인." >}}
@@ -309,22 +312,23 @@ kubectl -n ingress-nginx exec -it syslog-65d847447d-ghbvq -- tail -f /var/log/me
 LOG를 좀 가시적이게 표현하기 위해 ELK를 구성
 
 ### 5.1. Elastic 연동
-logstach를 5144로 구성한 이유는 Logstach 구성시 514가 well-known 포트라 5144로 변경
+logstash를 5144로 구성한 이유는 Logstash 구성시 514가 well-known 포트라 5144로 변경
 logstash yaml 파일, [logstash_test.yaml](/files/logstash_test.yaml).
 
-{{< figure src="/images/nap/5-1.png" title="logstach 확인." >}}
+{{< figure src="/images/nap/5-1.png" title="logstash 확인." >}}
 
 ingress 설정에서 syslog server 를 logstash cluster IP로 설정
-{{< figure src="/images/nap/5-2.png" title="annotation에서 logstach로 syslog IP 변경 ." >}}
+{{< figure src="/images/nap/5-2.png" title="annotation에서 logstash로 syslog IP 변경 ." >}}
 
 해당 파일을 다운로드 받는다.
 
-[<i class="fas fa-link"></i> Dashboard 링크 ](https://github.com/f5devcentral/f5-waf-elk-dashboards)
+[Dashboard 링크 ](https://github.com/f5devcentral/f5-waf-elk-dashboards)
 
 ```shell
 mkdir /var/tmp/kibana
 cd /var/tmp/kibana
-cp false-positives-dashboards.ndjson overview-dashboard.ndjson /var/tmp/kibana
+git clone https://github.com/f5devcentral/f5-waf-elk-dashboards.git
+cp f5-waf-elk-dashboards/kibana/*.ndjson /var/tmp/kibana
 ```
 {{< figure src="/images/nap/5-3.png" title="파일 다운로드" >}}
 
@@ -333,7 +337,7 @@ cp false-positives-dashboards.ndjson overview-dashboard.ndjson /var/tmp/kibana
 ```shell
 cd /var/tmp
 
-KIBANA_URL= {FQDN or IP}
+## KIBANA_URL={FQDN or IP}
 KIBANA_URL=http://kibana.vcf.local:5601
 
 jq -s . kibana/overview-dashboard.ndjson | jq '{"objects": . }' | \
@@ -353,4 +357,4 @@ kibana접속 후 index patterns에 waf-logs-* 확인
 {{< figure src="/images/nap/5-4.png" title="kibana 확인" >}}
 {{< figure src="/images/nap/5-5.png" title="kibana 대시보드 확인" >}}
 
-[<i class="fas fa-link"></i> 참고문헌 ](https://devcentral.f5.com/s/articles/Deploying-NGINXplus-with-AppProtect-in-Tanzu-Kubernetes-Grid)
+[참고문헌 ](https://devcentral.f5.com/s/articles/Deploying-NGINXplus-with-AppProtect-in-Tanzu-Kubernetes-Grid)

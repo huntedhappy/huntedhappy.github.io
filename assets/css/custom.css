@@ -30,7 +30,7 @@ body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans
 .written{color:var(--mut);font-size:.925rem;border-bottom:1px solid var(--rule);padding-bottom:.9rem;margin-top:1rem}
 .adm{border-radius:.5rem;padding:.9rem 1.1rem;margin:1.25rem 0;background:var(--info)}
 .adm-tip{background:var(--tip)}.adm-warning{background:var(--warn)}.adm-danger{background:var(--dang)}
-.adm-title{font-weight:700;margin:0 0 .35rem}.adm-body>:first-child{margin-top:0}
+.adm-title{font-weight:700;margin:0 0 .35rem}summary.adm-title{cursor:pointer;margin:0}details.adm[open]>summary{margin-bottom:.6rem}.adm-body>:first-child{margin-top:0}
 .ver{font-size:.8em;border:1px solid var(--rule);border-radius:.25rem;padding:.05rem .35rem}
 .content iframe{max-width:100%;height:auto;aspect-ratio:16/9}
 .content figure img{max-width:100%;height:auto}

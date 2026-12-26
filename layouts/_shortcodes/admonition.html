@@ -1,6 +1,13 @@
 {{- $type := .Get 0 | default "note" -}}
 {{- $title := .Get 1 | default "" -}}
+{{- $fold := eq (printf "%v" (.Get 2)) "false" -}}
 {{- $map := dict "tip" "tip" "info" "info" "note" "info" "example" "info" "warning" "warning" "danger" "danger" -}}
-<div class="adm adm-{{ index $map $type | default "info" }}">
+{{- $class := printf "adm adm-%s" (index $map $type | default "info") -}}
+{{- $body := .Inner | .Page.RenderString (dict "display" "block") -}}
+{{- if $fold -}}
+<details class="{{ $class }}"><summary class="adm-title">{{ $title | markdownify }}</summary><div class="adm-body">{{ $body }}</div></details>
+{{- else -}}
+<div class="{{ $class }}">
 {{- with $title }}<p class="adm-title">{{ . | markdownify }}</p>{{ end -}}
-<div class="adm-body">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div></div>
+<div class="adm-body">{{ $body }}</div></div>
+{{- end -}}

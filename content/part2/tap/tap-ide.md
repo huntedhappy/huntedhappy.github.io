@@ -5,7 +5,7 @@ weight: 6
 description: "Windows의 VS Code에서 Docker Desktop 없이 Tanzu Application Platform(TAP) 1.6의 라이브 업데이트를 쓰는 방법을 정리했습니다."
 aliases: ["/tap-ide/", "/ko/tap-ide/"]
 cover: /images/covers/tap-ide.png
-tags: ["tanzu", "k8s", "devops"]
+tags: ["Tanzu", "TAP", "VS Code"]
 ---
 
 {{< written >}}
@@ -25,12 +25,12 @@ LSP의 경우 개발자에게 로컬 소스 코드를 TAP 클러스터에 원활
 해당 패키지는 iterate 및 full 프로파일에서만 지원하며, 만약 제외를 하고 싶으면 local-source-proxy.apps.tanzu.vmware.com 을 tap-values.yaml에서 제외 하면 된다.
 
 로컬 소스 프록시를 사용하면 개발자는 아래와 같은 이득을 얻을 수 있다.
-> 엔트 포인트, 자격 증명, 인증서 등 레지스트리 세부 사항을 알 필요 없이 외부 레지스트리를 사용 할 수 있다. 기존에는 Source주소를 적었어야 한다. 이를 통해 개발자 워크스테이션에 레지스트리 자격 증명을 배포해야 하는 플랙폼 및 앱 운영자의 부담이 줄어든다.
+> 엔드포인트, 자격 증명, 인증서 등 레지스트리 세부 사항을 알 필요 없이 외부 레지스트리를 사용 할 수 있다. 기존에는 Source주소를 적었어야 한다. 이를 통해 개발자 워크스테이션에 레지스트리 자격 증명을 배포해야 하는 플랫폼 및 앱 운영자의 부담이 줄어든다.
 > 소스 이미지 위치를 제공하지 않고 IDE 확장을 포함한 모든 매커니즘을 통해 로컬 소스에서 워크로드를 배포한다. 개발자는 로컬 컴퓨터에서 레지스트리 자격 증명을 관리하거나 로컬 소스가 업로드된 위치를 추적하지 않고도 어플리케이션을 원할하게 배포 할 수 있다. 
 
 ※ 위에 말은 반은 맞고 반은 틀린거 같다. 윈도우에서는 레지스트리의 자격증명을 안넣으면 에러가 난다.
 
-Tilt 파일을 생성 할 때 아래와 같이 --source-image를 없어도 된다고 나와 있지만 실제적으로 해보면 리눅스는 필요 없으나, 윈도우에서는 안된다. 
+Tilt 파일을 생성 할 때 아래와 같이 --source-image가 없어도 된다고 나와 있지만 실제적으로 해보면 리눅스는 필요 없으나, 윈도우에서는 안된다. 
 
 {{< figure src="/images/tap-ide/1-1.png" title="LSP 구조" >}}
 
@@ -73,7 +73,7 @@ k8s_custom_deploy(
                " --namespace " + NAMESPACE +
                " --source-image " + SOURCE_IMAGE + 
                " --local-path " + LOCAL_PATH +
-               " --yes >/null" +
+               " --yes >NUL" +
                " && kubectl get workload tanzu-java-web-app-test --namespace " + NAMESPACE + " -o yaml",
     delete_cmd="tanzu apps workload delete -f config/workload.yaml --namespace " + NAMESPACE + " --yes",
     deps=['pom.xml', './target/classes'],
@@ -88,7 +88,7 @@ k8s_resource('tanzu-java-web-app-test', port_forwards=["8080:8080"],
 allow_k8s_contexts('iterate-cluster-admin@iterate-cluster')
 ```
 
-LSP의 설정이 제대로 들어 갔는지 확인이 필요 하다.
+LSP를 쓰려면 tap-values.yaml에 local_source_proxy의 repository와 push_secret을 먼저 넣어야 한다. 그 다음 LSP의 설정이 제대로 들어 갔는지 확인이 필요 하다.
 ```shell
 tanzu apps lsp health
 

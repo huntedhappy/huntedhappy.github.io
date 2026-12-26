@@ -5,13 +5,13 @@ weight: 6
 description: "Active Directory에 LDAPS를 구성하는 방법입니다. ldapsearch를 IP로 하면 실패하는 이유와, IP를 SAN에 넣은 인증서를 만들어 등록하는 과정을 다룹니다."
 aliases: ["/ldaps/", "/ko/ldaps/"]
 cover: /images/covers/ldaps.jpg
-tags: ["Ldpas"]
+tags: ["LDAP", "Active Directory", "인증서"]
 ---
 
 {{< written >}}
 
 ## 1. LDAP Over SSL
-대략 설명 보다. 이미지를 많이 첨부
+대략 설명 보다 이미지를 많이 첨부
 
 LDAPS를 구성 할 경우 IP로 ldapsearch를 하면 실패하는 경우를 보게 될 것이다.
 FQDN인증서를 확인 하면 FQDN만 구성이 되어 있는 것을 알 수 있다. 
@@ -26,7 +26,7 @@ ldapsearch -x -H ldaps://10.10.241.2 -D 'cn=administrator,cn=users,dc=tkg,dc=io'
 ## 에러
 ldap_sasl_bind(SIMPLE): Can't contact LDAP server (-1)
 ```
-{{< figure src="/images/ldaps/1-2.png" title="Ldaps Falied" >}}
+{{< figure src="/images/ldaps/1-2.png" title="Ldaps Failed" >}}
 
 윈도우에서 certlm.msc 실행
 
@@ -48,7 +48,7 @@ certlm.msc > 개인용 > 모든 작업 > 고급 작업 > 사용자 지정 요청
 
 인증서 생성
 ```powershell
-certreq -submit -sttrib "CertificateTemplate:webserver" certreq.req certreq.cer
+certreq -submit -attrib "CertificateTemplate:webserver" certreq.req certreq.cer
 ```
 {{< figure src="/images/ldaps/1-15.png" title="certlm #12" >}}
 
@@ -63,9 +63,9 @@ certlm.msc > 개인용 > 인증서 > 모든 작업 > 가져오기
 {{< figure src="/images/ldaps/1-20.png" title="인증서 등록#5" >}}
 {{< figure src="/images/ldaps/1-21.png" title="인증서 등록#6" >}}
 
-등록 확인
+등록 확인 (바로 반영되지 않으면 도메인 컨트롤러를 재시작한다.)
 {{< figure src="/images/ldaps/1-22.png" title="인증서 등록 확인#1" >}}
 {{< figure src="/images/ldaps/1-23.png" title="인증서 등록 확인#2" >}}
 
-Ldapsearch를 IP로 했을 때 성공 하는 것을 확인 할 수 있다.
-{{< figure src="/images/ldaps/1-24.png" title="인증서 등록 확인#2" >}}
+Ldapsearch를 IP로 했을 때 성공 하는 것을 확인 할 수 있다. (ldapsearch를 실행하는 리눅스가 발급한 CA를 믿어야 한다. /etc/ldap/ldap.conf의 TLS_CACERT에 CA 인증서를 지정한다.)
+{{< figure src="/images/ldaps/1-24.png" title="IP로 ldapsearch 성공" >}}

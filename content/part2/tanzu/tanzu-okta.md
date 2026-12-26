@@ -5,7 +5,8 @@ weight: 4
 description: "Tanzu Kubernetes Grid의 사용자 인증을 Okta(OIDC)와 연동하는 방법입니다. Okta 애플리케이션 등록, Tanzu 구성, 로그인 시험까지 정리했습니다."
 aliases: ["/tanzu-okta/", "/ko/tanzu-okta/"]
 cover: /images/covers/tanzu-okta.png
-tags: ["tanzu", "k8s", "OKTA", "OIDC", "devops"]
+tags: ["Tanzu", "TKG", "Okta", "OIDC"]
+changed: "독립형 Tanzu Kubernetes Grid(TKG)는 2.5.4가 마지막 정식 버전입니다. Broadcom은 vSphere Supervisor와 VKS(vSphere Kubernetes Service)로 옮기도록 안내합니다."
 ---
 
 {{< written >}}
@@ -26,7 +27,7 @@ Application 추가
 {{< figure src="/images/okta/1-2.png" title="Apps 추가" >}}
 {{< figure src="/images/okta/1-3.png" title="Apps 추가" >}}
 
-redirect URIs는 kubectl get svc를 통해 확인
+redirect URIs는 kubectl get svc -A를 통해 pinniped-supervisor의 EXTERNAL-IP를 확인한 뒤 https://{EXTERNAL-IP}/callback 으로 입력
 {{< figure src="/images/okta/1-4.png" title="Apps 추가" >}}
 
 {{< figure src="/images/okta/1-5.png" title="Redirect URIs 확인" >}}
@@ -52,23 +53,21 @@ echo -n '{CLIENT SECRETS}' | base64
 TANZU MGMT 에서 OIDC 부분을 찾은 후 파일 수정
 ```shell
 
-IDENTITY_MANAGEMENT_TYPE: "oidc"
-
 #! Settings for IDENTITY_MANAGEMENT_TYPE: "oidc"
 CERT_DURATION: 2160h
 CERT_RENEW_BEFORE: 360h
 IDENTITY_MANAGEMENT_TYPE: oidc
-OIDC_IDENTITY_PROVIDER_CLIENT_ID: 0oa2i[...]NKst4x7
-OIDC_IDENTITY_PROVIDER_CLIENT_SECRET: <encoded:LVVnMFNsZFIy[...]TMTV3WUdPZDJ2Xw==>
+OIDC_IDENTITY_PROVIDER_CLIENT_ID: {CLIENT ID}
+OIDC_IDENTITY_PROVIDER_CLIENT_SECRET: <encoded:{base64로 변환한 값}>
 OIDC_IDENTITY_PROVIDER_GROUPS_CLAIM: groups
 OIDC_IDENTITY_PROVIDER_ISSUER_URL: https://dev-[...].okta.com
 OIDC_IDENTITY_PROVIDER_SCOPES: openid,profile,email,groups,offline_access
 OIDC_IDENTITY_PROVIDER_USERNAME_CLAIM: email
 ```
 
-## 4. SA 생성 후 TEST
+## 4. ClusterRoleBinding 생성 후 TEST
 
-SA 생성
+ClusterRoleBinding 생성
 ```shell
 kubectl create clusterrolebinding id-mgmt-test-user --clusterrole cluster-admin --user {mail address}
 ```

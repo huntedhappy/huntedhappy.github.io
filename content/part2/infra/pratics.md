@@ -1,11 +1,12 @@
 ---
-title: "쿠버네티스 실습"
+title: "NGINX, PHP, MySQL 연동과 Go 따라 하기"
 date: 2022-01-20T23:06:47+09:00
 weight: 6
 description: "Ubuntu에서 NGINX, PHP, MySQL을 연동하는 방법과 Go 언어 기초 문법을 예제로 따라 해 본 실습 기록입니다."
-aliases: ["/pratics/", "/ko/pratics/"]
+aliases: ["/pratics/", "/ko/pratics/", "/part2/kubernetes/pratics/"]
 cover: /images/covers/pratics.jpg
-tags: ["practice"]
+tags: ["Go", "PHP", "MySQL", "NGINX"]
+changed: "PHP 7.4, MySQL 8.0, Ubuntu 20.04는 일반 지원이 끝났습니다. 새로 만든다면 지원 중인 버전을 쓰고, MySQL 문자 집합은 utf8 대신 utf8mb4를 씁니다."
 ---
 
 {{< written >}}
@@ -27,7 +28,7 @@ tags: ["practice"]
 * PHP
 
 #### PDO
-PDO(PHP Data Objects)란 여러가지 데이터베이스를 제어하는 방법을 표준화시킨 것이다. 데이터베이스는 다양한 종류가 있다. 그리고 종류에 따라서 서로 다른 드라이브를 사용해 왔는데 드라이브의 종류에 따라서 데이터베이스를 제어하기 위한 API가 달랐다. PDO를 사용하면 동일한 방법으로 데이터베이스를 제어할 수 있다.
+PDO(PHP Data Objects)란 여러가지 데이터베이스를 제어하는 방법을 표준화시킨 것이다. 데이터베이스는 다양한 종류가 있다. 그리고 종류에 따라서 서로 다른 드라이버를 사용해 왔는데 드라이버의 종류에 따라서 데이터베이스를 제어하기 위한 API가 달랐다. PDO를 사용하면 동일한 방법으로 데이터베이스를 제어할 수 있다.
 
 PDO를 사용하기 위해서는
 
@@ -35,7 +36,8 @@ PDO를 사용하기 위해서는
 ## 해당 파일에서
 vi /etc/php/7.4/fpm/php.ini
 
-## 아래 pdo_mysql 주석을 제거 한다.
+## 아래 pdo_mysql 주석을 제거 한다. (php7.4-mysql 패키지가 필요하다. 패키지가 이미 켜 두었다면 이 단계는 건너뛴다)
+## 바꾼 뒤 sudo systemctl restart php7.4-fpm 으로 다시 시작한다.
 ;extension=pdo_firebird
 extension=pdo_mysql
 ;extension=pdo_oci
@@ -249,12 +251,12 @@ DB에서도 수정이 되는 것을 확인 할 수 있다.
 {{< figure src="/images/practice/1-6.png" title="수정#3" >}}
 
 
-[<i class="fas fa-link"></i> 자료출처: 생활코딩](https://opentutorials.org/module/6/5155)
+[자료출처: 생활코딩](https://opentutorials.org/module/6/5155)
 
 
 ## 2. GOLANG
 
-[<i class="fas fa-link"></i> fmt link](https://pkg.go.dev/fmt)
+[fmt link](https://pkg.go.dev/fmt)
 
 ### 2.1. Hello World
 
@@ -264,7 +266,7 @@ package main
 import "fmt"
 
 func main() {
-    fmt.println("Hello World")
+    fmt.Println("Hello World")
 }
 ```
 {{< figure src="/images/practice/2-1.png" title="Hello World" >}}
@@ -313,16 +315,16 @@ func main() {
 }
 ```
 {{< figure src="/images/practice/2-4.png" title="printf#1" >}}
-{{< figure src="/images/practice/2-5.png" title="printf#2" >}}
+{{< figure src="/images/practice/2-5.png" title="printf#2 (Println으로 실행하면 %v가 그대로 나온다)" >}}
 
 ### 2.4. Data Type
 
-[<i class="fas fa-link"></i> Golang DataType](https://www.tutorialspoint.com/go/go_data_types.htm)
+[Golang DataType](https://www.tutorialspoint.com/go/go_data_types.htm)
 
 설정한 DataType을 확인 할 수 있다.
 fmt.Printf("Welcome to %T booking application\n", conferenceName)
 
-var conferenceName = "Go Confernece" -> conferenceName := "Go Conference" 로 하면 알아서 타입을 변경 해준다. 만약 숫자를 집어 넣으면 알아서 int로 변경을 해줌
+`var conferenceName = "Go Conference"` -> `conferenceName := "Go Conference"` 로 줄여 쓸 수 있다. 둘 다 넣은 값에 맞춰 알아서 타입을 정해 준다. 만약 정수를 집어 넣으면 알아서 int로 정해 줌
 
 ```go
 package main
@@ -358,11 +360,12 @@ func main() {
 {{< figure src="/images/practice/2-9.png" title="datatype#4" >}}
 
 
-### 2.4. INPUT, 포인터를 사용해야한다.
+### 2.4-1. INPUT, 포인터를 사용해야한다.
 
-& <- 포인터를 사용
-fmt.Scan(&useraName) 을하면 사용자가 입력을 할 수 있게 해준다.
-포인터를 사용하지 않을 경우 저장된 메모리 값을 확인 할 수 있다.
+`&` <- 포인터를 사용(변수의 메모리 주소)
+
+`fmt.Scan(&userName)` 을 하면 사용자가 입력한 값을 변수에 넣어 준다.
+`&` 없이 변수만 넘기면 입력을 받지 못한다. 메모리 주소는 `fmt.Println(&userName)` 처럼 출력하면 확인 할 수 있다.
 
 ```go
 package main
@@ -519,7 +522,7 @@ func main() {
 	fmt.Printf("The whole slice: %v\n", bookings)
 	fmt.Printf("The first value: %v\n", bookings[0])
 	fmt.Printf("The first type: %T\n", bookings)
-	fmt.Printf("The first lgenth: %v\n", len(bookings))
+	fmt.Printf("The first length: %v\n", len(bookings))
 
 	fmt.Printf("Thank you %v %v for booking %v tickets. You will receive a confirmation email at %v\n", firstName, lastName, userTickets, email)
 	fmt.Printf("%v tickets remaining for %v\n", remainingTickets, conferenceName)
@@ -802,9 +805,9 @@ func bookTicket(userTickets uint, firstName string, lastName string, email strin
 
 ### 2.10. package
 
-helper.go 파일 생성
+helper.go 파일 생성. 파일이 둘이 되므로 `go run main.go` 대신 `go run .` 로 실행한다. go.mod가 없으면 먼저 `go mod init GOLANG` 을 실행한다.
 
-```shell
+```go
 package main
 
 import "strings"
@@ -915,6 +918,8 @@ func bookTicket(userTickets uint, firstName string, lastName string, email strin
 ```
 
 ### 2.11. multi package
+
+helper.go는 helper 폴더 안에 만들고(helper/helper.go), go.mod의 모듈 이름은 main.go의 import에 맞춰 GOLANG으로 한다(`go mod init GOLANG`).
 
 helper.go
 ```go
@@ -1028,9 +1033,13 @@ func bookTicket(userTickets uint, firstName string, lastName string, email strin
 
 ```
 
-{{< figure src="/images/practice/2-13.png" title="multi pacakge" >}}
+{{< figure src="/images/practice/2-13.png" title="multi package" >}}
+
+그림은 고치기 전 코드다. 다른 패키지에서는 main의 remainingTickets를 볼 수 없으므로 위 코드처럼 인자로 넘겨야 한다.
 
 ### 2.12. MAPS
+
+여기부터는 2.10의 helper.go(package main)를 다시 사용한다.
 
 ```go
 package main
@@ -1088,7 +1097,7 @@ func greetUsers() {
 func getFirstNames() []string {
 	firstNames := []string{}
 	for _, booking := range bookings {
-		firstNames = append(firstNames, booking["firtName"])
+		firstNames = append(firstNames, booking["firstName"])
 	}
 	return firstNames
 }
@@ -1135,6 +1144,9 @@ func bookTicket(userTickets uint, firstName string, lastName string, email strin
 ```
 
 {{< figure src="/images/practice/2-14.png" title="maps" >}}
+
+※ 그림은 키 이름 오타(firtName) 때문에 이름이 비어 나온 화면이다. 위 코드는 고친 것이다.
+
 
 ### 2.13. struct
 ```go
@@ -1498,9 +1510,9 @@ func sendTicket(userTickets uint, firstName string, lastName string, email strin
 
 ```
 
-### 1.16. 동기
+### 2.16. 동기
 
-sync 함수를 사용한다.
+sync 패키지의 WaitGroup을 사용한다.
 ```go
 package main
 
@@ -1627,4 +1639,4 @@ func sendTicket(userTickets uint, firstName string, lastName string, email strin
 
 ```
 
-[<i class="fas fa-link"></i> 참고동영상: TechWorld with Nana](https://youtu.be/yyUHQIec83I)
+[참고동영상: TechWorld with Nana](https://youtu.be/yyUHQIec83I)

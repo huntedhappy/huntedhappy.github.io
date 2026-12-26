@@ -5,7 +5,7 @@ weight: 2
 description: "Tanzu에 배포하지 않은 앱도 소스가 Git에 있으면 Tanzu Hub에서 취약점(CVE)을 볼 수 있습니다. 라이브러리 목록을 Hub로 보내고 결과를 확인한 과정을 영상과 함께 정리했습니다."
 cover: /images/covers/existing-app.jpg
 video: { src: /videos/existing-app.mp4, length: "37초" }
-tags: ["tanzu", "TrueSource", "Tanzu Hub", "CVE", "Spring"]
+tags: ["Tanzu", "TrueSource", "Tanzu Hub", "CVE", "Spring"]
 ---
 
 Tanzu Hub는 Tanzu로 배포한 앱을 관리하는 화면이라고만 생각했다. 써 보니 Tanzu에 배포한 적 없는 앱도 취약점을 볼 수 있었다. 앱이 물리 서버에 있든 가상 머신에 있든, 소스가 Git에 있으면 된다.

@@ -4,7 +4,8 @@ weight: 3
 description: "Ubuntu에 NGINX, PHP, MariaDB를 설치하고 WordPress를 올리는 과정을 명령어 순서대로 정리했습니다."
 aliases: ["/wordpress/", "/ko/wordpress/"]
 cover: /images/covers/wordpress.jpg
-tags: ["nginx", "wordpress"]
+tags: ["WordPress", "NGINX", "PHP", "MariaDB"]
+changed: "글에 나온 NGINX 저장소(ppa:ondrej/nginx)와 MariaDB 10.4 미러 주소는 열리지 않고, PHP 저장소(ppa:ondrej/php)도 갱신이 멈췄습니다. PHP 8.0과 MariaDB 10.4는 지원이 끝났으니 새로 설치할 때는 지원 중인 버전을 쓰세요."
 ---
 
 {{< written >}}
@@ -49,6 +50,12 @@ server {
     root /var/www/html;
     index index.php;
 
+    client_max_body_size 64m;
+
+    location / {
+        try_files \$uri \$uri/ /index.php?\$args;
+    }
+
     location ~ \.php$ {
         include snippets/fastcgi-php.conf;
         fastcgi_pass unix:/run/php/php8.0-fpm.sock;
@@ -62,9 +69,9 @@ rm -rf /etc/nginx/sites-enabled/default
 ## Symbolic Link
 sudo ln -s /etc/nginx/sites-available/wordpress.tkg.io /etc/nginx/sites-enabled/wordpress.tkg.io
 
-sed -i -e "s/font\/woff2                            woff/font\/woff2                            woff2/g" /etc/nginx/mime.types
+sed -i -E "s#(font/woff2[[:space:]]+)woff;#\1woff2;#" /etc/nginx/mime.types
 
-## Validataion Check
+## Validation Check
 nginx -t
 
 ## Nginx Reload
@@ -87,7 +94,7 @@ sudo apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.a
 sudo add-apt-repository 'deb [arch=amd64,arm64,ppc64el] http://mirrors.up.pt/pub/mariadb/repo/10.4/ubuntu focal main'
 sudo apt-get install mariadb-server -y
 ```
-### MARIADB PASSWORD 변경
+#### MARIADB PASSWORD 변경
 ```shell
 mysql -u root -e 'create database wordpress character set utf8; grant all privileges on wordpress.* to 'root'@'localhost' identified by "WordPress!234"; flush privileges;'
 ```
@@ -105,7 +112,9 @@ sed -i -e "s/database_name_here/wordpress/g" /wordpress/wp-config.php
 sed -i -e "s/username_here/root/g" /wordpress/wp-config.php
 sed -i -e "s/password_here/WordPress\!234/g" /wordpress/wp-config.php
 
-cp -R * /var/www/html/
+cp -R /wordpress/* /var/www/html/
+rm -f /var/www/html/latest.tar.gz
+chown -R www-data:www-data /var/www/html
 ```
 {{< /admonition >}}
 

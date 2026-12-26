@@ -5,12 +5,11 @@ weight: 3
 description: "쿠버네티스에 Argo CD를 설치하고 LDAP 로그인, RBAC 권한, Slack 알림까지 연동하는 과정을 화면과 함께 정리했습니다."
 aliases: ["/argo/", "/ko/argo/"]
 cover: /images/covers/argo.png
-tags: ["argo", "CD", "cicd", "tanzu", "k8s", "devops", "argo slack", "argo slack 연동", "argocd", "argocd slack", "notification"]
+tags: ["Argo CD", "GitOps", "CI/CD", "Slack", "LDAP"]
+changed: "Argo CD 2.3부터 알림 기능이 본체에 들어가 argocd-notifications를 따로 설치하지 않습니다. Helm 차트도 바뀌어 server.config 대신 configs.cm, server.rbacConfig 대신 configs.rbac에 설정합니다."
 ---
 
 {{< written >}}
-
-gitops explain ing.....
 
 ## ARGO?
 CI/CD에서 CD를 아르고로 선택한 이유는 인프라 변경 사항에 대한 추적이 좀 가능 하기도 하며 또한 구성 및 배포가 쉽다라고 생각 했다.
@@ -22,13 +21,13 @@ CI/CD에서 CD를 아르고로 선택한 이유는 인프라 변경 사항에 �
 CI/CD는 애플리케이션 개발 단계를 자동화하여 애플리케이션을 보다 짧은 주기로 고객에게 제공한다. 
 CI (Continuous Integration) CI를 통해 개발자들은 코드 변경사항을 공유 브랜치로 다시 병합하는 작업을 더욱 수월하게 자주 수행 할 수 있다.
 CD (Continuous Delivery || Continuous Deploy) 두용어는 상호 교환적으로 사용됨.
-* Continuous Deliver의 경우 코드 변경 , 병합으로부터 Prodcution에 적합한 빌드를 제공하여 모든 단계에 테스트 및 릴리스를 자동화한다.
+* Continuous Delivery의 경우 코드 변경 , 병합으로부터 Production에 적합한 빌드를 제공하여 모든 단계에 테스트 및 릴리스를 자동화한다.
 * Continuous Deploy는 어플리케이션을 프로덕션으로 릴리스 작업을 자동화
 {{< /admonition >}}
 
 {{< figure src="/images/jenkins/0-1.png" title="CICD" >}}
 
-참고 문헌 [<i class="fas fa-link"></i> Redhat ](https://www.redhat.com/ko/topics/devops/what-is-ci-cd)
+참고 문헌 [Redhat ](https://www.redhat.com/ko/topics/devops/what-is-ci-cd)
 
 ## 1. Requirements
 
@@ -47,11 +46,9 @@ Tanzu 1.4
 
 ## 3. 설치
 {{< admonition tip "ARGO Install" >}}
-{{< version 0.2.0 >}}
-
 Namespace 생성
 ```shell
-kubectl create ns argocd
+kubectl create ns argo
 ```
 Helm Repo 등록
 ```shell
@@ -64,7 +61,7 @@ helm show values argo/argo-cd > argocd.yaml
 ```
 > Optional : HTTPS로 구성을 하려고 한다면 인증서 등록을 해준다.
 ```shell
-kubectl create secret tls argo-tls --cert=/data/cert/yourdomain.com.crt --key=/data/cert/yourdomain.com.key -n argocd
+kubectl create secret tls argo-tls --cert=/data/cert/yourdomain.com.crt --key=/data/cert/yourdomain.com.key -n argo
 ```
 수정이 필요 없으면 바로 시작 하면 된다. 
 ```shell
@@ -116,19 +113,19 @@ vi argocd.yaml
             nameAttr: sAMAccountName
           groupSearch:
             baseDN: "ou=tanzu,dc=tkg,dc=io"
-            filter: (objectClass=person)
+            filter: (objectClass=group)
             userAttr: DN
             groupAttr: member
             nameAttr: name
 ```
 그리고 Secret을 생성 해준다.
 ```shell
-kubectl -n argo patch secrets argocd-secret --patch "{\"data\":{\"dex.ldap.bindPW\":\"$(echo 'Passw0rd' | base64 -w 0)\"}}"
-kubectl -n argo patch secrets argocd-secret --patch "{\"data\":{\"dex.ldap.bindDN\":\"$(echo cn=administrator,cn=users,dc=tanzu,dc=io | base64 -w 0)\"}}"
+kubectl -n argo patch secrets argocd-secret --patch "{\"data\":{\"dex.ldap.bindPW\":\"$(echo -n 'Passw0rd' | base64 -w 0)\"}}"
+kubectl -n argo patch secrets argocd-secret --patch "{\"data\":{\"dex.ldap.bindDN\":\"$(echo -n cn=administrator,cn=users,dc=tkg,dc=io | base64 -w 0)\"}}"
 ```
 HELM 실행 
 ```shell
-helm install argocd argo/argo-cd -n argo \
+helm upgrade --install argocd argo/argo-cd -n argo \
 --set server.extraArgs[0]=--insecure \
 -f argocd.yaml
 ```
@@ -144,9 +141,9 @@ kubectl -n argo get secret argocd-initial-admin-secret -o jsonpath="{.data.passw
 
 ### 4.1. RBAC 적용
 RBAC을 적용 해주어 Admin 권한으로 접속이 되는지 확인
-{{< admonition tip "LDAP Integration" >}}
+{{< admonition tip "RBAC 적용" >}}
 
-confimap을 수정 해서 RBAC의 대한 설정을 해준다.
+configmap을 수정 해서 RBAC에 대한 설정을 해준다.
 ```shell
 kubectl edit cm argocd-rbac-cm -n argo
 ```
@@ -179,14 +176,14 @@ kubectl delete pod $delete -n argo
 메시지를 SLACK으로 받기 위해 연동
 
 ### 5.1. SLACK 설정
-[<i class="fas fa-link"></i> SLACK APP 등록 ](https://api.slack.com/apps?new_app=1)
+[SLACK APP 등록 ](https://api.slack.com/apps?new_app=1)
 {{< figure src="/images/ARGO/5-1.png" title="APP 추가#1" >}}
 
 {{< figure src="/images/ARGO/5-2.png" title="APP 추가#2" >}}
 
 APP을 추가하기 위해 APP의 Name 설정 및 workspace를 선택 한다.
 {{< figure src="/images/ARGO/5-3.png" title="APP 추가#3" >}}
-OAuth & Permmissions을 클릭 하면 아래처럼 화면이 나온다.
+OAuth & Permissions을 클릭 하면 아래처럼 화면이 나온다.
 {{< figure src="/images/ARGO/5-4.png" title="APP 추가#4" >}}
 Scopes를 찾아서 chat을 찾은후 적용
 {{< figure src="/images/ARGO/5-5.png" title="APP 추가#5" >}}
@@ -201,7 +198,7 @@ APP을 추가 해준다.
 새로 만든 APP이 나오는 것을 확인 할 수 있다.
 {{< figure src="/images/ARGO/5-11.png" title="APP 추가#11" >}}
 
-솔직히 여기 잘 나와 있다. [<i class="fas fa-link"></i> SLACK APP 등록 ](https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/services/slack/)
+솔직히 여기 잘 나와 있다. [SLACK APP 등록 ](https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/services/slack/)
 
 ### 5.2. ARGO 설정
 ARGO 설정은 별도로 UI에서 제공을 하지 않기 때문에 ConfigMap을 좀 수정 해야 한다. Helm에서 제공을 하긴 하는대 현재는 버그가 있는지 배포가 되지 않아 별도의 방법으로 구성한다. 
@@ -241,7 +238,7 @@ data:
 ```
 
 {{< /admonition >}}
-Default Definition 참고. [<i class="fas fa-link"></i> SLACK으로 보낼 내용 정리 ](https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/services/slack/)
+Default Definition 참고. [SLACK으로 보낼 내용 정리 ](https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/catalog/)
 
 
 {{< admonition tip "Slack 연동" >}}
@@ -254,10 +251,9 @@ metadata:
   name: guestbook
   annotations:
     notifications.argoproj.io/subscribe.on-sync-succeeded.slack: dk-devops
-    notifications.argoproj.io/subscribe.on-sync-succeeded.slack: dk-devops
     notifications.argoproj.io/subscribe.on-sync-failed.slack: dk-devops
     notifications.argoproj.io/subscribe.on-sync-running.slack: dk-devops
-    notifications.argoproj.io/subscribe.on-sync-status-unknown.slack: dev-ops
+    notifications.argoproj.io/subscribe.on-sync-status-unknown.slack: dk-devops
     notifications.argoproj.io/subscribe.on-deployed.slack: dk-devops
     notifications.argoproj.io/subscribe.on-health-degraded.slack: dk-devops
 spec:
@@ -272,6 +268,8 @@ spec:
   syncPolicy:
     automated: {}
 EOF
+
+kubectl apply -f guestbook.yaml -n argo
 ```
 {{< /admonition >}}
 

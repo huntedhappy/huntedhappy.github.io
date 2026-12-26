@@ -15,7 +15,7 @@ aliases:
   - /part1/truesource-data-services/
   - /part1/overlap/
   - /part1/hub-editions/
-tags: ["tanzu", "TrueSource", "라이선스"]
+tags: ["Tanzu", "TrueSource", "라이선스"]
 ---
 
 라이선스마다 들어 있는 제품과 쓸 수 있는 곳이 다릅니다. 이름이 같은 제품도 어느 라이선스로 받았는지에 따라 조건이 달라집니다. 먼저 그림에서 무엇이 어디에 들어 있는지 보고, 아래에서 라이선스별 설명을 읽으면 됩니다.

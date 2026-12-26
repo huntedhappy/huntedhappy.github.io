@@ -5,7 +5,8 @@ weight: 5
 description: "Tanzu Kubernetes Grid 1.6과 2.1에서 이미지 빌더로 Ubuntu 등 사용자 지정 노드 이미지(OVA)를 만드는 방법을 정리했습니다."
 aliases: ["/tanzu-custom-image/", "/ko/tanzu-custom-image/"]
 cover: /images/covers/tanzu-custom-image.png
-tags: ["tanzu", "k8s", "TAP", "tanzu Custom Image", "devops"]
+tags: ["Tanzu", "TKG", "vSphere"]
+changed: "이미지 빌더 설정 파일은 이제 Broadcom Communities에서 받습니다. 독립형 Tanzu Kubernetes Grid(TKG)는 2.5.4가 마지막 정식 버전입니다. Broadcom은 vSphere Supervisor와 VKS(vSphere Kubernetes Service)로 옮기도록 안내합니다."
 ---
 
 {{< written >}}
@@ -17,11 +18,11 @@ VMware에서 기본적으로 제공하는 이미지외에 별도로 Custom Image
 호환되는 OS버전은 아래와 같다.
 {{< figure src="/images/tanzu-custom-image/1-1.png" title="지원 하는 OS Version" >}}
 
-1.6 버전 Custom Image 생성 [<i class="fas fa-link"></i> 1.6 Custom-Image ](https://web.archive.org/web/20221208153422/https://docs.vmware.com/en/VMware-Tanzu-Kubernetes-Grid/1.6/vmware-tanzu-kubernetes-grid-16/GUID-build-images-linux.html)
+1.6 버전 Custom Image 생성 [1.6 Custom-Image ](https://web.archive.org/web/20221208153422/https://docs.vmware.com/en/VMware-Tanzu-Kubernetes-Grid/1.6/vmware-tanzu-kubernetes-grid-16/GUID-build-images-linux.html)
 
-2.1 버전 Custom Image 생성 [<i class="fas fa-link"></i> Custom-Image(현재 공개된 2.5 문서)](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-kubernetes-grid/2-5/tkg/mgmt-byoi-linux.html)
+2.1 버전 Custom Image 생성 [Custom-Image(현재 공개된 2.5 문서)](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-kubernetes-grid/2-5/tkg/mgmt-byoi-linux.html)
 
-TANZU 버전별 Sample Download [<i class="fas fa-link"></i> Sample Downloads ](https://developer.vmware.com/samples)
+TANZU 버전별 Sample Download [Sample Downloads ](https://developer.vmware.com/samples)
 
 > 사전에 도커가 설치 되어 있어야 함
 
@@ -45,7 +46,7 @@ cd TKG-Image-Builder-for-Kubernetes-v1.23.10-on-TKG-v1.6.1-master/TKG-Image-Buil
 ## 2.1 Sample Download
 curl -L https://apigw.vmware.com/sampleExchange/v1/downloads/8061 -o TKG-Image-Builder-for-Kubernetes-v1.24.9-master.zip
 unzip TKG-Image-Builder-for-Kubernetes-v1.24.9-master.zip
-cd /TKG-Image-Builder-for-Kubernetes-v1.24.9-on-TKG-v2.1.0-master/TKG-Image-Builder-for-Kubernetes-v1_24_9---vmware_1-tkg_v2_1_0/
+cd TKG-Image-Builder-for-Kubernetes-v1.24.9-on-TKG-v2.1.0-master/TKG-Image-Builder-for-Kubernetes-v1_24_9---vmware_1-tkg_v2_1_0/
 ```
 {{< /admonition >}}
 
@@ -118,9 +119,11 @@ cat << EOF > metadata.json
 EOF
 
 ## 2.1
+cat << EOF > metadata.json
 {
   "VERSION": "v1.24.9+vmware.1-dokyung.0"
 }
+EOF
 ```
 {{< /admonition >}}
 
@@ -162,7 +165,7 @@ docker run -it --rm \
 ```
 {{< /admonition >}}
 
-{{< admonition tip "LOG" >}}
+{{< admonition tip "LOG (눌러서 펼치기)" false >}}
 ```shell
 ## Ubuntu Custom Image 생성시 아래와 같은 Log를 볼 수 있다, vCenter에서는 Template으로 생성이 되는 것을 확인 할 수 있다.
 hack/ensure-ansible.sh
@@ -781,7 +784,7 @@ docker run -it --rm \
 ```
 {{< /admonition >}}
 
-{{< admonition tip "LOG" >}}
+{{< admonition tip "LOG (눌러서 펼치기)" false >}}
 
 ## rhel 8 이미지 로그
 
@@ -1311,7 +1314,9 @@ packer-manifest.json  rhel-8-kube-v1.24.9_vmware.1-disk-0.vmdk  rhel-8-kube-v1.2
 
 ## 5. Photon Custom Image 생성
 
-{{< admonition tip "LOG" >}}
+실행 명령은 남아 있지 않고 로그만 있다.
+
+{{< admonition tip "LOG (눌러서 펼치기)" false >}}
 ```shell
 ## Photon Custom Image 생성시 아래와 같은 Log를 볼 수 있다, vCenter에서는 Template으로 생성이 되는 것을 확인 할 수 있다.
 hack/ensure-ansible.sh
@@ -3272,23 +3277,23 @@ ova:
 ```shell
 ## 1.6
 ### photon
-ovftool --acceptAllEulas --net:nic0={NIC}--datastore={STORE} --vmFolder={FOLDER} --importAsTemplate output/photon-3-kube-v1.23.10_vmware.1/photon-3-kube-v1.23.10+vmware.1.ova 'vi://{ID}:{PW}}@{vCenter FQDN or IP}/{DATACENTER}/host/{CLUSTER}/'
+ovftool --acceptAllEulas --net:nic0={NIC} --datastore={STORE} --vmFolder={FOLDER} --importAsTemplate output/photon-3-kube-v1.23.10_vmware.1/photon-3-kube-v1.23.10+vmware.1.ova 'vi://{ID}:{PW}@{vCenter FQDN or IP}/{DATACENTER}/host/{CLUSTER}/'
 ### ubuntu
-ovftool --acceptAllEulas --net:nic0={NIC}--datastore={STORE} --vmFolder={FOLDER} --importAsTemplate output/ubuntu-2004-kube-v1.23.10_vmware.1/ubuntu-2004-kube-v1.23.10+vmware.1.ova 'vi://{ID}:{PW}}@{vCenter FQDN or IP}/{DATACENTER}/host/{CLUSTER}/'
+ovftool --acceptAllEulas --net:nic0={NIC} --datastore={STORE} --vmFolder={FOLDER} --importAsTemplate output/ubuntu-2004-kube-v1.23.10_vmware.1/ubuntu-2004-kube-v1.23.10+vmware.1.ova 'vi://{ID}:{PW}@{vCenter FQDN or IP}/{DATACENTER}/host/{CLUSTER}/'
 ### rhel
-ovftool --acceptAllEulas --net:nic0={NIC}--datastore={STORE} --vmFolder={FOLDER} --importAsTemplate output/rhel-8-kube-v1.23.10_vmware.1/rhel-8-kube-v1.23.10+vmware.1.ova 'vi://{ID}:{PW}}@{vCenter FQDN or IP}/{DATACENTER}/host/{CLUSTER}/'
+ovftool --acceptAllEulas --net:nic0={NIC} --datastore={STORE} --vmFolder={FOLDER} --importAsTemplate output/rhel-8-kube-v1.23.10_vmware.1/rhel-8-kube-v1.23.10+vmware.1.ova 'vi://{ID}:{PW}@{vCenter FQDN or IP}/{DATACENTER}/host/{CLUSTER}/'
 
 ## 2.1
 ### photon
-ovftool --acceptAllEulas --net:nic0={NIC}--datastore={STORE} --vmFolder={FOLDER} --importAsTemplate output/photon-3-kube-v1.24.9_vmware.1/photon-3-kube-v1.24.9+vmware.1.ova 'vi://{ID}:{PW}}@{vCenter FQDN or IP}/{DATACENTER}/host/{CLUSTER}/'
+ovftool --acceptAllEulas --net:nic0={NIC} --datastore={STORE} --vmFolder={FOLDER} --importAsTemplate output/photon-3-kube-v1.24.9_vmware.1/photon-3-kube-v1.24.9+vmware.1.ova 'vi://{ID}:{PW}@{vCenter FQDN or IP}/{DATACENTER}/host/{CLUSTER}/'
 ### ubuntu
-ovftool --acceptAllEulas --net:nic0={NIC}--datastore={STORE} --vmFolder={FOLDER} --importAsTemplate output/ubuntu-2004-kube-v1.24.9_vmware.1/ubuntu-2004-kube-v1.24.9+vmware.1.ova 'vi://{ID}:{PW}}@{vCenter FQDN or IP}/{DATACENTER}/host/{CLUSTER}/'
+ovftool --acceptAllEulas --net:nic0={NIC} --datastore={STORE} --vmFolder={FOLDER} --importAsTemplate output/ubuntu-2004-kube-v1.24.9_vmware.1/ubuntu-2004-kube-v1.24.9+vmware.1.ova 'vi://{ID}:{PW}@{vCenter FQDN or IP}/{DATACENTER}/host/{CLUSTER}/'
 ### rhel
-ovftool --acceptAllEulas --net:nic0={NIC}--datastore={STORE} --vmFolder={FOLDER} --importAsTemplate output/rhel-8-kube-v1.24.9_vmware.1/rhel-8-kube-v1.24.9+vmware.1.ova 'vi://{ID}:{PW}}@{vCenter FQDN or IP}/{DATACENTER}/host/{CLUSTER}/'
+ovftool --acceptAllEulas --net:nic0={NIC} --datastore={STORE} --vmFolder={FOLDER} --importAsTemplate output/rhel-8-kube-v1.24.9_vmware.1/rhel-8-kube-v1.24.9+vmware.1.ova 'vi://{ID}:{PW}@{vCenter FQDN or IP}/{DATACENTER}/host/{CLUSTER}/'
 
 ```
 {{< /admonition >}}
-## 6. 배포
+## 8. 배포
 {{< admonition tip "클러스터 배포" >}}
 
 ```shell
@@ -3296,11 +3301,11 @@ tanzu cluster create -f {FILE} -v 9 -y
 ```
 {{< /admonition >}}
 
-## 7. 확인
+## 9. 확인
 
 > 1.6
 {{< figure src="/images/tanzu-custom-image/1-3.png" title="rhel node" >}}
-{{< figure src="/images/tanzu-custom-image/1-2.png" title="photon node" >}}
+{{< figure src="/images/tanzu-custom-image/1-2.png" title="photon, ubuntu node" >}}
 
 > 2.1
 {{< figure src="/images/tanzu-custom-image/1-4.png" title="All node" >}}

@@ -5,7 +5,8 @@ weight: 4
 description: "Tanzu Application Platform(TAP) 공급망의 소스 테스트를 Tekton 기본 구성 대신 Jenkins와 연동하는 방법과 결과를 정리했습니다."
 aliases: ["/tap-jenkins/", "/ko/tap-jenkins/"]
 cover: /images/covers/tap-jenkins.png
-tags: ["tanzu", "k8s", "tekton", "jenkins", "devops"]
+tags: ["Tanzu", "TAP", "Jenkins", "CI/CD"]
+changed: "TAP 1.5.2 기준입니다. TAP 1.6부터 SOURCE_REVISION 형식이 달라져 Jenkinsfile에서 커밋을 잘라내는 부분을 바꿔야 합니다."
 ---
 
 {{< written >}}
@@ -16,7 +17,7 @@ tags: ["tanzu", "k8s", "tekton", "jenkins", "devops"]
 
 그래서 TAP에서는 Jenkins와 연동을 제공 하고 있다.
 
-[<i class="fas fa-link"></i> with jenkins](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/scc-ootb-supply-chain-testing-with-jenkins.html)
+[with jenkins](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12/tap/scc-ootb-supply-chain-testing-with-jenkins.html)
 
 사전구성으로 Build Cluster에 Out of the Box Supply Chain With Testing or Out of the Box Supply Chain With Testing and Scanning로 supply_chain 구성이 필요 하다.
 
@@ -26,25 +27,25 @@ cat << EOF | kubectl apply -f - -n tap-install
 apiVersion: v1
 kind: Secret
 metadata:
-  name: MY-SECRET # secret name that will be referenced by the workload
+  name: jenkins # secret name that will be referenced by the workload
 type: Opaque
 stringData:
   url: JENKINS-URL # target jenkins instance url
   username: USERNAME # jenkins username
   password: PASSWORD # jenkins password
-  ca-cert: (Optional) PEM-CA-CERT # PEM encoded certificate
+  ca-cert: PEM-CA-CERT # (Optional) PEM encoded certificate
 EOF
 ```
 그리고 Out of the Box Jenkins를 사용하기 위해 Jenkin pipeline을 설정이 필요 합니다.
 
 ```shell
-cat <<EOF | kubectl apply -f -
+cat <<'EOF' | kubectl apply -f -
 ---
 apiVersion: tekton.dev/v1beta1
 kind: Pipeline
 metadata:
   name: developer-defined-jenkins-tekton-pipeline
-  namespace: developer-namespace
+  namespace: tap-install # Workload와 같은 namespace
   labels:
     #! This label should be provided to the Workload so that
     #! the supply chain can find this pipeline
@@ -85,18 +86,18 @@ Tekton pipeline은 아래와 같이 이루어 져 있다.
 
 개발자는 아래와 같이 매개변수를 사용하여 Tekton pipeline을 생성 해야 합니다.
 
-- source-url, required: 테스트 중인 모든 소스 코드가 포함된 소스 형상관리의 주소를 작성
-- source-revision, required: Branch명을 넣어 주면 된다.
+- source-url, required: 테스트할 소스 코드 전체가 담긴 .tar.gz 파일의 HTTP 주소 (공급망이 넣어 준다)
+- source-revision, required: 테스트할 소스의 버전. 공급망이 "브랜치명/커밋 SHA" 형태로 넣어 준다.
 - secret-name, required: Jenkins의 사용자 이름, 암호, 인증서(선택사항)가 포함된 Secret Name
 - job-name, required: Jenkins에 설정한 Pipeline의 이름과 일치
 - job-params, required: Workload에 작성 한 JSON 문자열로 인코딩된 키-값 쌍 목록 
    ** 여기에 작성 한 값이 JENKINS에 전달해야 되는거 같은대 안되는 거 같다. 개인적인 생각. 이렇게 동작하라고 사용 하는거 같은대.. 실제로 동작하지 않아 보임.
 Tasks:
-- jenkins-task, required: 설정된 ClusterTask중 Jenkins작업을 트리거 하기 위해 실행, kubeclt get clustertask로 이름을 확인 할 수 있다.
+- jenkins-task, required: 설정된 ClusterTask중 Jenkins작업을 트리거 하기 위해 실행, kubectl get clustertask로 이름을 확인 할 수 있다.
 
 그리고 아래와 같이 Jenkinsfile을 생성 해준다.
 ```shell
-cat <<EOF | kubectl apply -f -
+cat <<'EOF' > Jenkinsfile
 #!/bin/env groovy
 
 pipeline {
@@ -146,11 +147,12 @@ EOF
 
 Jenkins에 파라미터를 제공하기 위해 GIT_URL을 작성 해준다. 
 
-※ 현재 1.5.2 까지 GIT_URL 및 GIT_REVISION이 JENKINS로 전달 되지 않는 것으로 보인다. 하여 Jenkins파일에 파라미터를 추가를 해주어야 한다.
+※ 문서 기준으로 자동으로 전달 되는 값은 SOURCE_URL과 SOURCE_REVISION 뿐이고, GIT_URL은 job-params에 직접 넣는 값이다. 다만 1.5.2에서 해봤을 때는 job-params에 넣은 값도 JENKINS로 전달 되지 않는 것으로 보였다. 하여 Jenkins 작업에도 같은 이름의 파라미터를 추가 해주어야 한다.
 
 이렇게 설정 한 후에 Workload를 실행을 하게 되면 실제적으로 Jenkins를 통해 소스테스트가 이루어지는 것을 확인 할 수 있다.
 ```shell
 cat << 'EOF' | kubectl -n tap-install apply -f - --context $b
+apiVersion: carto.run/v1alpha1
 kind: Workload
 metadata:
   labels:
@@ -181,12 +183,7 @@ spec:
   - name: testing_pipeline_params
     value:
       job-name: tap-jenkins
-#      job-params: "[{\"name\":\"GIT_URL\", \"value\":\"https://gitlab.huntedhappy.kro.kr/tanzu/jenkins-tanzu-java-web-app/\"}, {\"name\":\"GIT_BRANCH\", \"value\":\"main\"}]"
-      job-params:
-      - name: GIT_URL
-        value: https://gitlab.huntedhappy.kro.kr/tanzu/jenkins-tanzu-java-web-app
-        name: GIT_BRANCH
-        value: main
+      job-params: "[{\"name\":\"GIT_URL\",\"value\":\"https://gitlab.huntedhappy.kro.kr/tanzu/jenkins-tanzu-java-web-app\"},{\"name\":\"GIT_BRANCH\",\"value\":\"main\"}]"
       secret-name: jenkins
   - name: scanning_source_policy
     value: sample-scan-policy

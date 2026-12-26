@@ -5,7 +5,8 @@ weight: 2
 description: "VxRail 초기화(RASR)와 ESXi 초기 설정부터 클러스터 구성, 호스트 추가, 업그레이드, VxRail Manager 백업과 복구까지 화면과 함께 정리했습니다."
 aliases: ["/vxrail/", "/ko/vxrail/"]
 cover: /images/covers/vxrail.png
-tags: ["VxRail", "HCI"]
+tags: ["VxRail", "HCI", "vSAN", "VMware"]
+changed: "VxRail 7.0 기준이며, 7.0은 2025년 9월 30일에 지원이 끝났습니다. 7.0.520과 8.0.300부터는 백업 스크립트를 python 대신 mcp_python으로 실행합니다."
 ---
 
 {{< written >}}
@@ -23,13 +24,13 @@ VxRail은 전체 스택 무결성 및 포괄적인 수명주기 관리로 비즈
 | esxi03 | vxrail.local | 192.168.215.13 |
 | esxi04 | vxrail.local | 192.168.215.14 |
 
-### Default Passwqord
+### Default Password
 | Component Name  | Networking Configuration | Username | Default Password |
 | --------------- | ---------- | -------- |  -------- |
-| BIOS  | N/A | 192.168.215.10 | | |
-| iDRAC | DHCP | 192.168.215.9 | root | calvin |
-| ESXi  | DHCP | 192.168.215.11 | root | Passw0rd! |
-| vCenter Server Applicance | root | vmware |
+| BIOS  | N/A | | |
+| iDRAC | DHCP | root | calvin |
+| ESXi  | DHCP | root | Passw0rd! |
+| vCenter Server Appliance | - | root | vmware |
 | VxRail Manager | 192.168.10.200 | root |Passw0rd! |
 | VxRail Manager | 192.168.10.200 | mystic | VxRailManager@201602! |
 
@@ -43,7 +44,7 @@ VxRail은 전체 스택 무결성 및 포괄적인 수명주기 관리로 비즈
 {{< admonition tip "초기화 방법" >}}
 
 > 1. USB
-> * 장비 모든 부분의 버전을 업그레이드 및 다운그레이가 필요 할 경우 USB 방법사용, 또한 설치가 제일 빠름
+> * 장비 모든 부분의 버전을 업그레이드 및 다운그레이드가 필요 할 경우 USB 방법사용, 또한 설치가 제일 빠름
 
 > 2. Virtual Media
 > * iDRAC의 Virtual Media를 통해 설치 하는 방법 부분적 설치만 가능 (Firmware 등등 업그레이드 또는 다운그레이드 못함) 또한 설치가 느림
@@ -53,7 +54,7 @@ USB를 연결 한 후 iDRAC에서 Local SD Card로 부팅
 {{< figure src="/images/vxrail/1-1.png" title="USB 설치#1" >}}
 {{< figure src="/images/vxrail/1-2.png" title="USB 설치#2" >}}
 
-Advancde 항목으로 접근 
+Advanced 항목으로 접근 
 {{< figure src="/images/vxrail/1-3.png" title="Advanced" >}}
 
 Install DUP(s)
@@ -72,7 +73,7 @@ DUP를 업그레이드 또는 다운그레이드 이후 [F]actory Reset 실행 (
 {{< figure src="/images/vxrail/2-1.png" title="ESXI#1" >}}
 ESXi Shell Enable을 통해 콘솔 접속
 {{< figure src="/images/vxrail/2-2.png" title="ESXI#2" >}}
-esxcli vm process list 명령어를 VxRail Manager가 보이는 호스트를 찾는다.
+esxcli vm process list 명령어로 VxRail Manager가 보이는 호스트를 찾는다.
 아무곳에서나 해도 되지만. 시간이 오래 걸린다.
 {{< figure src="/images/vxrail/2-3.png" title="ESXI#3" >}}
 
@@ -103,9 +104,9 @@ vxrail-primary --setup --vxrail-address 192.168.215.9 --vxrail-netmask 255.255.2
 {{< figure src="/images/vxrail/3-1.png" title="INIT#1" >}}
 {{< figure src="/images/vxrail/3-2.png" title="INIT#2" >}}
 
-Standrad Cluster (3 or more hosts)는 3개이상의 VSAN 구성
-VSAN 2-Node Cluster (2 hosts only) witness host 필요
-Dynamic Node Cluster (2 or more hosts) VSAN 구성이 아닌 외부 스토리지로 구성 할 경우
+* Standard Cluster (3 or more hosts)는 3개이상의 VSAN 구성
+* VSAN 2-Node Cluster (2 hosts only) witness host 필요
+* Dynamic Node Cluster (2 or more hosts) VSAN 구성이 아닌 외부 스토리지로 구성 할 경우
 {{< figure src="/images/vxrail/3-3.png" title="INIT#3" >}}
 설치가 잘 되었다면 아래와 같이 자동으로 Discovery가 됨
 {{< figure src="/images/vxrail/3-4.png" title="INIT#4" >}}
@@ -128,7 +129,7 @@ JSON파일로 구성이 다 되어 있다면 JSON을 삽입 해도 되지만 없
 {{< figure src="/images/vxrail/3-16.png" title="INIT#16" >}}
 
 ## 4. HOST ADD
-만약 기존 구성된 클러스터와 다른 버전이 설치되어 있는 호스트라면 RSAR 초기화 필요
+만약 기존 구성된 클러스터와 다른 버전이 설치되어 있는 호스트라면 RASR 초기화 필요
 
 호스트를 추가 할 때 Host DISCOVERY가 되지 않으면 loudmouth restart를 해준다.
 
@@ -143,7 +144,7 @@ JSON파일로 구성이 다 되어 있다면 JSON을 삽입 해도 되지만 없
 {{< figure src="/images/vxrail/4-9.png" title="HOST ADD#9" >}}
 {{< figure src="/images/vxrail/4-10.png" title="HOST ADD#10" >}}
 
-HOST ADD 시 HOST가 DISCOVERY되지 않는다면 loudmouth를 리스타트 해준다.
+HOST ADD 시 HOST가 DISCOVERY되지 않는다면 loudmouth를 리스타트 해준다. (/etc/init.d/loudmouth restart)
 {{< figure src="/images/vxrail/4-11.png" title="HOST ADD#11" >}}
 
 ## 5. UPGRADE
@@ -171,13 +172,16 @@ python vxm_backup_restore.py -l
 
 ## 메뉴얼 백업
 python vxm_backup_restore.py -b
+
+## 백업 스케줄 설정
+python vxm_backup_restore.py -c
 ```
 
 {{< figure src="/images/vxrail/6-1.png" title="스케쥴 백업" >}}
 {{< figure src="/images/vxrail/6-2.png" title="메뉴얼 백업" >}}
 {{< figure src="/images/vxrail/6-3.png" title="백업 리스트 확인" >}}
 
-## 6. VxRail Recovery
+## 7. VxRail Recovery
 VxRail Manager가 망가졌을 경우 사용 가능
 
 백업이 없으면 의미 없음
@@ -193,5 +197,5 @@ cd /mystic/vxm_backup_restore
 python vxm_backup_restore.py -l
 
 ## Recovery 실행
-python vxm_backup_restore.py -r –-vcenter 192.168.215.10
+python vxm_backup_restore.py -r --vcenter 192.168.215.10
 ```

@@ -5,7 +5,8 @@ weight: 2
 description: "Jenkins를 VM에 설치하고 SSL 인증서와 NGINX로 HTTPS를 구성한 뒤 Slack 알림을 연동하는 과정을 정리했습니다."
 aliases: ["/jenkins/", "/ko/jenkins/"]
 cover: /images/covers/jenkins.png
-tags: ["jenkins", "CI/CD", "tanzu", "k8s", "devops", "jenkins slack", "slack", "jenkins slack 연동", "notification"]
+tags: ["Jenkins", "CI/CD", "NGINX", "Slack"]
+changed: "Jenkins 2.319.1 기준입니다. 지금은 Java 21 이상과 새 저장소 키(jenkins.io-2026.key)가 필요하고, 설정은 /etc/default/jenkins 대신 systemctl edit jenkins로 합니다. --httpsCertificate와 --httpsPrivateKey 옵션은 없어졌고 --httpsKeyStore를 씁니다."
 ---
 
 {{< written >}}
@@ -18,13 +19,13 @@ VM형태로 설치를 하였다.
 CI/CD는 애플리케이션 개발 단계를 자동화하여 애플리케이션을 보다 짧은 주기로 고객에게 제공한다. 
 CI (Continuous Integration) CI를 통해 개발자들은 코드 변경사항을 공유 브랜치로 다시 병합하는 작업을 더욱 수월하게 자주 수행 할 수 있다.
 CD (Continuous Delivery || Continuous Deploy) 두용어는 상호 교환적으로 사용됨.
-* Continuous Deliver의 경우 코드 변경 , 병합으로부터 Prodcution에 적합한 빌드를 제공하여 모든 단계에 테스트 및 릴리스를 자동화한다.
+* Continuous Delivery의 경우 코드 변경 , 병합으로부터 Production에 적합한 빌드를 제공하여 모든 단계에 테스트 및 릴리스를 자동화한다.
 * Continuous Deploy는 어플리케이션을 프로덕션으로 릴리스 작업을 자동화
 {{< /admonition >}}
 
 {{< figure src="/images/jenkins/0-1.png" title="CICD" >}}
 
-참고 문헌 [<i class="fas fa-link"></i> Redhat ](https://www.redhat.com/ko/topics/devops/what-is-ci-cd)
+참고 문헌 [Redhat ](https://www.redhat.com/ko/topics/devops/what-is-ci-cd)
 
 ## 1. 설치
 {{< admonition example "Jenkins Install" >}}
@@ -66,6 +67,8 @@ cat /var/lib/jenkins/secrets/initialAdminPassword
 {{< admonition example "Jenkins SSL 구성" >}}
 인증서 생성
 ```shell
+mkdir -p /data/cert
+cd /data/cert
 export domain=jenkins.tkg.io
 ```
 root.sh에 있는 파일 내용을 복사해서 shell 실행
@@ -77,6 +80,7 @@ root.sh에 있는 파일 내용을 복사해서 shell 실행
 chmod 700 /data/cert
 chmod 600 /data/cert/yourdomain.com.cert
 chmod 600 /data/cert/yourdomain.com.key
+chown -R jenkins:jenkins /data/cert
 ```
 Jenkins 파일 변경
 ```shell
@@ -87,7 +91,7 @@ HTTP_PORT_DISABLE=-1       ### HTTP DISABLE
 HTTPS_CERT=/data/cert/yourdomain.com.cert      ### 인증서
 HTTPS_KEY=/data/cert/yourdomain.com.key        ### KEY
 
-### args 마지막 줄에 빨간 부분을 채워서 넣어준다.
+### args 마지막 줄에 --httpPort=$HTTP_PORT_DISABLE 부터 뒤쪽을 채워서 넣어준다.
 JENKINS_ARGS="--webroot=/var/cache/$NAME/war --httpPort=$HTTP_PORT --httpPort=$HTTP_PORT_DISABLE --httpsPort=$HTTP_PORT --httpsCertificate=$HTTPS_CERT --httpsPrivateKey=$HTTPS_KEY"
 
 ### jenkins restart
@@ -107,12 +111,13 @@ server {
     server_name jenkins.tkg.io;
 
     location / {
-        proxy_redirect off;
+        proxy_redirect default;
         proxy_pass_header Server;
         proxy_set_header Host $http_host;
         proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_pass https://127.0.0.1:8080/;
+        proxy_pass https://127.0.0.1:8080;
     }
 
     listen 443 ssl;
@@ -136,13 +141,15 @@ symbolic link 연결
  cd /etc/nginx/sites-enabled
 
  ln -s  /etc/nginx/sites-available/jenkins .
+
+ nginx -t && systemctl reload nginx
 ```
 {{< /admonition >}}
 {{< figure src="/images/jenkins/2-2.png" title="NGINX로 연결 후 HTTPS 접속 화면 #1" >}}
 ## 3. SLACK 연동
 SLACK을 연동하여 메시지를 받을 수 있게 구성을 한다.
 
-### 3.1. SLCAK 설정
+### 3.1. SLACK 설정
 {{< figure src="/images/jenkins/3-1.png" title="SLACK 접속" >}}
 
 APP 등록

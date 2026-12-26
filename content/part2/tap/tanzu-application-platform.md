@@ -5,7 +5,8 @@ weight: 1
 description: "Tanzu Application Platform(TAP) 1.0.1과 1.1.0을 설치하는 방법입니다. 사전 준비, 설정 값, 설치 확인, 멀티 클러스터 구성을 다룹니다."
 aliases: ["/tanzu-application-platform/", "/ko/tanzu-application-platform/"]
 cover: /images/covers/tanzu-application-platform.png
-tags: ["tanzu", "k8s", "TAP", "tanzu application platform", "devops", "tap 1.0.1", "tap 1.1.0", "vmware tap 1.0.1", "vmware tap 1.1.0", "tap multicluster"]
+tags: ["Tanzu", "TAP", "Kubernetes"]
+changed: "TAP 1.0.1과 1.1.0 기준입니다. registry.tanzu.vmware.com은 2024년 7월 29일에 닫혔습니다. 지금은 Broadcom 저장소(tanzu.packages.broadcom.com)에서 이미지를 받아 자기 저장소로 옮긴 뒤 설치해야 합니다. Google Container Registry도 2025년 3월 18일에 종료되었습니다."
 ---
 
 {{< written >}}
@@ -39,7 +40,7 @@ To deploy all Tanzu Application Platform packages, your cluster must have at lea
 * 8 GB of RAM across all nodes available to Tanzu Application Platform
 * 12 GB of RAM is available to build and deploy applications, including Minikube. VMware recommends 16 GB of RAM for an optimal experience.
 * 70 GB of disk space available per node
-For the full profile, or use of Security Chain Security Tools - Store, your cluster must have a configured default StorageClass.
+For the full profile, or use of Supply Chain Security Tools - Store, your cluster must have a configured default StorageClass.
 
 ## 2. TAP 1.0.1
 ### Tools and CLI requirements
@@ -185,7 +186,7 @@ tap_gui:
     catalog:
       locations:
         - type: url
-          target: https://github.com/huntedhappy/tanzu-java-web-app/catalog-info.yaml
+          target: https://github.com/huntedhappy/tanzu-java-web-app/blob/main/catalog/catalog-info.yaml
 
     backend:
       baseUrl: http://tap-gui.tkg.io
@@ -217,7 +218,7 @@ EOF
 ```
 TAP 설치
 ```shell
-tanzu package install tap -p tap.tanzu.vmware.com -v $TAP_VERSION --values-file gcr-tap-values.yml -n tap-install
+tanzu package install tap -p tap.tanzu.vmware.com -v $TAP_VERSION --values-file gcr-tap-values.yaml -n tap-install
 ```
 {{< /admonition >}}
 
@@ -310,13 +311,15 @@ subjects:
   - kind: ServiceAccount
     name: default
 EOF
+
+kubectl apply -f rbac.yaml -n tap-install
 ```
 {{< /admonition >}}
 
 ### 2.5. workload 실행
 INGRESS IP 확인
 ```shell
-kubectl get svc -n tap-install
+kubectl get svc -n tanzu-system-ingress
 
 kubectl get httpproxy -A
 ```
@@ -337,7 +340,8 @@ git init
 git remote add origin git@github.com:huntedhappy/tanzu-java-web-app
 git add .
 git commit -m 'first'
-git push origin main
+git branch -M main
+git push -u origin main
 ```
 apps workload 실행
 ```shell
@@ -380,13 +384,15 @@ imgpkg copy -b registry.tanzu.vmware.com/tanzu-application-platform/tap-packages
 
 namespace 및 secret 생성 후 tanzu package Repository 생성
 ```shell
+kubectl create ns tap-install
+
 tanzu secret registry add tap-registry --server gcr.io --username _json_key --password "$(cat {gcr key})" --export-to-all-namespaces --yes -n tap-install
 
 tanzu secret registry add registry-credentials --server gcr.io --username _json_key --password "$(cat {gcr key})" --export-to-all-namespaces --yes -n tap-install
 
 
 tanzu package repository add tanzu-tap-repository \
-  --url ${INSTALL_REGISTRY_HOSTNAME}/main-tokenizer-343509/tap-packages:$TAP_VERSION \
+  --url ${INSTALL_REGISTRY_HOSTNAME}/{gcr project}/tap-packages:$TAP_VERSION \
   --namespace tap-install 
 
 ## Repository가 생성이 되었으면 설치 가능한 packages를 확인
@@ -536,7 +542,7 @@ tap_gui:
     catalog:
       locations:
         - type: url
-          target: https://github.com/huntedhappy/tanzu-java-web-app/catalog-info.yaml
+          target: https://github.com/huntedhappy/tanzu-java-web-app/blob/main/catalog/catalog-info.yaml
 
     backend:
       baseUrl: http://tap-gui.tkg.io
@@ -595,15 +601,15 @@ export TAP_VERSION=1.1.0
 docker login registry.tanzu.vmware.com -u {ID} --password-stdin < ./password.txt
 
 ## GCR에 로그인을 한다.
-docker login -u _json_key --password-stdin https://gcr.io < {togken}}.json
+docker login -u _json_key --password-stdin https://gcr.io < {gcr-key}.json
 
 ## 이미지를 GCR에 복사 한다.
-imgpkg copy -b registry.tanzu.vmware.com/tanzu-application-platform/tap-packages:${TAP_VERSION} --to-repo ${INSTALL_REGISTRY_HOSTNAME}/main-tokenizer-343509/tap-packages
+imgpkg copy -b registry.tanzu.vmware.com/tanzu-application-platform/tap-packages:${TAP_VERSION} --to-repo ${INSTALL_REGISTRY_HOSTNAME}/{gcr project}/tap-packages
 ```
 * 모든 이미지가 GCR에 저장이 완료 되면 Repository를 각각의 클러스터에 등록 해준다.
 ```shell
 ## Cluster 변경
-kubectl use-context {cluster context}
+kubectl config use-context {cluster context}
 ## NameSpace 생성
 kubectl create ns tap-install
 ## GCR 접속 Secret 생성
@@ -614,7 +620,7 @@ tanzu secret registry add registry-credentials --server gcr.io --username _json_
 
 ## Tanzu Package Repository 추가
 tanzu package repository add tanzu-tap-repository \
-  --url ${INSTALL_REGISTRY_HOSTNAME}/main-tokenizer-343509/tap-packages:$TAP_VERSION \
+  --url ${INSTALL_REGISTRY_HOSTNAME}/{gcr project}/tap-packages:$TAP_VERSION \
   --namespace tap-install 
 
 ## Tanzu Package Repository 확인
@@ -630,7 +636,7 @@ ceip_policy_disclosed: true
 buildservice:
   kp_default_repository: "gcr.io/{gcr project}/tap-packages"
   kp_default_repository_username: _json_key
-  kp_default_repository_password: {gcr key}
+  kp_default_repository_password: '$(echo $service_account_key)'
   tanzunet_username: ""                             ## Tanzu Network ID
   tanzunet_password: ""                                     ## Tanzu Network Password
   descriptor_name: "full"
@@ -676,13 +682,13 @@ EOF
 ```
 * 클러스터를 변경 하면서 TAP을 설치 해준다.
 ```shell
-kubectl use-context {TAP 클러스터}
+kubectl config use-context {TAP 클러스터}
 
 tanzu package install tap -p tap.tanzu.vmware.com -v 1.1.0 -f build-tap-values.yaml -n tap-install
 
 tanzu package install tap -p tap.tanzu.vmware.com -v 1.1.0 -f run-tap-values.yaml -n tap-install
 ```
-* build 와 run 클러스터에 TAP 설치가 완료 되었다면 클러스터의 URL 과 TOKEN을 확인한다.
+* build 와 run 클러스터에 TAP 설치가 완료 되었다면 클러스터의 URL 과 TOKEN을 확인한다. (아래쪽의 "build 와 run cluster에 권한 부여" YAML을 먼저 적용해야 tap-gui-viewer 계정이 있어 TOKEN을 읽을 수 있다.)
 ```shell
 CLUSTER_URL=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')
 CLUSTER_TOKEN=$(kubectl -n tap-gui get secret $(kubectl -n tap-gui get sa tap-gui-viewer -o=json \
@@ -991,7 +997,7 @@ kubectl get deliverables -n ${DEVELOPER_NAMESPACE}
 
 
 ## 4. Visual Studio 
-IDE를 Visual Studio를 사용하여 동작, 현재는 Visual studio만 지원 하고 있음
+IDE는 Visual Studio Code를 사용하여 동작, 작성 당시에는 Visual Studio Code로 확인 하였음
 
 ### 4.1. Extenstion 설정
 ```shell
@@ -1015,7 +1021,7 @@ ctrl + shift + p
 {{< figure src="/images/tap/5-4.png" title="VS 설정" >}}
 
 ### 4.2. Live Update Start
-해당 부분을 수정 하면 자동으로 GIT에 업데이트가 되면서 바뀌는것을 볼수 있다.
+해당 부분을 수정 하면 GIT에 올리지 않아도 클러스터에서 실행 중인 앱에 바로 반영되어 바뀌는것을 볼수 있다.
 {{< figure src="/images/tap/6-1.png" title="수정#1" >}}
 {{< figure src="/images/tap/6-4.png" title="수정#2" >}}
 {{< figure src="/images/tap/6-2.png" title="수정#3" >}}
