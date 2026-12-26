@@ -2,6 +2,7 @@
 title: "VxRail"
 date: 2022-03-28T22:55:27+09:00
 weight: 2
+description: "VxRail 초기화(RASR)와 ESXi 초기 설정부터 클러스터 구성, 호스트 추가, 업그레이드, VxRail Manager 백업과 복구까지 화면과 함께 정리했습니다."
 aliases: ["/vxrail/", "/ko/vxrail/"]
 cover: /images/covers/vxrail.png
 tags: ["VxRail", "HCI"]

@@ -2,6 +2,7 @@
 title: "Tanzu Mission Control 소개"
 date: 2023-03-24T20:51:50+09:00
 weight: 7
+description: "Tanzu 제품군의 구성과, 멀티 클러스터 관리(TMC), 서비스 메시(TSM), 모니터링(TO)의 역할을 데모 영상과 함께 소개합니다."
 aliases: ["/tmc/", "/ko/tmc/"]
 cover: /images/covers/tmc.png
 tags: ["tanzu", "k8s", "tmc", "tsm", "to", "devops"]

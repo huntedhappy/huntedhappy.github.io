@@ -2,6 +2,7 @@
 title: "LDAPS(AD) 구성"
 date: 2022-01-16T22:32:20+09:00
 weight: 6
+description: "Active Directory에 LDAPS를 구성하는 방법입니다. ldapsearch를 IP로 하면 실패하는 이유와, IP를 SAN에 넣은 인증서를 만들어 등록하는 과정을 다룹니다."
 aliases: ["/ldaps/", "/ko/ldaps/"]
 cover: /images/covers/ldaps.jpg
 tags: ["Ldpas"]

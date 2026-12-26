@@ -2,6 +2,7 @@
 title: "OpenShift 설치"
 date: 2022-01-13T15:48:11+09:00
 weight: 2
+description: "vSphere에 OpenShift를 설치하는 과정입니다. DNS와 DHCP 준비, 템플릿 이미지, NGINX, NSX-T L4 구성부터 로그인 연동까지 순서대로 정리했습니다."
 aliases: ["/openshift/", "/ko/openshift/"]
 cover: /images/covers/openshift.jpg
 tags: ["openshift", "k8s", "devops", "ldap연동", "openshift ldap"]

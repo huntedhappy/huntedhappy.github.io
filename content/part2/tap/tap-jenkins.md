@@ -2,6 +2,7 @@
 title: "TAP과 Jenkins 연동"
 date: 2023-06-25T11:12:22+09:00
 weight: 4
+description: "Tanzu Application Platform(TAP) 공급망의 소스 테스트를 Tekton 기본 구성 대신 Jenkins와 연동하는 방법과 결과를 정리했습니다."
 aliases: ["/tap-jenkins/", "/ko/tap-jenkins/"]
 cover: /images/covers/tap-jenkins.png
 tags: ["tanzu", "k8s", "tekton", "jenkins", "devops"]

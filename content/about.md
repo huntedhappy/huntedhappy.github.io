@@ -1,5 +1,6 @@
 ---
 title: "소개"
+description: "네트워크에서 시작해 VMware, NSX, Tanzu, 쿠버네티스까지 다뤄 온 인프라 엔지니어 김도경의 소개입니다."
 type: docs
 aliases: ["/ko/about/"]
 sidebar: { hide: true }

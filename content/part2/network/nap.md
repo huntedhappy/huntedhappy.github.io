@@ -2,6 +2,7 @@
 title: "NGINX App Protect(NAP)"
 date: 2022-01-13T18:10:20+09:00
 weight: 4
+description: "쿠버네티스 Ingress에 NGINX App Protect(NAP)를 설치하고 WAF 정책을 적용해 웹 공격 차단을 시험하는 과정을 정리했습니다."
 aliases: ["/nap/", "/ko/nap/"]
 cover: /images/covers/nap.png
 tags: ["nap", "tanzu", "k8s", "devops"]

@@ -2,6 +2,7 @@
 title: "쿠버네티스 구성"
 date: 2022-01-08T14:32:33+09:00
 weight: 1
+description: "쿠버네티스 Service의 NodePort와 ClusterIP가 L4 로드 밸런서와 연동될 때 트래픽이 파드까지 어떻게 전달되는지 비교해 설명합니다."
 aliases: ["/k8s/", "/ko/k8s/"]
 cover: /images/covers/k8s.png
 tags: ["tanzu", "k8s", "devops", "avi", "ako"]

@@ -2,6 +2,7 @@
 title: "Tanzu에서 IPAM 쓰기"
 date: 2023-05-24T01:42:56+09:00
 weight: 2
+description: "Tanzu 클러스터 노드의 IP를 DHCP에 맡기지 않고 관리 클러스터에서 IPAM으로 배정하는 방법입니다. DHCP가 필요한 이유와 설정 순서를 함께 정리했습니다."
 aliases: ["/tanzu-ipam/", "/ko/tanzu-ipam/"]
 cover: /images/covers/tanzu-ipam.png
 tags: ["tanzu", "k8s", "ipam", "devops"]

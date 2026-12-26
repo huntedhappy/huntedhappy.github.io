@@ -2,6 +2,7 @@
 title: "기존 앱의 취약점을 Hub에서 보기"
 date: 2026-12-22T10:00:00+09:00
 weight: 2
+description: "Tanzu에 배포하지 않은 앱도 소스가 Git에 있으면 Tanzu Hub에서 취약점(CVE)을 볼 수 있습니다. 라이브러리 목록을 Hub로 보내고 결과를 확인한 과정을 영상과 함께 정리했습니다."
 cover: /images/covers/existing-app.jpg
 video: { src: /videos/existing-app.mp4, length: "37초" }
 tags: ["tanzu", "TrueSource", "Tanzu Hub", "CVE", "Spring"]

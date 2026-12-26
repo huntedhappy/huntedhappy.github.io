@@ -2,6 +2,7 @@
 title: "TAP 공급망(Supply Chain)"
 date: 2023-03-24T19:46:06+09:00
 weight: 3
+description: "Tanzu Application Platform(TAP) 공급망이 소스 변경부터 테스트, 이미지 빌드, 배포까지 이어지는 흐름을 설명합니다."
 aliases: ["/cicd/", "/ko/cicd/"]
 cover: /images/covers/cicd.png
 tags: ["supplychain", "tap supplychain", "argo", "jenkins", "visual studio", "cicd", "harbor", "tanzu", "k8s", "devops", "tap supplychain add"]

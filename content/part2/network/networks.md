@@ -2,6 +2,7 @@
 title: "네트워크 기초"
 date: 2022-04-10T18:32:52+09:00
 weight: 1
+description: "OSI 7계층과 이더넷, IP, TCP 헤더부터 ARP, L2와 L3 통신, VXLAN과 GENEVE, HTTPS까지 네트워크 기초를 한 번에 정리했습니다."
 aliases: ["/networks/", "/ko/networks/"]
 cover: /images/covers/networks.jpg
 tags: ["network", "l2", "l3", "l4", "osi 7layer", "tcp", "vxlan", "vxlan header", "geneve", "geneve header", "ip header", "ethernet header", "Ethernet Frame", "tpc/ip header", "vmware", "nsxt", "https", "tls"]

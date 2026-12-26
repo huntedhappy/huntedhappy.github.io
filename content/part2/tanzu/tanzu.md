@@ -2,6 +2,7 @@
 title: "Tanzu란"
 date: 2022-01-01T17:50:00+09:00
 weight: 1
+description: "VMware Tanzu가 무엇인지, vSphere with Tanzu와 Tanzu Kubernetes Grid(TKG), Tanzu Kubernetes Grid Integrated(TKGI)의 차이를 정리했습니다."
 aliases: ["/tanzu/", "/ko/tanzu/"]
 cover: /images/covers/tanzu.png
 tags: ["tanzu", "k8s", "devops"]

@@ -2,6 +2,7 @@
 title: "Tanzu Hub에서 앱 상태와 취약점 보기"
 date: 2026-12-22T11:00:00+09:00
 weight: 3
+description: "Tanzu Hub에서 앱 상태와 자원 사용량을 보고, 배포한 앱의 취약점과 저장소 지원 상태를 확인하는 방법입니다. 취약점이 0건으로 보일 때 확인할 점도 다룹니다."
 cover: /images/covers/tanzu-hub.jpg
 video: { src: /videos/tanzu-hub.mp4, length: "1분 31초" }
 tags: ["tanzu", "Tanzu Hub", "CVE", "Spring"]

@@ -17,6 +17,12 @@ outputs:
 
 taxonomies: { tag: tags }
 
+# 태그 목록은 글 링크만 있어 검색 결과와 사이트맵에서 뺍니다.
+cascade:
+  - target: { kind: "{taxonomy,term}" }
+    sitemap: { disable: true }
+    params: { noindex: true }
+
 markup:
   highlight:
     noClasses: false
@@ -34,6 +40,7 @@ menu:
 
 params:
   description: "Tanzu, TrueSource, 쿠버네티스, 네트워크를 직접 구성하며 남긴 기록"
+  shareImage: /images/share.png
   navbar:
     displayTitle: true
     displayLogo: false

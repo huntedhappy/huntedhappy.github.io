@@ -2,6 +2,7 @@
 title: "GitLab 설치(2,000명 구조)"
 date: 2024-02-14T22:43:06+09:00
 weight: 1
+description: "사용자 2,000명 규모의 GitLab 참조 구조를 설치하는 방법입니다. PostgreSQL, Redis, Gitaly, 애플리케이션 서버를 나누어 구성하는 설정을 순서대로 정리했습니다."
 aliases: ["/git/", "/ko/git/"]
 cover: /images/covers/git.png
 tags: ["gitLab", "gitLab ha", "gitLab install", "devops"]

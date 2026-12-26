@@ -2,6 +2,7 @@
 title: "MinIO 설치"
 date: 2022-01-06T23:47:23+09:00
 weight: 5
+description: "MinIO 오브젝트 스토리지의 Erasure Coding 동작과 RAID와의 차이, 백업 데이터를 지키는 불변성(Immutability) 개념을 정리했습니다."
 aliases: ["/minio/", "/ko/minio/"]
 cover: /images/covers/minio.png
 tags: ["minio", "object storage", "tanzu", "k8s", "devops", "notification"]

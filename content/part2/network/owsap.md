@@ -2,6 +2,7 @@
 title: "OWASP"
 date: 2022-01-20T13:37:45+09:00
 weight: 5
+description: "OWASP Top 10 2021년판의 A01부터 A10까지 항목별 의미와 어떤 경우에 취약해지는지를 우리말로 정리했습니다."
 aliases: ["/owsap/", "/ko/owsap/"]
 cover: /images/covers/owsap.png
 tags: ["OWASP"]

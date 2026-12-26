@@ -2,6 +2,7 @@
 title: "VS Code에서 TAP 쓰기"
 date: 2023-09-17T00:29:40+09:00
 weight: 6
+description: "Windows의 VS Code에서 Docker Desktop 없이 Tanzu Application Platform(TAP) 1.6의 라이브 업데이트를 쓰는 방법을 정리했습니다."
 aliases: ["/tap-ide/", "/ko/tap-ide/"]
 cover: /images/covers/tap-ide.png
 tags: ["tanzu", "k8s", "devops"]

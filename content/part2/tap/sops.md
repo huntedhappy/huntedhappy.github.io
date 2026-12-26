@@ -2,6 +2,7 @@
 title: "SOPS로 TAP GitOps 설치"
 date: 2023-06-20T19:22:18+09:00
 weight: 7
+description: "Tanzu Application Platform(TAP)을 GitOps 방식으로 설치하는 방법입니다. SOPS와 Age로 비밀 값을 암호화해 Git에서 배포하는 과정을 정리했습니다."
 aliases: ["/sops/", "/ko/sops/"]
 cover: /images/covers/sops.png
 tags: ["tanzu", "k8s", "devops"]

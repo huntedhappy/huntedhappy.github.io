@@ -2,6 +2,7 @@
 title: "Argo CD"
 date: 2021-12-31T20:05:51+09:00
 weight: 3
+description: "쿠버네티스에 Argo CD를 설치하고 LDAP 로그인, RBAC 권한, Slack 알림까지 연동하는 과정을 화면과 함께 정리했습니다."
 aliases: ["/argo/", "/ko/argo/"]
 cover: /images/covers/argo.png
 tags: ["argo", "CD", "cicd", "tanzu", "k8s", "devops", "argo slack", "argo slack 연동", "argocd", "argocd slack", "notification"]

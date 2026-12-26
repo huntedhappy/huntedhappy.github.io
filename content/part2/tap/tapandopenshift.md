@@ -2,6 +2,7 @@
 title: "OpenShift에 TAP 설치"
 date: 2023-01-29T21:55:28+09:00
 weight: 2
+description: "OpenShift에 Tanzu Application Platform(TAP)을 설치하는 과정입니다. kapp-controller 준비, 내부 Harbor로 이미지 옮기기, 패키지 설치를 다룹니다."
 aliases: ["/tapandopenshift/", "/ko/tapandopenshift/"]
 cover: /images/covers/tapandopenshift.png
 tags: ["tanzu", "k8s", "openshift", "tap on openshift", "devops"]

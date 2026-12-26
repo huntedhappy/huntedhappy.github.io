@@ -2,6 +2,7 @@
 title: "Harbor"
 date: 2023-01-07T19:00:14+09:00
 weight: 4
+description: "Harbor 디스크가 부족할 때 용량을 늘리는 방법입니다. VM 디스크 증설과 Tanzu 패키지로 설치한 Harbor의 PVC 용량 증설을 나누어 설명합니다."
 aliases: ["/harbor/", "/ko/harbor/"]
 cover: /images/covers/harbor.png
 tags: ["harbor", "tanzu", "k8s", "devops", "slack", "notification"]

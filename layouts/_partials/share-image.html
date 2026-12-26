@@ -1,0 +1,2 @@
+{{- /* 공유 미리보기 그림: 글의 대표 그림, 없으면 사이트 기본 그림 */ -}}
+{{- return (.Params.cover | default site.Params.shareImage | absURL) -}}

@@ -2,6 +2,7 @@
 title: "Tanzu Community Edition에 TAP 설치"
 date: 2022-12-06T20:51:50+09:00
 weight: 6
+description: "Tanzu Community Edition을 소개하고, KIND로 만든 로컬 쿠버네티스 클러스터에 Tanzu Application Platform(TAP)을 설치하는 과정을 정리했습니다."
 aliases: ["/tce/", "/ko/tce/"]
 cover: /images/covers/tce.png
 tags: ["tanzu", "k8s", "TCE", "TAP", "iterage", "devops"]

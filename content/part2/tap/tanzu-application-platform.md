@@ -2,6 +2,7 @@
 title: "TAP 설치"
 date: 2022-03-09T11:09:57+09:00
 weight: 1
+description: "Tanzu Application Platform(TAP) 1.0.1과 1.1.0을 설치하는 방법입니다. 사전 준비, 설정 값, 설치 확인, 멀티 클러스터 구성을 다룹니다."
 aliases: ["/tanzu-application-platform/", "/ko/tanzu-application-platform/"]
 cover: /images/covers/tanzu-application-platform.png
 tags: ["tanzu", "k8s", "TAP", "tanzu application platform", "devops", "tap 1.0.1", "tap 1.1.0", "vmware tap 1.0.1", "vmware tap 1.1.0", "tap multicluster"]

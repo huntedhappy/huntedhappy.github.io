@@ -2,6 +2,7 @@
 title: "NSX-T와 Ansible"
 date: 2022-01-19T09:27:33+09:00
 weight: 3
+description: "Ansible로 NSX-T를 자동 구성하는 방법입니다. 파이썬과 OVF Tool 설치, NSX-T Ansible 모듈 준비, 실행 순서를 정리했습니다."
 aliases: ["/nsxt/", "/ko/nsxt/"]
 cover: /images/covers/nsxt.png
 tags: ["nsxt", "tanzu", "devops"]

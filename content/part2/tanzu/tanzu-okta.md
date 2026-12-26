@@ -2,6 +2,7 @@
 title: "Tanzu와 Okta 연동"
 date: 2022-07-15T17:17:42+09:00
 weight: 4
+description: "Tanzu Kubernetes Grid의 사용자 인증을 Okta(OIDC)와 연동하는 방법입니다. Okta 애플리케이션 등록, Tanzu 구성, 로그인 시험까지 정리했습니다."
 aliases: ["/tanzu-okta/", "/ko/tanzu-okta/"]
 cover: /images/covers/tanzu-okta.png
 tags: ["tanzu", "k8s", "OKTA", "OIDC", "devops"]

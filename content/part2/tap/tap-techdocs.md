@@ -2,6 +2,7 @@
 title: "TAP TechDocs"
 date: 2023-03-04T22:33:00+09:00
 weight: 5
+description: "Backstage TechDocs가 무엇인지 설명하고, TAP GUI에서 마크다운 문서를 MinIO에 올려 보여 주도록 설정하는 방법을 정리했습니다."
 aliases: ["/tap-techdocs/", "/ko/tap-techdocs/"]
 cover: /images/covers/tap-techdocs.png
 tags: ["tanzu", "k8s", "OKTA", "OIDC", "devops"]

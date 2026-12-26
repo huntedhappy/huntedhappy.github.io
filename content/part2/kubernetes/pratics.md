@@ -2,6 +2,7 @@
 title: "쿠버네티스 실습"
 date: 2022-01-20T23:06:47+09:00
 weight: 6
+description: "Ubuntu에서 NGINX, PHP, MySQL을 연동하는 방법과 Go 언어 기초 문법을 예제로 따라 해 본 실습 기록입니다."
 aliases: ["/pratics/", "/ko/pratics/"]
 cover: /images/covers/pratics.jpg
 tags: ["practice"]

@@ -2,6 +2,7 @@
 title: "Tanzu와 Avi 로드 밸런서"
 date: 2022-04-05T21:51:21+09:00
 weight: 2
+description: "Tanzu에서 Avi 로드 밸런서(AKO)를 쓰는 방법입니다. NodePort, ClusterIP, NodePortLocal 전환과 서비스 엔진 설정, 자동 확장, BGP 연동을 정리했습니다."
 aliases: ["/avi/", "/ko/avi/"]
 cover: /images/covers/avi.png
 tags: ["tanzu", "avi", "tanzu integration avi", "AVIinfrasetting", "ClusterIP", "AVI BGP", "AVI AutoScalling", "NodePort", "NodePortLocal", "avi rhi"]

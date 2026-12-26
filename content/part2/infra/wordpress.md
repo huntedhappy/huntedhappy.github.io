@@ -1,6 +1,7 @@
 ---
 title: "WordPress와 NGINX 설치"
 weight: 3
+description: "Ubuntu에 NGINX, PHP, MariaDB를 설치하고 WordPress를 올리는 과정을 명령어 순서대로 정리했습니다."
 aliases: ["/wordpress/", "/ko/wordpress/"]
 cover: /images/covers/wordpress.jpg
 tags: ["nginx", "wordpress"]

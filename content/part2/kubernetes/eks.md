@@ -2,6 +2,7 @@
 title: "Amazon EKS"
 date: 2022-01-13T14:02:41+09:00
 weight: 3
+description: "Amazon EKS 클러스터를 만드는 과정입니다. 필요한 도구 설치, VPC 생성, 키 등록, EKS 실행 순서로 정리했습니다."
 aliases: ["/eks/", "/ko/eks/"]
 cover: /images/covers/eks.png
 tags: ["EKS", "k8s"]

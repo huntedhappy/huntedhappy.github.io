@@ -2,6 +2,7 @@
 title: "vSAN"
 date: 2022-01-20T10:50:23+09:00
 weight: 1
+description: "vSAN의 개념과 Erasure Coding(RAID-5, RAID-6)의 동작을 설명하고, 성능과 용량의 차이, 설계할 때 고려할 점을 정리했습니다."
 aliases: ["/vsan/", "/ko/vsan/"]
 cover: /images/covers/vsan.jpg
 tags: ["vsan", "Erasure Coding RAID-5/RAID-6"]

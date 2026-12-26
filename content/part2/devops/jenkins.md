@@ -2,6 +2,7 @@
 title: "Jenkins"
 date: 2021-12-31T20:49:26+09:00
 weight: 2
+description: "Jenkins를 VM에 설치하고 SSL 인증서와 NGINX로 HTTPS를 구성한 뒤 Slack 알림을 연동하는 과정을 정리했습니다."
 aliases: ["/jenkins/", "/ko/jenkins/"]
 cover: /images/covers/jenkins.png
 tags: ["jenkins", "CI/CD", "tanzu", "k8s", "devops", "jenkins slack", "slack", "jenkins slack 연동", "notification"]

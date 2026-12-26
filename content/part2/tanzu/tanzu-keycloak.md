@@ -2,6 +2,7 @@
 title: "Tanzu와 Keycloak 연동"
 date: 2022-07-15T17:49:37+09:00
 weight: 3
+description: "Tanzu Kubernetes Grid의 사용자 인증을 Keycloak(OIDC)과 연동하는 방법입니다. Keycloak 설치와 클라이언트 설정, Tanzu 구성, 로그인 확인까지 다룹니다."
 aliases: ["/tanzu-keycloak/", "/ko/tanzu-keycloak/"]
 cover: /images/covers/tanzu-keycloak.png
 tags: ["tanzu", "k8s", "KEYCLOAK", "OIDC", "devops"]
