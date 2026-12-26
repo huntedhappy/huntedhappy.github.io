@@ -75,14 +75,14 @@ roles(['postgres_role'])
 node_exporter['listen_address'] = '0.0.0.0:9100'
 postgres_exporter['listen_address'] = '0.0.0.0:9187'
 postgres_exporter['dbname'] = 'gitlabhq_production'
-postgres_exporter['password'] = 'b7a289c0600988fe8e709dd2887e4d37' ## << ADD
+postgres_exporter['password'] = '<생성한 해시 값>' ## << ADD
 
 # Set the PostgreSQL address and port
 postgresql['listen_address'] = '0.0.0.0'
 postgresql['port'] = 5432
 
 # Replace POSTGRESQL_PASSWORD_HASH with a generated md5 value
-postgresql['sql_user_password'] = 'Pb7a289c0600988fe8e709dd2887e4d37' ## << ADD
+postgresql['sql_user_password'] = '<생성한 해시 값>' ## << ADD
 
 # Replace APPLICATION_SERVER_IP_BLOCK with the CIDR address of the application node
 postgresql['trust_auth_cidr_addresses'] = %w(127.0.0.1/32 10.10.126.0/24)
