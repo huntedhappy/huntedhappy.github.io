@@ -1,2 +1,2 @@
 {{- /* 주제 묶음 하나의 이어진 글을 돌려줍니다. */ -}}
-{{- return (partialCached "data/match.html" (dict "products" (.group.products | default slice) "tags" (.group.tags | default slice)) .cat .group.id) -}}
+{{- return (partialCached "data/match.html" (dict "products" (partial "data/group-products.html" .group) "tags" (.group.tags | default slice)) .cat .group.id) -}}

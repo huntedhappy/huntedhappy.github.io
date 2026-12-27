@@ -1,6 +1,8 @@
 # 화면의 주제 구조입니다. 글이 저장된 폴더와는 상관이 없습니다.
 # products: 제품 id(data/products) / tags: 제품과 관계없이 이 주제에 넣을 태그 / items: 화면에 보여 줄 세부 항목
 # items 칸: [이름, 제품 id, 제품 안 항목 id(없으면 빈 칸)]
+# sets: 제품이 많은 주제를 다시 나눈 것. products와 items를 이 안에 적습니다. / addon: true면 첫 화면에서 카드 대신 제품 목록으로 나옵니다.
+# old: 합쳐서 없어진 주제의 id. 옛 주소를 이 주제로 넘깁니다.
 # concepts: 특정 제품의 기능이 아닌 일반 기술 주제
 - id: vmware
   name: VMware by Broadcom
@@ -10,108 +12,55 @@
     - id: vcf
       name: VMware Cloud Foundation
       icon: cloud
-      description: 구조, 설치, 도메인, 운영 도구와 라이선스
-      products: [vcf, vcf-operations, vcf-automation, vcf-operations-for-networks]
-      items:
-        - [VCF, vcf, ""]
-        - [VCF Architecture, vcf, architecture]
-        - [VCF Installer, vcf, installer]
-        - [Management Domain, vcf, management-domain]
-        - [Workload Domain, vcf, workload-domain]
-        - [VCF Operations, vcf-operations, ""]
-        - [VCF Automation, vcf-automation, ""]
-        - [VCF Operations for Networks, vcf-operations-for-networks, ""]
-        - [VCF Services Runtime, vcf, services-runtime]
-        - [Lifecycle Management, vcf, lifecycle]
-        - [Licensing, vcf, licensing]
-        - [VCF Business Services Console, vcf, business-services-console]
+      description: 가상화, 스토리지, 네트워크, 쿠버네티스, 운영 도구를 한데 묶은 라이선스
+      old: [virtualization-storage, kubernetes, networking, vcf-edge]
+      sets:
+        - name: 구조와 운영 도구
+          products: [vcf, vcf-operations, vcf-automation, vcf-operations-for-networks]
+          items:
+            - [VCF Architecture, vcf, architecture]
+            - [VCF Installer, vcf, installer]
+            - [Management Domain, vcf, management-domain]
+            - [Workload Domain, vcf, workload-domain]
+            - [VCF Services Runtime, vcf, services-runtime]
+            - [Lifecycle Management, vcf, lifecycle]
+            - [Licensing, vcf, licensing]
+            - [VCF Business Services Console, vcf, business-services-console]
+        - name: 가상화와 스토리지
+          products: [vsphere, vsan]
+          items:
+            - [ESX / ESXi, vsphere, esx]
+            - [vCenter Server, vsphere, vcenter]
+            - [vMotion, vsphere, vmotion]
+            - [HA / DRS, vsphere, ha-drs]
+        - name: 쿠버네티스
+          products: [vks, supervisor, tkg]
+          items:
+            - [VKS Add-ons, vks, vks-addons]
+            - [Cluster API, vks, cluster-api]
+            - [Supervisor Services, supervisor, supervisor-services]
+        - name: 네트워크, 복구, AI
+          products: [nsx, vcf-disaster-recovery, private-ai-services]
+          items:
+            - [NSX VPC, nsx, nsx-vpc]
+            - [NSX Load Balancer, nsx, nsx-load-balancer]
+            - [Model Store, private-ai-services, model-store]
+            - [Model Runtime, private-ai-services, model-runtime]
+        - name: 지점과 공장용 VCF
+          products: [vcfe]
+          items:
+            - [Edge Architecture, vcfe, edge-architecture]
+            - [배포 및 사용 조건, vcfe, edge-conditions]
+      tags: [VxRail]
+      compare: [vcf-vvf-vcfe]
     - id: vvf
       name: VMware vSphere Foundation
       icon: server
-      description: VVF의 구성과 VCF와 다른 점
-      products: [vvf]
+      description: vSphere를 중심으로 VCF보다 작게 구성한 라이선스
+      sets:
+        - { name: 구성과 VCF와 다른 점, products: [vvf] }
+        - { name: VVF에 들어 있는 제품, products: [vsphere, vsan, vks, supervisor, vcf-operations, vcf-disaster-recovery] }
       compare: [vcf-vvf-vcfe]
-    - id: vcf-edge
-      name: VMware Cloud Foundation Edge
-      icon: location-marker
-      description: 지점과 공장에 두는 VCF의 구조와 사용 조건
-      products: [vcfe]
-      items:
-        - [VCF Edge, vcfe, ""]
-        - [Edge Architecture, vcfe, edge-architecture]
-        - [배포 및 사용 조건, vcfe, edge-conditions]
-    - id: virtualization-storage
-      name: Virtualization & Storage
-      icon: chip
-      description: ESX, vCenter, vSAN과 가상 머신 이동, 재시작
-      products: [vsphere, vsan]
-      items:
-        - [ESX / ESXi, vsphere, esx]
-        - [vCenter Server, vsphere, vcenter]
-        - [vSAN, vsan, ""]
-        - [vMotion, vsphere, vmotion]
-        - [HA / DRS, vsphere, ha-drs]
-      tags: [VxRail]
-    - id: kubernetes
-      name: Kubernetes on vSphere
-      icon: cube-transparent
-      description: Supervisor, VKS와 이전 제품인 TKG
-      products: [vks, supervisor, tkg]
-      items:
-        - [vSphere Kubernetes Service, vks, ""]
-        - [VKS Add-ons, vks, vks-addons]
-        - [Cluster API, vks, cluster-api]
-        - [vSphere Supervisor, supervisor, ""]
-        - [Supervisor Services, supervisor, supervisor-services]
-        - [기존 TKG / TKGi, tkg, ""]
-    - id: networking
-      name: Networking & Load Balancing
-      icon: globe-alt
-      description: NSX, VPC, Avi 로드 밸런서와 Gateway API
-      products: [nsx, avi]
-      items:
-        - [VMware NSX, nsx, ""]
-        - [NSX VPC, nsx, nsx-vpc]
-        - [NSX Load Balancer, nsx, nsx-load-balancer]
-        - [VMware Avi Load Balancer, avi, ""]
-        - [Avi Kubernetes Operator, avi, ako]
-        - [Gateway API, avi, gateway-api]
-        - [WAF, avi, waf]
-      compare: [nsx-lb-avi, nsx-vdefend]
-    - id: security
-      name: Security
-      icon: shield-check
-      description: 호스트, 네트워크, 운영체제를 층마다 지키는 제품
-      products: [hyperarmor, vdefend, ccm]
-      items:
-        - [VMware HyperArmor, hyperarmor, ""]
-        - [VMware vDefend, vdefend, ""]
-        - [vDefend Advanced Threat Prevention, vdefend, atp]
-        - [Distributed Firewall, vdefend, distributed-firewall]
-        - [Gateway Firewall, vdefend, gateway-firewall]
-        - [IDS / IPS, vdefend, ids-ips]
-        - [Network Detection and Response, vdefend, ndr]
-        - [Salt Security Automation, ccm, salt-security-automation]
-      compare: [hyperarmor-vdefend-avi]
-    - id: recovery-compliance
-      name: Cyber Recovery & Compliance
-      icon: support
-      description: 재해 복구, 랜섬웨어 복구, 규정 준수
-      products: [vcf-disaster-recovery, live-recovery, live-recovery-cloud, ccm, advanced-cyber-compliance]
-      compare: [vcf-dr-live-recovery]
-    - id: private-ai
-      name: Private AI
-      icon: sparkles
-      description: VCF에서 AI 모델과 에이전트를 실행하는 제품
-      products: [private-ai-services, private-ai-foundation, data-services-manager]
-      items:
-        - [VCF Private AI Services, private-ai-services, ""]
-        - [Private AI Foundation with NVIDIA, private-ai-foundation, ""]
-        - [Model Store, private-ai-services, model-store]
-        - [Model Runtime, private-ai-services, model-runtime]
-        - [GPU / vGPU, private-ai-foundation, gpu-vgpu]
-        - [Data Services Manager, data-services-manager, ""]
-      compare: [pais-paif]
     - id: tanzu
       name: Tanzu
       icon: collection
@@ -137,16 +86,37 @@
       products: [truesource-spring-enterprise, truesource-trusted-artifacts, truesource-data-services, truesource-hub]
       tags: [TrueSource]
       compare: [tanzu-platform-truesource, hub]
-    - id: identity
-      name: Identity & Agentic Security
-      icon: identification
-      description: AI 에이전트와 관리자 계정의 권한 관리
-      products: [agentminder, privileged-access-management]
-    - id: operations
-      name: Observability & Business Operations
-      icon: status-online
-      description: 네트워크 관측, 작업 자동화, 투자 관리
-      products: [network-observability, automic-automation, valueops]
+    - id: add-on
+      name: 추가 SKU
+      icon: view-grid-add
+      description: VCF나 VVF에 따로 사서 붙이는 제품. 공식 문서에서는 Advanced Services라고 부릅니다.
+      old: [security, recovery-compliance, private-ai, identity, operations]
+      addon: true
+      sets:
+        - name: 부하 분산과 보안
+          products: [avi, vdefend, hyperarmor]
+          items:
+            - [Avi Kubernetes Operator, avi, ako]
+            - [Gateway API, avi, gateway-api]
+            - [WAF, avi, waf]
+            - [vDefend Advanced Threat Prevention, vdefend, atp]
+            - [Distributed Firewall, vdefend, distributed-firewall]
+            - [Gateway Firewall, vdefend, gateway-firewall]
+            - [IDS / IPS, vdefend, ids-ips]
+            - [Network Detection and Response, vdefend, ndr]
+        - name: 복구와 규정 준수
+          products: [live-recovery, live-recovery-cloud, ccm, advanced-cyber-compliance]
+          items:
+            - [Salt Security Automation, ccm, salt-security-automation]
+        - name: AI와 데이터
+          products: [private-ai-foundation, data-services-manager]
+          items:
+            - [GPU / vGPU, private-ai-foundation, gpu-vgpu]
+        - name: 계정과 에이전트 권한
+          products: [agentminder, privileged-access-management]
+        - name: 관측과 업무 자동화
+          products: [network-observability, automic-automation, valueops]
+      compare: [nsx-lb-avi, nsx-vdefend, hyperarmor-vdefend-avi, vcf-dr-live-recovery, pais-paif]
 
 - id: kubernetes
   name: Kubernetes

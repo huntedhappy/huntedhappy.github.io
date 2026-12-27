@@ -13,7 +13,7 @@
     {{- if .IsHome -}}
       {{ .Site.Title -}}
     {{ else -}}
-      {{ with .Title }}{{ . }} – {{ end -}}
+      {{ if eq .Kind "404" }}페이지를 찾을 수 없습니다 – {{ else }}{{ with .Title }}{{ . }} – {{ end }}{{ end -}}
       {{ .Site.Title -}}
     {{ end -}}
   </title>

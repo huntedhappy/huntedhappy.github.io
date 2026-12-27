@@ -1,0 +1,3 @@
+{{- /* 주제 묶음의 제품 id 목록. sets로 나눠 적은 것도 하나로 모읍니다. */ -}}
+{{- $out := .products | default slice }}{{ range .sets }}{{ $out = $out | append .products }}{{ end -}}
+{{- return (uniq $out) -}}

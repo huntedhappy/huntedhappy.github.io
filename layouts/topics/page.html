@@ -6,6 +6,10 @@
 <main id="content" class="wrap">
   {{ partial "page-head.html" (dict "page" . "text" .Description) }}
   {{ with $g.items }}<nav class="jump" aria-label="세부 항목">{{ range . }}<a href="{{ (index $all (index . 1)).url }}{{ with index . 2 }}#{{ . }}{{ end }}">{{ index . 0 }}</a>{{ end }}</nav>{{ end }}
+  {{ with $g.sets }}<section><h2 id="products">제품</h2>
+  {{- range . }}<div class="cat"><h3>{{ .name }}</h3>
+    <ul class="pcards">{{ range .products }}<li>{{ partial "product-card.html" (index $all .) }}</li>{{ end }}</ul>
+    {{ with .items }}<ul class="its" aria-label="세부 항목">{{ range . }}<li><a href="{{ (index $all (index . 1)).url }}#{{ index . 2 }}">{{ index . 0 }}</a></li>{{ end }}</ul>{{ end }}</div>{{ end }}</section>{{ end }}
   {{ with $g.products }}<section><h2 id="products">제품</h2><ul class="pcards">{{ range . }}<li>{{ partial "product-card.html" (index $all .) }}</li>{{ end }}</ul></section>{{ end }}
   {{ with $g.concepts }}<section><h2 id="concepts">일반 기술 주제</h2><p class="lead">특정 제품의 기능이 아니라 여러 제품에서 함께 쓰는 개념입니다.</p><dl class="facts">{{ range . }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl></section>{{ end }}
   {{ with $g.compare }}<section><h2 id="compare">제품 비교</h2><ul class="clist">{{ range . }}{{ range where hugo.Data.comparisons "id" . }}<li><a href="{{ printf "products/compare/%s/" .id | relURL }}"><span class="t">{{ .name }}</span><span class="d">{{ .description }}</span></a></li>{{ end }}{{ end }}</ul></section>{{ end }}

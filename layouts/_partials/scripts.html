@@ -11,6 +11,6 @@
 <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
 {{- end }}
 
-{{- if hugo.IsProduction }}{{ with site.Params.visits }}
+{{- if and hugo.IsProduction (ne .Kind "404") }}{{ with site.Params.visits }}
 <script data-goatcounter="{{ .endpoint }}" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 {{- end }}{{ end -}}

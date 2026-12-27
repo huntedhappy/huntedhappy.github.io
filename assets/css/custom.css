@@ -1,7 +1,10 @@
+/* 화면 전체 폭. 위 메뉴, 목록, 글, 아래 메뉴가 모두 이 값을 씁니다 */
+:root{--page:112rem;--hextra-max-page-width:var(--page)!important;--hextra-max-navbar-width:var(--page)!important;--hextra-max-footer-width:var(--page)!important}
+@media(min-width:1600px){.hextra-sidebar-container,.hextra-toc{width:20rem!important}}
 :root{--rule:#d9dee3;--mut:#56616b;--acc:#0b6bb0;--info:#eef5fb;--tip:#eef7f0;--warn:#fdf5e4;--dang:#fcefee}
 .dark{--rule:#30373d;--mut:#a2adb7;--acc:#7cbcf0;--info:#16242f;--tip:#16271c;--warn:#2d2614;--dang:#311b1a}
 body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-.toc-home{width:100%;max-width:90rem;margin:0 auto;padding:1.25rem 1.5rem 5rem}
+.toc-home{width:100%;max-width:var(--page);margin:0 auto;padding:1.25rem 1.5rem 5rem}
 .children{margin-top:1.25rem;border-top:1px solid var(--rule);list-style:none!important;padding:0!important;margin-left:0!important}
 .children li{border-bottom:1px solid var(--rule);padding:.75rem 0;margin:0!important}
 .children a{font-weight:600}.children span{display:block;color:var(--mut);font-size:.925rem}
@@ -68,7 +71,7 @@ html:not(.dark) .content pre :is(.c,.c1,.ch,.cm,.cs,.cp){color:#57616b}
 :root{--navy:#12305a;--soft:#f4f7fb;--hov:#eaf1f9;--inc:#e6f1fb;--inc-t:#0b4a80;--sep:#f0f2f5;--sep-t:#3c4650;--sku:#fdf0d5;--sku-t:#6b4400;--lim:#fbe9e0;--lim-t:#7d3411;--chk:#fbe7ee;--chk-t:#86213f;--leg:#eceaf6;--leg-t:#473c78}
 .dark{--navy:#a9cdf5;--soft:#161b21;--hov:#1c2530;--inc:#14304a;--inc-t:#b9dbfa;--sep:#262c33;--sep-t:#cdd5dd;--sku:#3d2f10;--sku-t:#f6dca6;--lim:#41271a;--lim-t:#f7ccb5;--chk:#42202c;--chk-t:#f6c3d3;--leg:#2c2844;--leg-t:#d2caf5}
 .hextra-nav-container img{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover;background:#fff}@media(max-width:479px){.hextra-nav-container a:has(>img){font-size:.95rem;letter-spacing:-.02em;white-space:nowrap}.hextra-nav-container nav{padding-inline:1rem;gap:0}}
-.wrap{width:100%;max-width:90rem;margin:0 auto;padding:1.5rem 1.5rem 5rem;line-height:1.6}
+.wrap{width:100%;max-width:var(--page);margin:0 auto;padding:1.5rem 1.5rem 5rem;line-height:1.6}
 .wrap>section,.wrap>.sib{margin-top:3.25rem}.wrap h2{font-size:1.5rem;font-weight:700;line-height:1.35;letter-spacing:-.015em;scroll-margin-top:5rem}.wrap h3{scroll-margin-top:5rem}
 .wrap ul,.wrap ol{list-style:none;margin:0;padding:0}
 .wrap .ico{flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:.5rem;background:var(--inc);color:var(--inc-t)}.wrap .ico svg{width:1.35rem;height:1.35rem}
@@ -102,6 +105,15 @@ html:not(.dark) .content pre :is(.c,.c1,.ch,.cm,.cs,.cp){color:#57616b}
 .ex-tab[aria-expanded=true]{box-shadow:inset 3px 0 0 var(--acc),inset 0 -1px 0 var(--rule)}
 .ex-panel{grid-column:2;grid-row:1/8;padding:.6rem 1.25rem 1.25rem}
 }
+/* VMware: 라이선스 네 가지와 추가 SKU */
+.mcards{display:grid;gap:.75rem;grid-template-columns:minmax(0,1fr)}@media(min-width:700px){.mcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mcards .gcard{flex-wrap:wrap;align-items:flex-start;align-content:flex-start;row-gap:.6rem;padding:1rem 1.1rem}.mcards .t{font-size:1.08rem}.mcards .in{flex:0 0 100%;font-size:.925rem;line-height:1.55}@media(min-width:1240px){.mcards .in{padding-left:3.3rem}}
+.addon{margin-top:.75rem;padding:1rem 1.1rem .6rem;border:1.5px dashed var(--mut);border-radius:.6rem}.addon-h{display:flex;gap:.8rem;align-items:flex-start}.addon h4{font-size:1.08rem;font-weight:600;line-height:1.4}.addon h4 a:hover{color:var(--acc)}.addon-h p{color:var(--mut);font-size:.9rem;line-height:1.5}
+.addon dl{margin-top:.75rem}.addon dl>div{display:grid;grid-template-columns:minmax(0,1fr);padding:.35rem 0;border-top:1px solid var(--rule)}.addon dt{padding-top:.35rem;color:var(--mut);font-size:.9rem}.addon dd{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin:0}.addon dd a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;line-height:1.35}.addon dd a:hover{color:var(--acc);text-decoration:underline;text-underline-offset:.2em}
+@media(min-width:700px){.addon dl>div{grid-template-columns:11rem minmax(0,1fr)}.addon dt{display:flex;align-items:center;padding:0}}
+@media(min-width:1240px){.addon dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25rem;padding-top:.6rem;border-top:1px solid var(--rule)}.addon dl>div{display:block;padding:0;border:0}.addon dd{display:block;margin-top:.15rem}.addon dd a{display:flex;min-height:36px;padding:.2rem 0}}
+.mcards .in small{display:block;margin-top:.25rem;color:var(--mut);font-size:.875rem}.addon dd small{color:var(--mut);font-size:.8125rem;font-weight:400;white-space:nowrap}
+.nf-s{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;margin-top:1.25rem;padding:0 1.25rem;border-radius:.5rem;background:var(--navy);color:#fff;font-weight:600;cursor:pointer}.dark .nf-s{color:#0e1720}.nf-s svg{width:1.2rem;height:1.2rem}.nf .gcards{margin-top:1.75rem}
 /* 글 목록 */
 .vcards{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr);margin-top:.75rem!important}@media(min-width:600px){.vcards{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}}
 @media(min-width:700px){.wrap:not(.prod) .vcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -163,11 +175,12 @@ html:not(.dark) .content pre :is(.c,.c1,.ch,.cm,.cs,.cp){color:#57616b}
 /* 카드 목록: 마지막 줄에 빈 칸이 남지 않게 첫 칸이나 마지막 칸을 넓힙니다 */
 @media(min-width:700px) and (max-width:1239px){:is(.gcards,.pcards,.tcards){grid-template-columns:repeat(2,minmax(0,1fr))}:is(.gcards,.pcards,.tcards)>li:first-child:nth-last-child(odd){grid-column:1/-1}}
 @media(min-width:1240px){:is(.gcards,.pcards,.tcards){grid-template-columns:repeat(6,minmax(0,1fr))}:is(.gcards,.pcards,.tcards)>li{grid-column:span 2}:is(.gcards,.pcards,.tcards)>li:first-child:nth-last-child(3n+1){grid-column:1/-1}:is(.gcards,.pcards,.tcards)>li:first-child:nth-last-child(3n+2),:is(.gcards,.pcards,.tcards)>li:first-child:nth-last-child(3n+2)+li{grid-column:span 3}}
+@media(min-width:1240px){:is(.gcards,.pcards,.tcards):has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}:is(.gcards,.pcards,.tcards):has(>li:nth-child(4):last-child)>li{grid-column:auto!important}}
 @media(min-width:700px){.clist>li:last-child:nth-child(odd){grid-column:1/-1}}
 .content .clist li,.content .vcards li,.content .prows li{margin:0}@media(max-width:559px){.srcs .k{width:100%}}
 @media(min-width:768px) and (max-width:899px){.hextra-nav-container a:has(>img){white-space:nowrap}.hextra-nav-container kbd{display:none}.hextra-nav-container .hextra-search-wrapper input{width:7.5rem}}
 /* 아래 메뉴 */
-.foot{border-top:1px solid var(--rule);background:var(--soft);line-height:1.6}.foot-in{display:grid;gap:1.75rem 2.5rem;max-width:90rem;margin:0 auto;padding:2.25rem 1.5rem 1rem}.foot-t{font-weight:700;font-size:1.05rem}.foot-in>div p+p,.foot-n{color:var(--mut)}.foot-h{font-weight:600}.foot ul{margin-top:.25rem}.foot a{display:inline-flex;align-items:center;min-height:36px;color:var(--mut)}.foot a:hover{color:var(--acc);text-decoration:underline;text-underline-offset:.2em}.foot-n{max-width:90rem;margin:0 auto;padding:.75rem 1.5rem 2.25rem;font-size:.875rem}
+.foot{border-top:1px solid var(--rule);background:var(--soft);line-height:1.6}.foot-in{display:grid;gap:1.75rem 2.5rem;max-width:var(--page);margin:0 auto;padding:2.25rem 1.5rem 1rem}.foot-t{font-weight:700;font-size:1.05rem}.foot-in>div p+p,.foot-n{color:var(--mut)}.foot-h{font-weight:600}.foot ul{margin-top:.25rem}.foot a{display:inline-flex;align-items:center;min-height:36px;color:var(--mut)}.foot a:hover{color:var(--acc);text-decoration:underline;text-underline-offset:.2em}.foot-n{max-width:90rem;margin:0 auto;padding:.75rem 1.5rem 2.25rem;font-size:.875rem}
 @media(max-width:699px){.foot a{min-height:44px}}@media(min-width:560px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1000px){.foot-in{grid-template-columns:1.5fr 1fr 1.2fr 1.2fr 1fr}}
 /* 글 맨 위 */
 .content .ph{margin:.5rem 0 1.5rem}.content .ph h1{margin:.35rem 0 0;font-size:clamp(1.65rem,3vw,2.15rem);font-weight:700;line-height:1.3;letter-spacing:-.02em}

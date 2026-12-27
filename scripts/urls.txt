@@ -355,6 +355,7 @@
 /topics/private-ai/gpu/
 /topics/private-ai/vcf-private-ai/
 /topics/vmware/
+/topics/vmware/add-on/
 /topics/vmware/identity/
 /topics/vmware/kubernetes/
 /topics/vmware/networking/

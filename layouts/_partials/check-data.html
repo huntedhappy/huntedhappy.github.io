@@ -12,8 +12,8 @@
   {{- range .sections }}{{ range .sources }}{{ $source = merge $source (dict . (printf "제품 %s의 sections" $id)) }}{{ end }}{{ end -}}
 {{- end -}}
 {{- range hugo.Data.categories }}{{ $c := .id }}{{ range .groups }}{{ $g := .id -}}
-  {{- range .products }}{{ $product = merge $product (dict . (printf "categories %s/%s" $c $g)) }}{{ end -}}
-  {{- range .items }}{{ $product = merge $product (dict (index . 1) (printf "categories %s/%s의 items" $c $g)) }}{{ end -}}
+  {{- range partial "data/group-products.html" . }}{{ $product = merge $product (dict . (printf "categories %s/%s" $c $g)) }}{{ end -}}
+  {{- $where := printf "categories %s/%s의 items" $c $g }}{{ range .items }}{{ $product = merge $product (dict (index . 1) $where) }}{{ end }}{{ range .sets }}{{ range .items }}{{ $product = merge $product (dict (index . 1) $where) }}{{ end }}{{ end -}}
   {{- range .compare }}{{ if not (where hugo.Data.comparisons "id" .) }}{{ errorf "categories %s/%s: 비교 %q가 없습니다." $c $g . }}{{ end }}{{ end -}}
 {{- end }}{{ end -}}
 {{- range hugo.Data.comparisons }}{{ $c := .id }}{{ range .columns }}{{ $product = merge $product (dict . (printf "comparisons %s" $c)) }}{{ end }}{{ range .sources }}{{ $source = merge $source (dict . (printf "comparisons %s" $c)) }}{{ end }}{{ end -}}

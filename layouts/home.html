@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
 {{- partialCached "check-data.html" "all" -}}
-{{- $posts := partialCached "data/posts.html" "all" -}}
+{{- $posts := partialCached "data/posts.html" "all" }}{{ $all := partialCached "data/products.html" "all" -}}
 <main id="content" class="wrap home">
   <header class="hhead"><h1>{{ .Title }}</h1><p>글 {{ len $posts }}편, 제품 정보 {{ len (partialCached "data/products.html" "all") }}개</p>{{ partial "visits.html" . }}</header>
 
@@ -12,11 +12,18 @@
       <h3 class="ex-h"><button type="button" class="ex-tab" id="tab-{{ .id }}" aria-controls="panel-{{ .id }}" aria-expanded="{{ eq $i 0 }}" data-id="{{ .id }}"><span class="no">{{ printf "%02d" (add $i 1) }}</span>{{ partial "icon.html" .icon }}<span>{{ .name }}</span></button></h3>
       <div class="ex-panel{{ if eq $i 0 }} on{{ end }}" id="panel-{{ .id }}" role="region" aria-labelledby="tab-{{ .id }}">
         <p class="ex-sub"><span>{{ .description }}</span><a href="{{ printf "topics/%s/" .id | relURL }}">{{ .name }} 전체 보기</a></p>
-        <ul class="gcards">
-          {{- range .groups }}{{ $n := len (partial "group-info.html" (dict "cat" $c.id "group" .)) }}
-          <li><a class="gcard" href="{{ printf "topics/%s/%s/" $c.id .id | relURL }}"><span class="ico">{{ partial "icon.html" .icon }}</span><span class="b"><span class="t">{{ .name }}</span><span class="d">{{ .description }}</span></span><span class="n">{{ if $n }}글 {{ $n }}{{ else }}제품 {{ len .products }}{{ end }}</span></a></li>
-          {{- end }}
+        {{- $big := where .groups "addon" true }}
+        <ul class="{{ if $big }}mcards{{ else }}gcards{{ end }}">
+          {{- range .groups }}{{ if not .addon }}{{ $n := len (partial "group-info.html" (dict "cat" $c.id "group" .)) }}{{ $p := partial "data/group-products.html" . }}
+          <li><a class="gcard" href="{{ printf "topics/%s/%s/" $c.id .id | relURL }}"><span class="ico">{{ partial "icon.html" .icon }}</span><span class="b"><span class="t">{{ .name }}</span><span class="d">{{ .description }}</span></span><span class="n">{{ if $n }}글 {{ $n }}{{ else }}제품 {{ len $p }}{{ end }}</span>{{ if $big }}<span class="in">{{ partial "names.html" (dict "id" .id "products" $p) }}</span>{{ end }}</a></li>
+          {{- end }}{{ end }}
         </ul>
+        {{- range $big }}{{ $u := printf "topics/%s/%s/" $c.id .id | relURL }}
+        <div class="addon">
+          <div class="addon-h"><span class="ico">{{ partial "icon.html" .icon }}</span><div><h4><a href="{{ $u }}">{{ .name }}</a></h4><p>{{ .description }} "VVF 제외"는 공식 비교표에 VVF용이 없는 제품입니다.</p></div></div>
+          <dl>{{ range .sets }}<div><dt>{{ .name }}</dt><dd>{{ range .products }}{{ $p := index $all . }}<a href="{{ $p.url }}"><span>{{ replaceRE "^VMware | by Broadcom$" "" $p.name }}{{ with partialCached "addon-note.html" . . }} <small>{{ . }}</small>{{ end }}</span></a>{{ end }}</dd></div>{{ end }}</dl>
+        </div>
+        {{- end }}
       </div>
       {{- end }}
     </div>
