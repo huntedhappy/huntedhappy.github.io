@@ -1,0 +1,2 @@
+{{- /* dict의 값만 목록으로 돌려줍니다. */ -}}
+{{- $o := slice }}{{ range . }}{{ $o = $o | append . }}{{ end }}{{ return $o -}}

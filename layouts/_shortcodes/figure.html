@@ -1,0 +1,11 @@
+{{- /* src, title, caption, alt, link, class를 받습니다. alt를 적지 않으면 title이나 caption을, 그것도 없으면 "글 제목 그림 3"을 씁니다. 꾸미는 그림이면 alt=""로 적습니다. */ -}}
+{{- $title := .Get "title" | default "" }}{{ $cap := .Get "caption" | default "" -}}
+{{- $key := printf "%04d-0000" .Ordinal }}{{ with .Parent }}{{ $key = printf "%04d-%04d" .Ordinal $.Ordinal }}{{ end -}}
+{{- .Page.Store.SetInMap "figures" $key true }}{{ $n := 0 }}{{ range $k, $_ := .Page.Store.Get "figures" }}{{ if le $k $key }}{{ $n = add $n 1 }}{{ end }}{{ end -}}
+{{- $alt := .Get "alt" }}{{ if not (isset .Params "alt") }}{{ $alt = $title | default ($cap | plainify) | default (printf "%s 그림 %d" .Page.LinkTitle $n) }}{{ end -}}
+{{- $link := .Get "link" }}{{ $zoom := and (not $link) (ne .Page.Params.imageZoom false) site.Params.imageZoom.enable -}}
+{{- if $zoom }}{{ .Page.Store.Set "hasImageZoom" true }}{{ end -}}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
+{{- with $link }}<a href="{{ . }}">{{ end }}{{ partial "img.html" (dict "src" (.Get "src") "alt" $alt "zoom" $zoom) }}{{ if $link }}</a>{{ end }}
+{{- if or $title $cap }}<figcaption>{{ $title }}{{ with $cap }}{{ if $title }}<br>{{ end }}{{ . | markdownify }}{{ end }}</figcaption>{{ end -}}
+</figure>

@@ -1,0 +1,4 @@
+{{- /* 마크다운 그림 ![설명](/images/...). /images 밖의 그림은 주소를 그대로 씁니다. */ -}}
+{{- $zoom := and site.Params.imageZoom.enable (ne .Page.Params.imageZoom false) }}{{ if $zoom }}{{ .Page.Store.Set "hasImageZoom" true }}{{ end -}}
+{{- $img := partial "img.html" (dict "src" .Destination "alt" (.PlainText | default .Title) "zoom" $zoom) -}}
+{{- with .Title }}<figure>{{ $img }}<figcaption>{{ . }}</figcaption></figure>{{ else }}{{ $img }}{{ end -}}

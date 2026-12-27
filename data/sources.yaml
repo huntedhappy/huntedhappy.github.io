@@ -1,0 +1,114 @@
+# 제품 정보의 출처 목록입니다. 제품·비교 데이터에서는 왼쪽 이름(id)만 적습니다.
+# kind: spd(라이선스 원문) / compare(공식 비교표) / faq / docs(기술 문서) / kb / blog(공식 블로그) / page(제품 소개)
+# date: 문서에 적힌 날짜나 게시일
+
+# 라이선스 원문
+vcf-spd: { kind: spd, title: "VMware Cloud Foundation SPD", date: "2026-12", url: "https://ftpdocs.broadcom.com/cadocs/0/VCF_SPD_December2026.pdf" }
+vvf-spd: { kind: spd, title: "VMware vSphere Foundation SPD", date: "2026-12", url: "https://ftpdocs.broadcom.com/cadocs/0/VVF_SPD_December2026.pdf" }
+vcfe-spd: { kind: spd, title: "VMware Cloud Foundation Edge SPD", date: "2026-12", url: "https://ftpdocs.broadcom.com/cadocs/0/VCF_Edge_SPD_December2026.pdf" }
+vsan-spd: { kind: spd, title: "VMware vSAN SPD", date: "2026-12", url: "https://ftpdocs.broadcom.com/cadocs/0/VMware_vSAN_SPD_December2026.pdf" }
+pais-spd: { kind: spd, title: "VCF Private AI Services SPD", date: "2026-12", url: "https://ftpdocs.broadcom.com/cadocs/0/VCF_Private_AI_Services_SPD_December2026.pdf" }
+dsm-spd: { kind: spd, title: "VMware Data Services Manager SPD", date: "2026-05", url: "https://ftpdocs.broadcom.com/cadocs/0/VMware_Data_Services_Manager_SPD_May2026.pdf" }
+paif-spd: { kind: spd, title: "VMware Private AI Foundation with NVIDIA SPD", date: "2025-11", url: "https://ftpdocs.broadcom.com/cadocs/0/contentimages/VMware_Private_AI_Foundation_with_NVIDIA_November2025.pdf" }
+vdefend-spd: { kind: spd, title: "VMware vDefend SPD", date: "2026-08-13", url: "https://ftpdocs.broadcom.com/cadocs/0/VMware_vDefend_Specific_Program_Documentation_2026_08_13.pdf" }
+avi-spd: { kind: spd, title: "VMware Avi Load Balancer SPD", date: "2026-08-13", url: "https://ftpdocs.broadcom.com/cadocs/0/VMware_Avi_Load_Balancer_Specific_Program_Documentation_2026_08_13.pdf" }
+vlr-spd: { kind: spd, title: "VMware Live Recovery SPD", date: "2026-11", url: "https://ftpdocs.broadcom.com/cadocs/0/VMware_Live_Recovery_SPD_November_2026.pdf" }
+vlrc-spd: { kind: spd, title: "VMware Live Recovery Cloud SaaS Listing", date: "2026-11", url: "https://ftpdocs.broadcom.com/cadocs/0/VMware_Live_Recovery_cloud_SaaS_Listing_November2026.pdf" }
+ccm-spd: { kind: spd, title: "VMware Compliance and Configuration Management SPD", date: "2026-11", url: "https://ftpdocs.broadcom.com/cadocs/0/VMware_Compliance_and_Configuration_Management_November2026.pdf" }
+acc-spd: { kind: spd, title: "Advanced Cyber Compliance SPD", date: "2026-05", url: "https://ftpdocs.broadcom.com/cadocs/0/Advanced_Cyber_Compliance_SPD_May2026.pdf" }
+tp-spd: { kind: spd, title: "VMware Tanzu Platform SPD", date: "2026-10-22", url: "https://ftpdocs.broadcom.com/cadocs/0/VMware_Tanzu_Platform_Specific_Program_Documentation_2026_10_22.pdf" }
+tdi-spd: { kind: spd, title: "VMware Tanzu Data Intelligence SPD", date: "2026-05-22", url: "https://ftpdocs.broadcom.com/cadocs/0/VMware_Tanzu_Data_Intelligence_Specific_Program_Documentation_2026_05_22.pdf" }
+tsds-spd: { kind: spd, title: "TrueSource Data Services SPD", date: "2026-09-01", url: "https://ftpdocs.broadcom.com/cadocs/0/TrueSource_Data_Services_Specific_Program_Documentation_2026_09_01.pdf" }
+tsse-spd: { kind: spd, title: "TrueSource Spring Enterprise SPD", date: "2026-10-06", url: "https://ftpdocs.broadcom.com/cadocs/0/TrueSource_Spring_Enterprise_Specific_Program_Documentation_2026_10_06.pdf" }
+tsta-spd: { kind: spd, title: "TrueSource Trusted Artifacts SPD", date: "2026-09-18", url: "https://ftpdocs.broadcom.com/cadocs/0/TrueSource_Trusted_Artifacts_Specific_Program_Documentation_2026_09_18.pdf" }
+
+# 라이선스 원문의 이전 판(변경 이력에서 비교하는 데 씁니다)
+vcf-spd-2605: { kind: spd, title: "VMware Cloud Foundation SPD", date: "2026-05", url: "https://ftpdocs.broadcom.com/cadocs/0/VCF_SPD_May2026.pdf" }
+vvf-spd-2605: { kind: spd, title: "VMware vSphere Foundation SPD", date: "2026-05", url: "https://ftpdocs.broadcom.com/cadocs/0/VVF_SPD_May2026.pdf" }
+vcfe-spd-2605: { kind: spd, title: "VMware Cloud Foundation Edge SPD", date: "2026-05", url: "https://ftpdocs.broadcom.com/cadocs/0/VCF_Edge_SPD_May2026.pdf" }
+vsan-spd-2605: { kind: spd, title: "VMware vSAN SPD", date: "2026-05", url: "https://ftpdocs.broadcom.com/cadocs/0/VMware_vSAN_SPD_May2026.pdf" }
+acc-spd-2512: { kind: spd, title: "Advanced Cyber Compliance SPD", date: "2025-12", url: "https://ftpdocs.broadcom.com/cadocs/0/Advanced_Cyber_Compliance_SPD_December2025.pdf" }
+
+# 공식 비교표와 FAQ
+compare: { kind: compare, title: "VCF 9.1.2 / VVF 9.1.2 기능 비교표", date: "2026-12-01", url: "https://www.vmware.com/docs/vmware-cloud-foundation-9-1-feature-comparison-and-upgrade-paths" }
+vcf-faq: { kind: faq, title: "VCF 9.1 자주 묻는 질문", date: "2026-12-01", url: "https://www.vmware.com/docs/vmware-cloud-foundation-9-1-general-faqs" }
+
+# VCF 기술 문서
+vcf-taxonomy: { kind: docs, title: "VCF Taxonomy", date: "2026-11-16", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/overview-of-vmware-cloud-foundation-9/workload-domains-in-vmware-cloud-foundation.html" }
+vcf-components: { kind: docs, title: "Components in VCF and vSphere Foundation", date: "2026-12-07", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/deployment/vcf-management-appliances.html" }
+vcf-domains: { kind: docs, title: "Managing VCF Domains", date: "2026-12-07", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/building-your-private-cloud-infrastructure/working-with-workload-domains.html" }
+vcf-lcm: { kind: docs, title: "Lifecycle Management", date: "2026-12-10", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/lifecycle-management.html" }
+vcf-services: { kind: docs, title: "VCF Management Services Models", date: "2026-12-17", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/design/vmware-cloud-foundation-concepts/vcf-management-services-models.html" }
+vcf-licensing: { kind: docs, title: "Licensing Overview", date: "2026-12-03", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/licensing/licensing-overview.html" }
+vcf-license-update: { kind: docs, title: "Updating Licenses and Viewing the License Usage File", date: "2026-11-18", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/licensing/update-licenses.html" }
+vcf-console: { kind: docs, title: "Managing Licenses in the VCF Business Services Console", date: "2026-11-24", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/licensing/manage-licenses-in-the-vcf-business-services-console.html" }
+vcf-advanced: { kind: docs, title: "Advanced Services", date: "2026-12-07", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/vcf-advanced-services.html" }
+hcx-licensing: { kind: docs, title: "About HCX Licensing", date: "2026-12-23", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/workload-mobility/vmware-hcx-user-guide-vcf-9-0/preparing-for-hcx-installations/hcx-activation-and-licensing/about-hcx-licensing.html" }
+vcfe-two-node: { kind: docs, title: "VCF Edge 2노드 설계", date: "2026-12-23", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/design/design-library/vcf-edge-options-and-patterns-9-x/other-options-with-vcf-edge/vcf-edge-option-2.html" }
+vcfe-models: { kind: docs, title: "VCF Edge Models", date: "2026-12-03", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/design/vmware-cloud-foundation-concepts/vcf-edge.html" }
+vcfe-design: { kind: docs, title: "VCF Edge Detailed Design", date: "2026-10-12", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/design/design-library/vcf-edge-options-and-patterns-9-x.html" }
+vcfa-overview: { kind: docs, title: "VCF Automation Overview", date: "2026-12-03", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/overview-of-vmware-cloud-foundation-9/what-is-vmware-cloud-foundation-and-vmware-vsphere-foundation/vcf-automation-overview.html" }
+vcfa-org: { kind: docs, title: "Organization Management", date: "2026-11-30", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/organization-management.html" }
+opsnet: { kind: docs, title: "VCF Operations for Networks Detailed Design", date: "2026-11-30", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/design/design-library/vcf-operations-design/vcf-operations-for-networks-deployment-models.html" }
+
+# Kubernetes
+supervisor: { kind: docs, title: "What Is vSphere Supervisor?", date: "2026-12-07", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/vsphere-supervisor-installation-and-configuration/vsphere-supervisor-concepts/vsphere-iaas-control-plane-concepts/what-is-vsphere-with-tanzu.html" }
+vks-components: { kind: docs, title: "VKS Components", date: "2026-11-25", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/managing-vsphere-kubernetes-service/running-tkg-service-clusters/tkg-service-components.html" }
+vks-using: { kind: docs, title: "Using the vSphere Kubernetes Service", date: "2026-12-18", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/managing-vsphere-kubernetes-service/installing-and-upgrading-the-tkg-service/using-the-tkg-serivce.html" }
+vks-notes: { kind: docs, title: "VKS 3.7 Release Notes", date: "2026-11-23", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/release-notes/vks-release-notes/vmware-tanzu-kubernetes-grid-service-37-release-notes.html" }
+tkg-docs: { kind: docs, title: "Tanzu Kubernetes Grid 2.5 Management Clusters", date: "2026-04-30", url: "https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-kubernetes-grid/2-5/tkg/about-tkg-mclusters-supervisors.html" }
+
+# 네트워크와 부하 분산
+vpc: { kind: docs, title: "Virtual Private Clouds Overview", date: "2026-11-24", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/advanced-network-management/virtual-private-cloud-in-nsx/virtual-private-clouds-overview.html" }
+tgw: { kind: docs, title: "Transit Gateways", date: "2026-11-26", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/advanced-network-management/virtual-private-cloud-in-nsx/transit-gateways.html" }
+nsx-lb: { kind: kb, title: "NSX Load Balancer Entitlement Changes (KB 401492)", date: "2026-08-09", url: "https://knowledge.broadcom.com/external/article/401492/vmware-nsx-load-balancer-entitlement-cha.html" }
+nsx-lb-move: { kind: kb, title: "NSX Load Balancer to Avi Migration (KB 439411)", date: "2026-11-05", url: "https://knowledge.broadcom.com/external/article/439411/nsx-load-balancer-to-vmware-avi-load-bal.html" }
+avi-vcf: { kind: docs, title: "Avi Load Balancer for VCF Overview", date: "2026-11-24", url: "https://techdocs.broadcom.com/us/en/vmware-security-load-balancing/avi-load-balancer/avi-load-balancer-vmware-cloud-foundation/9-1/overview.html" }
+avi-design: { kind: docs, title: "Avi Load Balancer Model", date: "2026-08-06", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/design/design-library/vcf-load-balancing-detailed-design/avi-load-balancer-detailed-design.html" }
+ako-gateway: { kind: docs, title: "AKO Gateway API v1", date: "2026-09-29", url: "https://techdocs.broadcom.com/us/en/vmware-security-load-balancing/avi-load-balancer/avi-kubernetes-operator/1-12/avi-kubernetes-operator-guide-1-12/gateway-api/gateway-api-v1.html" }
+avi-essentials: { kind: kb, title: "Avi Essentials Edition 판매, 지원 종료 (KB 413878)", date: "2026-06-08", url: "https://knowledge.broadcom.com/external/article/413878/vmware-avi-load-balancer-essentials-edit.html" }
+
+# 보안
+hyperarmor-docs: { kind: docs, title: "VMware HyperArmor 1.0", date: "2026-12-07", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/hyperarmor/1-0.html" }
+hyperarmor-pdf: { kind: docs, title: "VMware HyperArmor 1.0 전체 문서(PDF)", date: "2026-12-07", url: "https://techdocs.broadcom.com/content/dam/broadcom/techdocs/us/en/pdf/vmware/vcf/hyper-armor/vmware-cloud-foundation-hyperarmor-1-0.pdf" }
+hyperarmor-blog: { kind: blog, title: "Introducing VMware HyperArmor", date: "2026-10-13", url: "https://blogs.vmware.com/cloud-foundation/2026/10/13/proactive-hypervisor-defense-introducing-vmware-hyperarmor/" }
+defense-blog: { kind: blog, title: "Defend Your Infrastructure at the Speed of AI-Accelerated Threats", date: "2026-12-17", url: "https://blogs.vmware.com/cloud-foundation/2026/12/17/defend-your-infrastructure-at-the-speed-of-ai-accelerated-threats/" }
+vdefend-editions: { kind: docs, title: "vDefend Edition Summary", date: "2026-11-25", url: "https://techdocs.broadcom.com/us/en/vmware-security-load-balancing/vdefend/vdefend-firewall/9-1/vdefend-feature-and-edition-guide/vdefend-feature-guide-edition-summary.html" }
+salt-page: { kind: page, title: "VMware Salt Security Automation", date: "2026-12-24", url: "https://www.vmware.com/products/cloud-infrastructure/advanced-services/salt-security-automation" }
+salt-blog: { kind: blog, title: "Event-Driven Security Automation", date: "2026-12-15", url: "https://blogs.vmware.com/cloud-foundation/2026/12/15/event-driven-security-automation-enhancing-workload-security-in-the-ai-era" }
+ccm-blog: { kind: blog, title: "Announcing VMware Compliance and Configuration Management", date: "2026-11-04", url: "https://blogs.vmware.com/cloud-foundation/2026/11/04/announcing-vmware-compliance-and-configuration-management-for-continuous-enforcement-across-workloads/" }
+
+# 복구
+pnr-docs: { kind: docs, title: "Welcome to Protection and Recovery", date: "2026-11-18", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/protection-and-recovery/9-1/protection-and-recovery-installation/get-started-with-vmware-live-recovery.html" }
+pnr-notes: { kind: docs, title: "Protection and Recovery 9.1 Release Notes", date: "2026-11-18", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/protection-and-recovery/9-1/release-notes/protection-and-recovery-91-release-notes.html" }
+vlr-page: { kind: page, title: "VMware Live Recovery", date: "2026-12-17", url: "https://www.vmware.com/products/cloud-infrastructure/advanced-services/live-recovery" }
+srm-kb: { kind: kb, title: "Access to VMware Site Recovery Manager for Existing VCF and VVF Customers (KB 461219)", date: "2026-11-18", url: "https://knowledge.broadcom.com/external/article/461219/access-to-vmware-site-recovery-manager-f.html" }
+
+# Private AI
+pais-model: { kind: docs, title: "Private AI Services Model", date: "2026-11-02", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/design/design-library/private-ai-platform-detailed-design/private-ai-services.html" }
+pais-notes: { kind: docs, title: "VMware Private AI Services Release Notes", date: "2026-11-25", url: "https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/private-ai-release-notes/vmware-private-ai-services-release-notes.html" }
+paif-arch: { kind: docs, title: "System Architecture of Private AI Foundation with NVIDIA", date: "2026-11-30", url: "https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/deploying-private-ai-foundation-with-nvidia/system-architecture-of-vmware-private-ai-foundation-with-nvidia.html" }
+paif-compute: { kind: docs, title: "Private AI Foundation Compute Models", date: "2026-08-06", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/design/vmware-cloud-foundation-concepts/private-ai-foundation-compute-models-9-x.html" }
+
+# Tanzu와 TrueSource
+tp-docs: { kind: docs, title: "Tanzu Platform 11.0", date: "2026-12-03", url: "https://techdocs.broadcom.com/us/en/vmware-tanzu/platform/tanzu-platform/11-0/about-tnz-platform/index.html" }
+hub-docs: { kind: docs, title: "Tanzu Hub 설치 준비", url: "https://techdocs.broadcom.com/us/en/vmware-tanzu/platform/tanzu-hub/11-0/tnz-hub/install-planning.html" }
+tap-docs: { kind: docs, title: "Tanzu Application Platform 1.12", date: "2026-11-11", url: "https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-application-platform/1-12.html" }
+tanzu-eoa: { kind: kb, title: "기존 Tanzu SKU 판매 종료 안내 (KB 368947)", date: "2024-09-09", url: "https://knowledge.broadcom.com/external/article/368947/end-of-availability-notification-for-exi.html" }
+tbs-move: { kind: kb, title: "Tanzu Build Service 설치 방식 변경 (KB 426954)", date: "2026-01-29", url: "https://knowledge.broadcom.com/external/article/426954/new-process-of-installation-and-automati.html" }
+tdi-docs: { kind: docs, title: "Tanzu Data Intelligence 11.0", url: "https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-data-intelligence/11-0/tdi/index.html" }
+advisor-docs: { kind: docs, title: "Application Advisor", date: "2026-11-12", url: "https://techdocs.broadcom.com/us/en/vmware-tanzu/spring/application-advisor/1-6/app-advisor/index.html" }
+tsse-docs: { kind: docs, title: "TrueSource Spring Enterprise", date: "2026-12-03", url: "https://techdocs.broadcom.com/us/en/truesource-software/platform/truesource-spring-enterprise/commercial/tse/index.html" }
+tshub-docs: { kind: docs, title: "Hub for TrueSource 기능", url: "https://techdocs.broadcom.com/us/en/truesource-software/platform/truesource-spring-enterprise/commercial/tse/hub-for-truesource-features-hub-for-truesource.html" }
+tsta-docs: { kind: docs, title: "TrueSource Trusted Artifacts", url: "https://techdocs.broadcom.com/us/en/truesource-software/platform/truesource-trusted-artifacts/commercial/trusted-artifacts/index.html" }
+dsm-docs: { kind: docs, title: "VMware Data Services Manager 9.1", date: "2026-06-23", url: "https://techdocs.broadcom.com/us/en/vmware-cis/dsm/data-services-manager/9-1/getting-started-with-vmware-data-services-manager.html" }
+
+# 그 밖의 Broadcom 제품
+agentminder-page: { kind: page, title: "AgentMinder", url: "https://www.broadcom.com/products/identity/agentminder" }
+identity-vcf: { kind: page, title: "Identity Security for VMware Cloud Foundation", date: "2026-12-18", url: "https://www.broadcom.com/products/identity/identity-security-vcf" }
+pam-page: { kind: page, title: "Privileged Access Management", date: "2026-05-18", url: "https://www.broadcom.com/products/identity/pam" }
+netobs-page: { kind: page, title: "Network Observability for VMware Cloud Foundation", url: "https://networkobservability.broadcom.com/solutions/vcf-observability" }
+automic-docs: { kind: docs, title: "Automic Automation's Key Capabilities and Features", url: "https://techdocs.broadcom.com/us/en/ca-enterprise-software/intelligent-automation/automic-automation/26-0/automic-automation/content-_Common-GettingStarted-gs_keycapabilities.html" }
+automic-arch: { kind: docs, title: "Automic Automation Architecture", date: "2026-11-02", url: "https://techdocs.broadcom.com/us/en/ca-enterprise-software/intelligent-automation/automic-automation/26-0/automic-automation/content-_Common-Welcome-AWA-awaarchitecture.html" }
+automic-spd: { kind: spd, title: "Automic Automation VCF Advanced Service SPD", date: "2026-03", url: "https://ftpdocs.broadcom.com/cadocs/0/Automic_Automation_VCF_Advanced_Service_SPD_March_2026.pdf" }
+valueops-page: { kind: page, title: "ValueOps by Broadcom", url: "https://valueops.broadcom.com/" }

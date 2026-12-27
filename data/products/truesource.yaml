@@ -1,0 +1,123 @@
+# 항목 설명은 data/products/vmware.yaml 맨 위에 있습니다.
+- id: truesource-spring-enterprise
+  name: TrueSource Spring Enterprise
+  family: truesource
+  icon: code
+  weight: 40
+  description: Spring으로 만든 앱을 위한 기술 지원 구독입니다. 무료 지원이 끝난 버전도 보안 패치를 받습니다.
+  overview: >-
+    업그레이드 시기를 회사 일정에 맞출 수 있게 이전 버전의 패치를 계속 제공합니다.
+    버전을 올려 주는 Application Advisor와 Java 실행 환경도 들어 있습니다. 예전 이름은 Tanzu Spring Essentials입니다.
+  features:
+    - [연장 지원, "무료 지원이 끝난 Spring Boot 버전의 패치를 전용 저장소에서 받습니다."]
+    - [업그레이드 도구, "Application Advisor가 단계별로 버전을 올려 줍니다."]
+    - [실행 환경 지원, "OpenJDK, Tomcat, tc Server, Apache HTTP Server를 지원합니다."]
+    - [Tanzu Build Service, "소스에서 이미지를 만드는 서비스가 들어 있습니다."]
+  architecture:
+    - [개발, "Application Advisor, Tanzu Spring SDK"]
+    - [라이브러리, "Spring Enterprise 저장소"]
+    - [실행, "OpenJDK, Tomcat, tc Server"]
+  related_products:
+    - [application-advisor, "들어 있는 도구입니다."]
+    - [truesource-hub, "Spring 앱을 보는 화면입니다."]
+    - [truesource-trusted-artifacts, "Spring이 아닌 라이브러리까지 다루는 별도 라이선스입니다."]
+  license_status: separate
+  license_metric: Spring Enterprise 유닛(1유닛이 1코어), 구독
+  license_text: Spring 앱이나 Tanzu Build Service로 만든 이미지를 실행하는 코어를 셉니다. VCF가 없어도 쓸 수 있습니다.
+  restrictions:
+    - 소스 JAR는 디버깅에만 쓸 수 있습니다. 직접 다시 빌드한 JAR는 지원하지 않습니다.
+  spd: tsse-spd
+  documentation: [tsse-docs, advisor-docs, compare]
+  verified_at: 2026-12-27
+  aliases: [Tanzu Spring, Tanzu Spring Essentials]
+  related_tags: [Spring]
+
+- id: truesource-trusted-artifacts
+  name: TrueSource Trusted Artifacts
+  family: truesource
+  icon: badge-check
+  weight: 41
+  description: 어떤 소스로 어떻게 만들었는지 확인할 수 있게 빌드한 오픈소스 라이브러리와 이미지 모음입니다.
+  overview: >-
+    공개 저장소에서 바로 받는 대신, Broadcom이 소스부터 다시 빌드하고 증명서를 붙인 것을 받아 씁니다.
+    Bitnami 방식으로 만든 컨테이너 이미지와 Helm 차트도 있습니다.
+  features:
+    - [라이브러리, "Java, Python, Node.js 라이브러리를 제공합니다."]
+    - [이미지와 차트, "많이 쓰는 오픈소스의 컨테이너 이미지와 Helm 차트를 제공합니다."]
+    - [출처 증명, "SLSA Level 3 빌드 환경에서 만들고 빌드 기록을 남깁니다."]
+  architecture:
+    - [소스, "공개된 오픈소스 코드"]
+    - [빌드 공장, "검증된 환경에서 다시 빌드하고 증명서 생성"]
+    - [전용 저장소, "Artifactory 같은 사내 저장소와 연결"]
+  related_products:
+    - [truesource-spring-enterprise, "Spring과 Java 실행 환경의 지원입니다."]
+    - [truesource-data-services, "데이터 엔진의 지원입니다."]
+  license_status: separate
+  license_metric: Trusted Artifacts 유닛(1유닛이 1코어), 구독
+  license_text: 라이브러리를 넣은 앱이나 제공한 이미지를 실행하는 코어를 셉니다.
+  restrictions:
+    - 소스는 디버깅에만 쓸 수 있습니다. 직접 다시 빌드한 것은 지원하지 않습니다.
+  spd: tsta-spd
+  documentation: [tsta-docs, compare]
+  verified_at: 2026-12-27
+  aliases: [Bitnami Secure Images]
+  related_tags: []
+
+- id: truesource-data-services
+  name: TrueSource Data Services
+  family: truesource
+  icon: database
+  weight: 42
+  description: Postgres, MySQL, Valkey, RabbitMQ를 기술 지원과 함께 쓰는 라이선스입니다.
+  overview: >-
+    오픈소스 데이터 엔진 네 가지와 관리 도구인 Data Services Manager를 묶었습니다.
+    물리 서버, 가상 머신, 컨테이너, 쿠버네티스에서 쓸 수 있습니다.
+  features:
+    - [데이터 엔진, "Postgres, MySQL, Valkey, RabbitMQ를 지원합니다."]
+    - [관리 도구, "Data Services Manager로 Postgres와 MySQL을 만들고 백업합니다."]
+  architecture:
+    - [관리, "Data Services Manager"]
+    - [엔진, "Postgres, MySQL, Valkey, RabbitMQ"]
+    - [실행, "물리 서버, 가상 머신, 쿠버네티스"]
+  related_products:
+    - [tanzu-data-intelligence, "Greenplum, GemFire, Data Flow, Data Lake까지 필요하면 이 라이선스입니다."]
+    - [data-services-manager, "들어 있는 관리 도구입니다."]
+  license_status: separate
+  license_metric: 코어 수(프로세서당 최소 16코어), 구독
+  license_text: 가상 머신에 설치하면 그 클러스터의 모든 코어를, 물리 서버에 설치하면 그 서버의 모든 코어를 셉니다. 클라우드에서는 인스턴스의 코어를 셉니다.
+  restrictions:
+    - 요청을 받으면 6개월마다 사용량 데이터를 내야 합니다.
+  spd: tsds-spd
+  documentation: [vcf-advanced, compare]
+  verified_at: 2026-12-27
+  aliases: []
+  related_tags: []
+
+- id: truesource-hub
+  name: TrueSource Hub
+  family: truesource
+  icon: view-boards
+  weight: 43
+  description: Tanzu Hub에서 Spring 앱 관리에 필요한 부분만 설치하는 버전입니다.
+  overview: >-
+    Spring 버전, 지원 기간, 취약점을 보는 기능은 Tanzu Hub와 같습니다.
+    지표, 로그, AI 도우미 모듈을 빼서 더 적은 자원으로 돌아갑니다.
+  features:
+    - [Spring 앱 관리, "저장소별 Spring 버전과 지원 기간, 취약점을 봅니다."]
+    - [적은 자원, "지표 저장용 가상 머신을 띄우지 않습니다."]
+  architecture:
+    - [TrueSource Hub, "Spring 앱 관리 모듈과 내장 Postgres"]
+    - [입력, "저장소의 라이브러리 목록"]
+  related_products:
+    - [tanzu-hub, "지표와 로그까지 있는 전체 버전입니다."]
+    - [truesource-spring-enterprise, "함께 쓰는 라이선스입니다."]
+  license_status: docs
+  license_metric: 라이선스 원문에 따로 적혀 있지 않음
+  license_text: TrueSource Spring Enterprise의 제품 문서에 나옵니다. SPD에는 이름이 없습니다.
+  restrictions:
+    - 지표, 로그 관리, Intelligent Assist는 설치되지 않습니다.
+  spd: tsse-spd
+  documentation: [tshub-docs, hub-docs]
+  verified_at: 2026-12-27
+  aliases: [Hub for TrueSource]
+  related_tags: []

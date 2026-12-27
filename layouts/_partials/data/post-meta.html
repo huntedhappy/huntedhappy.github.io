@@ -1,0 +1,14 @@
+{{- /* 글의 선택 정보를 한곳에 모읍니다. 없는 항목은 빈 값입니다. partialCached "data/post-meta.html" . .RelPermalink로 부릅니다. */ -}}
+{{- $p := .Params -}}
+{{- $status := $p.status | default (cond (ne ($p.changed | default "") "") "changed" "") -}}
+{{- $type := dict }}{{ with $p.article_type }}{{ with where hugo.Data.article_types "id" . }}{{ $type = index . 0 }}{{ end }}{{ end -}}
+{{- $products := slice -}}
+{{- range sort (partialCached "data/values.html" (partialCached "data/products.html" "all") "products") "weight" -}}
+  {{- if or (in ($p.products | default slice) .id) (intersect ($p.tags | default slice) (.related_tags | default slice)) }}{{ $products = $products | append . }}{{ end -}}
+{{- end -}}
+{{- $mod := "" }}{{ if and $p.lastmod (or .Date.IsZero (gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02"))) }}{{ $mod = .Lastmod.Format "2006-01-02" }}{{ end -}}
+{{- return (dict
+  "status" $status "type" $type "products" $products "mod" $mod
+  "date" (cond .Date.IsZero "" (.Date.Format "2006-01-02"))
+  "versions" ($p.versions | default slice) "errors" ($p.error_codes | default slice)
+) -}}

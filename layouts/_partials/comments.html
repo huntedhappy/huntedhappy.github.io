@@ -1,0 +1,33 @@
+{{- /* 글 아래 댓글창. giscus가 huntedhappy/comments 저장소의 토론에 댓글을 저장합니다. */ -}}
+{{- with site.Params.comments -}}
+<section class="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title">댓글</h2>
+  <p>GitHub 계정으로 로그인하면 댓글을 쓸 수 있습니다.</p>
+  <div class="giscus"></div>
+  <script>
+    (() => {
+      const root = document.documentElement
+      const theme = () => root.classList.contains("dark") ? "dark" : "light"
+      const s = document.createElement("script")
+      s.src = "https://giscus.app/client.js"
+      s.async = true
+      s.crossOrigin = "anonymous"
+      Object.assign(s.dataset, {
+        repo: {{ .repo }}, repoId: {{ .repoId }}, category: {{ .category }}, categoryId: {{ .categoryId }},
+        mapping: "pathname", strict: "1", reactionsEnabled: "1", emitMetadata: "0",
+        inputPosition: "top", theme: theme(), lang: "ko", loading: "lazy"
+      })
+      document.currentScript.before(s)
+      // 화면 밝기를 바꾸면 댓글창도 맞춥니다. 댓글창이 열리기 전에 바꾼 것은 열린 뒤에 맞춥니다.
+      let ready = false, applied = theme()
+      const sync = () => {
+        if (!ready || applied === theme()) return
+        applied = theme()
+        document.querySelector("iframe.giscus-frame")?.contentWindow.postMessage({ giscus: { setConfig: { theme: applied } } }, "https://giscus.app")
+      }
+      addEventListener("message", e => { if (e.origin === "https://giscus.app") { ready = true; sync() } })
+      new MutationObserver(sync).observe(root, { attributeFilter: ["class"] })
+    })()
+  </script>
+</section>
+{{- end -}}

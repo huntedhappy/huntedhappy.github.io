@@ -1,0 +1,5 @@
+{{- $all := partialCached "data/products.html" "all" }}{{ $one := eq (len .cols) 1 }}{{ $cols := .cols -}}
+<div class="tw"><table class="cmp ent"><caption>{{ .title }}</caption><thead><tr><th scope="col">제품</th>{{ range .cols }}<th scope="col">{{ .name }}</th>{{ end }}{{ if $one }}<th scope="col">하는 일</th>{{ end }}</tr></thead><tbody>
+{{- range .rows }}{{ $r := . }}{{ $p := index $all .product }}<tr><th scope="row"><a href="{{ $p.url }}{{ with .anchor }}#{{ . }}{{ end }}">{{ .name }}</a></th>
+{{- range $cols }}{{ $c := index $r .id }}<td data-c="{{ .name }}">{{ partial "status.html" (index $c 0) }}{{ with index $c 1 }}<small>{{ . }}</small>{{ end }}</td>{{ end }}{{ if $one }}<td data-c="하는 일">{{ $p.description }}</td>{{ end }}</tr>{{ end -}}
+</tbody></table></div>

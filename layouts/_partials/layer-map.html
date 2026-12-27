@@ -1,0 +1,3 @@
+{{- /* 기술 구조. 라이선스 표시는 일부러 넣지 않습니다. */ -}}
+{{- $all := partialCached "data/products.html" "all" -}}
+<ol class="layers">{{ range hugo.Data.entitlements.layers }}<li><div><strong>{{ .name }}</strong><span>{{ .text }}</span></div><ul>{{ range .products }}{{ $p := index $all . }}<li><a href="{{ $p.url }}">{{ $p.short | default $p.name }}</a></li>{{ end }}</ul></li>{{ end }}</ol>

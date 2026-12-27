@@ -1,0 +1,13 @@
+{{- /* products(제품 id 목록)와 tags에 이어진 글을 찾습니다. 같은 글은 한 번만 나옵니다. */ -}}
+{{- $all := partialCached "data/products.html" "all" -}}
+{{- $ids := .products | default slice -}}
+{{- $tags := .tags | default slice -}}
+{{- range $ids -}}
+  {{- $p := index $all . -}}
+  {{- if not $p }}{{ errorf "제품 id %q가 data/products에 없습니다." . }}{{ else }}{{ $tags = union $tags ($p.related_tags | default slice) }}{{ end -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- range partialCached "data/posts.html" "all" -}}
+  {{- if or (intersect (.Params.tags | default slice) $tags) (intersect (.Params.products | default slice) $ids) }}{{ $out = $out | append . }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

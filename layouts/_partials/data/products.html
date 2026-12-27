@@ -1,0 +1,9 @@
+{{- /* 모든 제품을 id로 찾을 수 있게 모읍니다. partialCached "data/products.html" "all"로 부릅니다. */ -}}
+{{- $out := dict -}}
+{{- range $file, $list := hugo.Data.products -}}
+  {{- range $list -}}
+    {{- if not (index hugo.Data.license_status .license_status) }}{{ errorf "제품 %s: license_status %q가 data/license_status.yaml에 없습니다." .id .license_status }}{{ end -}}
+    {{- $out = merge $out (dict .id (merge . (dict "url" (printf "products/%s/%s/" .family .id | relURL)))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

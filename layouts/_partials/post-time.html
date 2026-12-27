@@ -1,0 +1,1 @@
+{{- $m := partialCached "data/post-meta.html" . .RelPermalink }}{{ with $m.date }}<time class="tc" datetime="{{ . }}">{{ replace (substr . 0 7) "-" "." }}</time>{{ end }}{{ with $m.mod }}<time class="tm" datetime="{{ . }}">수정 {{ replace (substr . 0 7) "-" "." }}</time>{{ end -}}

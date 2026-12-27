@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+<main id="content" class="wrap" data-saved>
+  {{ partial "page-head.html" (dict "page" . "text" .Description) }}
+  <section aria-labelledby="bm"><div class="h2row"><h2 id="bm">북마크</h2><button type="button" class="lnk" data-clear="marks" hidden>모두 지우기</button></div>
+    <ul class="sv" data-list="marks"></ul><p class="lead" data-empty="marks">아직 없습니다. 글 제목 아래의 북마크 단추를 누르면 여기에 모입니다.</p></section>
+  <section aria-labelledby="rc"><div class="h2row"><h2 id="rc">최근 읽은 글</h2><button type="button" class="lnk" data-clear="recent" hidden>모두 지우기</button></div>
+    <ul class="sv" data-list="recent"></ul><p class="lead" data-empty="recent">아직 없습니다. 글을 열면 최근 20편까지 여기에 남습니다.</p></section>
+  <noscript><p>이 기능은 브라우저의 자바스크립트가 켜져 있어야 합니다.</p></noscript>
+</main>
+{{ end }}

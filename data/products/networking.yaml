@@ -1,0 +1,91 @@
+# 항목 설명은 data/products/vmware.yaml 맨 위에 있습니다.
+- id: nsx
+  name: VMware NSX
+  family: vmware
+  icon: globe-alt
+  weight: 12
+  description: 물리 네트워크 위에 가상 스위치, 라우터, 테넌트별 네트워크를 소프트웨어로 만드는 제품입니다.
+  overview: >-
+    VCF의 네트워크를 맡습니다. 물리 스위치 설정을 바꾸지 않고 가상 네트워크를 만들고, 외부망과는 Edge로 연결합니다.
+    방화벽은 vDefend, 본격적인 부하 분산은 Avi라는 별도 제품이 맡습니다.
+  features:
+    - [가상 네트워크, "ESX 사이를 터널로 이어 같은 네트워크처럼 씁니다."]
+    - [라우팅, "BGP, OSPF로 물리 라우터와 경로를 주고받습니다. NAT, VPN, VRF, EVPN도 지원합니다."]
+    - [테넌트 분리, "Project와 VPC로 조직마다 네트워크를 나눕니다."]
+  sections:
+    - id: nsx-vpc
+      name: NSX VPC
+      text: 조직이 직접 서브넷을 만들어 쓰는 독립된 네트워크입니다. 서브넷은 VPC 안에서만 쓰는 것, Transit Gateway 아래에서 VPC끼리 쓰는 것, 외부에 여는 것으로 나뉩니다. VPC끼리의 통신과 외부 연결은 Transit Gateway가 맡습니다.
+      sources: [vpc, tgw]
+    - id: nsx-load-balancer
+      name: NSX Load Balancer
+      text: NSX에 들어 있는 부하 분산 기능입니다. VCF 9.0부터는 VCF 관리 구성요소와 Supervisor의 L4 부하 분산에만 쓸 수 있습니다. 일반 앱의 부하 분산은 Avi 라이선스를 확보한 고객만 2027년 5월 30일까지 계속 쓸 수 있습니다.
+      sources: [nsx-lb, nsx-lb-move, compare]
+      license_status: limited
+  architecture:
+    - [NSX Manager, "설정과 API를 맡는 제어부"]
+    - [ESX의 가상 스위치, "가상 머신 가까이에서 스위칭과 라우팅"]
+    - [Edge 또는 VNA, "외부망 연결, NAT, DHCP 같은 상태 저장 서비스"]
+  related_products:
+    - [vdefend, "NSX 네트워크 위에서 방화벽과 위협 방지를 맡는 별도 제품입니다."]
+    - [avi, "앱 부하 분산과 WAF를 맡는 별도 제품입니다."]
+    - [vcf-operations-for-networks, "흐름과 경로를 분석합니다."]
+  license_status: included
+  license_metric: VCF, VCF Edge 코어에 포함
+  license_text: VVF에는 없습니다. 네트워크 기능만 들어 있고 분산 방화벽과 게이트웨이 방화벽은 vDefend로 따로 삽니다.
+  restrictions:
+    - NSX Load Balancer는 정해진 용도로만 쓸 수 있습니다.
+    - 미국 수출 규정에 따라 일부 국가와 정부 기관에서는 사용이 제한될 수 있습니다.
+  spd: vcf-spd
+  documentation: [vpc, tgw, nsx-lb, nsx-lb-move, compare]
+  verified_at: 2026-12-27
+  aliases: [NSX-T]
+  related_tags: [NSX]
+
+- id: avi
+  name: VMware Avi Load Balancer
+  short: Avi
+  family: vmware
+  icon: switch-horizontal
+  weight: 13
+  description: 애플리케이션과 API 앞에서 트래픽을 나누고 웹 공격을 막는 소프트웨어 로드 밸런서입니다.
+  overview: >-
+    L4와 L7 부하 분산, 여러 지역에 나누는 GSLB, WAF, 쿠버네티스 인그레스를 한 제품에서 합니다.
+    예전 이름은 NSX Advanced Load Balancer입니다.
+  features:
+    - [부하 분산, "L4와 L7, 여러 데이터센터를 묶는 GSLB를 지원합니다."]
+    - [분석, "요청마다 지연 시간과 오류를 기록해 원인을 찾습니다."]
+    - [VCF 연동, "9.1에서는 VCF Operations로 설치하고 VCF Automation에서 조직별로 신청해 씁니다."]
+  sections:
+    - id: ako
+      name: Avi Kubernetes Operator
+      text: 쿠버네티스의 Service, Ingress, Gateway 정보를 읽어 Avi에 설정으로 옮기는 구성요소입니다. 줄여서 AKO라고 부릅니다. VKS는 AKO를 자동으로 설치할 수 있습니다.
+      sources: [avi-vcf, ako-gateway]
+    - id: gateway-api
+      name: Gateway API
+      text: Ingress의 뒤를 잇는 쿠버네티스 표준입니다. AKO 1.12.1부터 v1을 지원하며 GatewayClass, Gateway, HTTPRoute를 씁니다.
+      sources: [ako-gateway]
+    - id: waf
+      name: WAF
+      text: 웹 요청 내용을 검사해 SQL 삽입 같은 공격을 막습니다. HTTPRoute마다 정책을 다르게 걸 수 있습니다.
+      sources: [avi-vcf, avi-design]
+  architecture:
+    - [Avi Controller, "설정, 분석, 수명 주기를 맡는 3노드 제어부"]
+    - [Service Engine, "실제 트래픽을 처리하는 가상 머신"]
+    - [서버와 파드, "트래픽을 받는 애플리케이션"]
+  related_products:
+    - [nsx, "NSX의 부하 분산 기능은 용도가 제한되어, 공식 문서가 Avi를 권합니다."]
+    - [vdefend, "vDefend는 네트워크 안쪽의 이동을, Avi는 앱으로 들어오는 요청을 막습니다."]
+    - [vks, "인그레스와 Gateway API를 맡습니다."]
+  license_status: separate
+  license_metric: Service Unit(가상 환경에서는 1개가 1코어), 구독
+  license_text: VCF, VVF, VCF Edge에 붙여 살 수 있습니다. NSX Load Balancer에서 옮길 때는 대상 VCF 100코어마다 1 Service Unit을 확보해야 합니다.
+  restrictions:
+    - 물리 서버를 통째로 쓰면 1 Service Unit이 4코어를 맡고, 프로세서당 최소 5개가 필요합니다.
+    - 대역폭을 25Mbps, 200Mbps로 제한하면 더 적은 수로 셉니다.
+    - 사용 보고서를 180일마다 내야 합니다.
+  spd: avi-spd
+  documentation: [avi-vcf, avi-design, ako-gateway, nsx-lb-move, compare]
+  verified_at: 2026-12-27
+  aliases: [NSX Advanced Load Balancer, NSX ALB]
+  related_tags: [Avi]

@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+<main id="content" class="wrap" data-filter>
+  {{ partial "page-head.html" (dict "page" . "text" .Description) }}
+  {{- $all := partialCached "data/errors.html" "all" }}
+  <div class="fbar"><input type="search" data-q placeholder="오류 문구나 증상" aria-label="문제 찾기"></div>
+  <p class="fnone" role="status" hidden>맞는 문제가 없습니다. 위쪽 검색에서는 글 본문까지 찾을 수 있습니다.</p>
+  <ul class="ts">{{ range $all }}{{ $m := partialCached "data/post-meta.html" .page .page.RelPermalink }}
+    <li data-k="" data-t="{{ lower (printf "%s %s %s %s %s %s" (.text | default "") .symptom (.cause | default "") .fix .page.LinkTitle (delimit (.page.Params.tags | default slice) " ")) }}">
+      <h2>{{ .symptom }}</h2>
+      {{ with .text }}<pre class="err-t"><code>{{ . }}</code></pre>{{ end }}
+      <dl>{{ with .cause }}<div><dt>원인</dt><dd>{{ . }}</dd></div>{{ end }}<div><dt>해결</dt><dd>{{ .fix }}</dd></div>
+      <div><dt>글</dt><dd><a href="{{ .page.RelPermalink }}{{ with .anchor }}#{{ . }}{{ end }}">{{ .page.LinkTitle }}</a>{{ with $m.versions }} <small>{{ delimit . ", " }}</small>{{ end }}</dd></div></dl>
+    </li>{{ end }}
+  </ul>
+</main>
+{{ end }}

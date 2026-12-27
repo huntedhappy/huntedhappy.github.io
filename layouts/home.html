@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+{{- partialCached "check-data.html" "all" -}}
+{{- $posts := partialCached "data/posts.html" "all" -}}
+<main id="content" class="wrap home">
+  <header class="hhead"><h1>{{ .Title }}</h1><p>글 {{ len $posts }}편, 제품 정보 {{ len (partialCached "data/products.html" "all") }}개</p>{{ partial "visits.html" . }}</header>
+
+  <section aria-labelledby="explore">
+    <h2 id="explore">주제별 탐색</h2>
+    <div class="ex" data-explore>
+      {{- range $i, $c := hugo.Data.categories }}
+      <h3 class="ex-h"><button type="button" class="ex-tab" id="tab-{{ .id }}" aria-controls="panel-{{ .id }}" aria-expanded="{{ eq $i 0 }}" data-id="{{ .id }}"><span class="no">{{ printf "%02d" (add $i 1) }}</span>{{ partial "icon.html" .icon }}<span>{{ .name }}</span></button></h3>
+      <div class="ex-panel{{ if eq $i 0 }} on{{ end }}" id="panel-{{ .id }}" role="region" aria-labelledby="tab-{{ .id }}">
+        <p class="ex-sub"><span>{{ .description }}</span><a href="{{ printf "topics/%s/" .id | relURL }}">{{ .name }} 전체 보기</a></p>
+        <ul class="gcards">
+          {{- range .groups }}{{ $n := len (partial "group-info.html" (dict "cat" $c.id "group" .)) }}
+          <li><a class="gcard" href="{{ printf "topics/%s/%s/" $c.id .id | relURL }}"><span class="ico">{{ partial "icon.html" .icon }}</span><span class="b"><span class="t">{{ .name }}</span><span class="d">{{ .description }}</span></span><span class="n">{{ if $n }}글 {{ $n }}{{ else }}제품 {{ len .products }}{{ end }}</span></a></li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+    <noscript><style>.ex-panel{display:block!important}</style></noscript>
+  </section>
+
+  <section class="cont" aria-labelledby="cont" data-continue hidden>
+    <div class="h2row"><h2 id="cont">이어서 읽기</h2><a href="{{ "saved/" | relURL }}">북마크와 최근 읽은 글</a></div>
+    <ul class="its"></ul>
+  </section>
+
+  <section aria-labelledby="recent" data-posts data-limit="12">
+    <div class="h2row"><h2 id="recent">글과 영상</h2><a href="{{ "posts/" | relURL }}">전체 글 {{ len $posts }}편</a></div>
+    {{ partial "post-bar.html" $posts }}
+    <p class="fnone" role="status" hidden>이 유형의 글이 없습니다.</p>
+    {{- $top := slice }}{{ range first 12 $posts }}{{ $top = $top | append .RelPermalink }}{{ end }}
+    <ul class="vcards">{{ range $posts }}{{ if and .Params.video .Params.cover }}<li {{ partial "post-attrs.html" . }}{{ if not (in $top .RelPermalink) }} hidden{{ end }}>{{ partial "post-card.html" . }}</li>{{ end }}{{ end }}</ul>
+    <ul class="prows">{{ range $posts }}{{ if not (and .Params.video .Params.cover) }}<li {{ partial "post-attrs.html" . }}{{ if not (in $top .RelPermalink) }} hidden{{ end }}>{{ partial "post-row.html" . }}</li>{{ end }}{{ end }}</ul>
+  </section>
+
+  <section aria-labelledby="tags">
+    <div class="h2row"><h2 id="tags">자주 사용하는 태그</h2><a href="{{ "tags/" | relURL }}">전체 태그</a></div>
+    <ul class="tags">{{ range first 24 site.Taxonomies.tags.ByCount }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <small>{{ .Count }}</small></a></li>{{ end }}</ul>
+  </section>
+</main>
+{{ end }}

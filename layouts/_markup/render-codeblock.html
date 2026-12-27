@@ -1,0 +1,7 @@
+{{- /* 테마와 같은 코드 상자에, 30줄이 넘으면 접었다 펴는 단추를 더합니다. 스크립트를 끄면 모두 펼쳐집니다. */ -}}
+{{- $filename := .Attributes.filename | default "" }}{{ $n := len (split (strings.TrimRight "\n" .Inner) "\n") -}}
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code{{ if gt $n 30 }} fold{{ end }}">
+  {{- partial "components/codeblock" (dict "filename" $filename "lang" (.Attributes.lang | default .Type) "base_url" (.Attributes.base_url | default "") "content" .Inner "options" .Options) -}}
+  {{- partialCached "components/codeblock-copy-button" (dict "filename" $filename) $filename -}}
+  {{- if gt $n 30 }}<button type="button" class="fold-b" aria-expanded="false" data-n="{{ $n }}">{{ $n }}줄 모두 펼치기</button>{{ end -}}
+</div>

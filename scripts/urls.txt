@@ -1,0 +1,371 @@
+# 없어지면 안 되는 주소입니다. scripts/check.mjs가 배포 전에 확인합니다. 지우거나 바꾸지 마세요.
+# 탭 뒤에 "글"이 붙은 주소는 다른 주소로 옮기는 것도 막습니다(댓글이 주소로 이어집니다).
+/
+/404.html
+/about/
+/apple-touch-icon.png
+/argo/
+/avi/
+/cicd/
+/eks/
+/favicon-16x16.png
+/favicon-32x32.png
+/favicon.ico
+/files/logstash_test.yaml
+/files/root.sh
+/git/
+/googledcbbc8d51ec1c16c.html
+/harbor/
+/index.xml
+/jenkins/
+/k10/
+/k8s/
+/ko/
+/ko/about/
+/ko/argo/
+/ko/avi/
+/ko/cicd/
+/ko/eks/
+/ko/git/
+/ko/harbor/
+/ko/jenkins/
+/ko/k10/
+/ko/k8s/
+/ko/ldaps/
+/ko/minio/
+/ko/nap/
+/ko/networks/
+/ko/nsxt/
+/ko/openshift/
+/ko/owsap/
+/ko/page/2/
+/ko/page/3/
+/ko/page/4/
+/ko/page/5/
+/ko/page/6/
+/ko/posts/
+/ko/pratics/
+/ko/sops/
+/ko/tanzu-application-platform/
+/ko/tanzu-custom-image/
+/ko/tanzu-ipam/
+/ko/tanzu-keycloak/
+/ko/tanzu-okta/
+/ko/tanzu/
+/ko/tap-ide/
+/ko/tap-jenkins/
+/ko/tap-techdocs/
+/ko/tapandopenshift/
+/ko/tce/
+/ko/tmc/
+/ko/vsan/
+/ko/vxrail/
+/ko/wordpress/
+/ldaps/
+/minio/
+/nap/
+/naver39d2da73cb36c496a9bf6e63211e542a.html
+/networks/
+/nsxt/
+/openshift/
+/owsap/
+/part1/
+/part1/app-advisor/	글
+/part1/existing-app/	글
+/part1/hub-editions/
+/part1/licenses/	글
+/part1/overlap/
+/part1/tanzu-data-intelligence/
+/part1/tanzu-hub/	글
+/part1/tanzu-platform/
+/part1/truesource-data-services/
+/part1/truesource-spring-enterprise/
+/part1/truesource-trusted-artifacts/
+/part2/
+/part2/devops/
+/part2/devops/argo/	글
+/part2/devops/git/	글
+/part2/devops/harbor/	글
+/part2/devops/jenkins/	글
+/part2/infra/
+/part2/infra/pratics/	글
+/part2/infra/vsan/	글
+/part2/infra/vxrail/	글
+/part2/infra/wordpress/	글
+/part2/kubernetes/
+/part2/kubernetes/eks/	글
+/part2/kubernetes/k10/	글
+/part2/kubernetes/k8s/	글
+/part2/kubernetes/minio/	글
+/part2/kubernetes/openshift/	글
+/part2/kubernetes/pratics/
+/part2/network/
+/part2/network/avi/	글
+/part2/network/ldaps/	글
+/part2/network/nap/	글
+/part2/network/networks/	글
+/part2/network/nsxt/	글
+/part2/network/owsap/	글
+/part2/tanzu/
+/part2/tanzu/tanzu-custom-image/	글
+/part2/tanzu/tanzu-ipam/	글
+/part2/tanzu/tanzu-keycloak/	글
+/part2/tanzu/tanzu-okta/	글
+/part2/tanzu/tanzu/	글
+/part2/tanzu/tce/	글
+/part2/tanzu/tmc/	글
+/part2/tap/
+/part2/tap/cicd/	글
+/part2/tap/sops/	글
+/part2/tap/tanzu-application-platform/	글
+/part2/tap/tap-ide/	글
+/part2/tap/tap-jenkins/	글
+/part2/tap/tap-techdocs/	글
+/part2/tap/tapandopenshift/	글
+/posts/
+/pratics/
+/robots.txt
+/sitemap.xml
+/sops/
+/tags/
+/tags/active-directory/
+/tags/active-directory/index.xml
+/tags/ansible/
+/tags/ansible/index.xml
+/tags/application-advisor/
+/tags/application-advisor/index.xml
+/tags/argo-cd/
+/tags/argo-cd/index.xml
+/tags/avi/
+/tags/avi/index.xml
+/tags/aws/
+/tags/aws/index.xml
+/tags/bgp/
+/tags/bgp/index.xml
+/tags/ci/cd/
+/tags/ci/cd/index.xml
+/tags/cve/
+/tags/cve/index.xml
+/tags/eks/
+/tags/eks/index.xml
+/tags/erasure-coding/
+/tags/erasure-coding/index.xml
+/tags/geneve/
+/tags/geneve/index.xml
+/tags/gitlab/
+/tags/gitlab/index.xml
+/tags/gitops/
+/tags/gitops/index.xml
+/tags/go/
+/tags/go/index.xml
+/tags/harbor/
+/tags/harbor/index.xml
+/tags/hci/
+/tags/hci/index.xml
+/tags/index.xml
+/tags/jenkins/
+/tags/jenkins/index.xml
+/tags/kasten/
+/tags/kasten/index.xml
+/tags/keycloak/
+/tags/keycloak/index.xml
+/tags/kubernetes/
+/tags/kubernetes/index.xml
+/tags/ldap/
+/tags/ldap/index.xml
+/tags/mariadb/
+/tags/mariadb/index.xml
+/tags/minio/
+/tags/minio/index.xml
+/tags/mysql/
+/tags/mysql/index.xml
+/tags/nginx/
+/tags/nginx/index.xml
+/tags/nsx/
+/tags/nsx/index.xml
+/tags/object-storage/
+/tags/object-storage/index.xml
+/tags/oidc/
+/tags/oidc/index.xml
+/tags/okta/
+/tags/okta/index.xml
+/tags/openshift/
+/tags/openshift/index.xml
+/tags/owasp/
+/tags/owasp/index.xml
+/tags/php/
+/tags/php/index.xml
+/tags/postgresql/
+/tags/postgresql/index.xml
+/tags/redis/
+/tags/redis/index.xml
+/tags/slack/
+/tags/slack/index.xml
+/tags/sops/
+/tags/sops/index.xml
+/tags/spring/
+/tags/spring/index.xml
+/tags/tanzu-hub/
+/tags/tanzu-hub/index.xml
+/tags/tanzu/
+/tags/tanzu/index.xml
+/tags/tap/
+/tags/tap/index.xml
+/tags/tcp/ip/
+/tags/tcp/ip/index.xml
+/tags/techdocs/
+/tags/techdocs/index.xml
+/tags/tkg/
+/tags/tkg/index.xml
+/tags/tls/
+/tags/tls/index.xml
+/tags/tmc/
+/tags/tmc/index.xml
+/tags/truesource/
+/tags/truesource/index.xml
+/tags/vmware/
+/tags/vmware/index.xml
+/tags/vs-code/
+/tags/vs-code/index.xml
+/tags/vsan/
+/tags/vsan/index.xml
+/tags/vsphere/
+/tags/vsphere/index.xml
+/tags/vxlan/
+/tags/vxlan/index.xml
+/tags/vxrail/
+/tags/vxrail/index.xml
+/tags/waf/
+/tags/waf/index.xml
+/tags/wordpress/
+/tags/wordpress/index.xml
+/tags/네트워크/
+/tags/네트워크/index.xml
+/tags/라이선스/
+/tags/라이선스/index.xml
+/tags/백업/
+/tags/백업/index.xml
+/tags/보안/
+/tags/보안/index.xml
+/tags/인증서/
+/tags/인증서/index.xml
+/tanzu-application-platform/
+/tanzu-custom-image/
+/tanzu-ipam/
+/tanzu-keycloak/
+/tanzu-okta/
+/tanzu/
+/tap-ide/
+/tap-jenkins/
+/tap-techdocs/
+/tapandopenshift/
+/tce/
+/tmc/
+/vsan/
+/vxrail/
+/wordpress/
+/commands/
+/products/
+/products/broadcom/
+/products/broadcom/agentminder/
+/products/broadcom/automic-automation/
+/products/broadcom/network-observability/
+/products/broadcom/privileged-access-management/
+/products/broadcom/valueops/
+/products/compare/
+/products/compare/hub/
+/products/compare/hyperarmor-vdefend-avi/
+/products/compare/nsx-lb-avi/
+/products/compare/nsx-vdefend/
+/products/compare/pais-paif/
+/products/compare/tanzu-platform-tdi/
+/products/compare/tanzu-platform-truesource/
+/products/compare/vcf-advanced-services/
+/products/compare/vcf-dr-live-recovery/
+/products/compare/vcf-vvf-vcfe/
+/products/license-changes/
+/products/tanzu/
+/products/tanzu/application-advisor/
+/products/tanzu/tanzu-application-platform/
+/products/tanzu/tanzu-build-service/
+/products/tanzu/tanzu-data-intelligence/
+/products/tanzu/tanzu-hub/
+/products/tanzu/tanzu-platform/
+/products/truesource/
+/products/truesource/truesource-data-services/
+/products/truesource/truesource-hub/
+/products/truesource/truesource-spring-enterprise/
+/products/truesource/truesource-trusted-artifacts/
+/products/vmware/
+/products/vmware/advanced-cyber-compliance/
+/products/vmware/avi/
+/products/vmware/ccm/
+/products/vmware/data-services-manager/
+/products/vmware/hyperarmor/
+/products/vmware/live-recovery-cloud/
+/products/vmware/live-recovery/
+/products/vmware/nsx/
+/products/vmware/private-ai-foundation/
+/products/vmware/private-ai-services/
+/products/vmware/supervisor/
+/products/vmware/tkg/
+/products/vmware/vcf-automation/
+/products/vmware/vcf-disaster-recovery/
+/products/vmware/vcf-operations-for-networks/
+/products/vmware/vcf-operations/
+/products/vmware/vcf/
+/products/vmware/vcfe/
+/products/vmware/vdefend/
+/products/vmware/vks/
+/products/vmware/vsan/
+/products/vmware/vsphere/
+/products/vmware/vvf/
+/saved/
+/series/
+/topics/
+/topics/devops/
+/topics/devops/ci/
+/topics/devops/gitops/
+/topics/devops/registry/
+/topics/devops/source/
+/topics/devops/supply-chain/
+/topics/infrastructure/
+/topics/infrastructure/automation/
+/topics/infrastructure/object-storage/
+/topics/infrastructure/storage/
+/topics/infrastructure/vsphere/
+/topics/infrastructure/web-server/
+/topics/kubernetes/
+/topics/kubernetes/backup-storage/
+/topics/kubernetes/kubernetes-basics/
+/topics/kubernetes/kubernetes-networking/
+/topics/kubernetes/public-kubernetes/
+/topics/kubernetes/tkg/
+/topics/kubernetes/vks/
+/topics/network-security/
+/topics/network-security/authentication/
+/topics/network-security/load-balancing/
+/topics/network-security/network-basics/
+/topics/network-security/platform-security/
+/topics/network-security/vulnerabilities/
+/topics/network-security/web-security/
+/topics/private-ai/
+/topics/private-ai/agents/
+/topics/private-ai/ai-topics/
+/topics/private-ai/gpu/
+/topics/private-ai/vcf-private-ai/
+/topics/vmware/
+/topics/vmware/identity/
+/topics/vmware/kubernetes/
+/topics/vmware/networking/
+/topics/vmware/operations/
+/topics/vmware/private-ai/
+/topics/vmware/recovery-compliance/
+/topics/vmware/security/
+/topics/vmware/tanzu/
+/topics/vmware/truesource/
+/topics/vmware/vcf-edge/
+/topics/vmware/vcf/
+/topics/vmware/virtualization-storage/
+/topics/vmware/vvf/
+/troubleshooting/

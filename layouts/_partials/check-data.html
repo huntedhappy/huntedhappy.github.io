@@ -1,0 +1,42 @@
+{{- /* 빌드할 때 한 번 돌며 데이터의 이름이 서로 맞는지 봅니다. 틀리면 errorf가 빌드를 멈춥니다. 첫 화면이 부릅니다. */ -}}
+{{- $all := partialCached "data/products.html" "all" -}}
+{{- $src := hugo.Data.sources -}}
+{{- $n := 0 }}{{ range hugo.Data.products }}{{ $n = add $n (len .) }}{{ end }}{{ if ne $n (len $all) }}{{ errorf "data/products에 같은 id가 두 번 있습니다(%d개 중 %d개만 다름)." $n (len $all) }}{{ end -}}
+{{- $product := dict }}{{ $source := dict -}}
+{{- range $id, $p := $all -}}
+  {{- if not (findRE "^[a-z0-9-]+$" $id) }}{{ errorf "제품 id %q는 소문자, 숫자, -만 쓸 수 있습니다." $id }}{{ end -}}
+  {{- range $k := slice "name" "family" "description" "license_status" "license_metric" "verified_at" }}{{ if not (index $p $k) }}{{ errorf "제품 %s에 %s가 없습니다." $id $k }}{{ end }}{{ end -}}
+  {{- range .related_products }}{{ $product = merge $product (dict (index . 0) (printf "제품 %s의 related_products" $id)) }}{{ end -}}
+  {{- with .spd }}{{ $source = merge $source (dict . (printf "제품 %s의 spd" $id)) }}{{ end -}}
+  {{- range .documentation }}{{ $source = merge $source (dict . (printf "제품 %s의 documentation" $id)) }}{{ end -}}
+  {{- range .sections }}{{ range .sources }}{{ $source = merge $source (dict . (printf "제품 %s의 sections" $id)) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- range hugo.Data.categories }}{{ $c := .id }}{{ range .groups }}{{ $g := .id -}}
+  {{- range .products }}{{ $product = merge $product (dict . (printf "categories %s/%s" $c $g)) }}{{ end -}}
+  {{- range .items }}{{ $product = merge $product (dict (index . 1) (printf "categories %s/%s의 items" $c $g)) }}{{ end -}}
+  {{- range .compare }}{{ if not (where hugo.Data.comparisons "id" .) }}{{ errorf "categories %s/%s: 비교 %q가 없습니다." $c $g . }}{{ end }}{{ end -}}
+{{- end }}{{ end -}}
+{{- range hugo.Data.comparisons }}{{ $c := .id }}{{ range .columns }}{{ $product = merge $product (dict . (printf "comparisons %s" $c)) }}{{ end }}{{ range .sources }}{{ $source = merge $source (dict . (printf "comparisons %s" $c)) }}{{ end }}{{ end -}}
+{{- range hugo.Data.entitlements.core }}{{ $product = merge $product (dict .product "entitlements core") }}{{ end -}}
+{{- range hugo.Data.entitlements.addons }}{{ range .items }}{{ $product = merge $product (dict .product "entitlements addons") }}{{ end }}{{ end -}}
+{{- range hugo.Data.license_changes }}{{ $t := .title -}}
+  {{- if not (findRE "^20[0-9]{2}-[0-9]{2}(-[0-9]{2})?$" .date) }}{{ errorf "license_changes %q: date는 2026-12나 2026-12-01처럼 적습니다." $t }}{{ end -}}
+  {{- if not .sources }}{{ errorf "license_changes %q에 sources가 없습니다." $t }}{{ end -}}
+  {{- range .products }}{{ $product = merge $product (dict . (printf "license_changes %s" $t)) }}{{ end }}{{ range .sources }}{{ $source = merge $source (dict . (printf "license_changes %s" $t)) }}{{ end -}}
+{{- end -}}
+{{- $seen := dict }}{{ range hugo.Data.synonyms }}{{ if lt (len .) 2 }}{{ errorf "synonyms: 한 줄에 두 낱말 이상 적습니다. %v" . }}{{ end }}{{ range . }}{{ $w := lower (printf "%v" .) }}{{ if index $seen $w }}{{ errorf "synonyms: %q가 두 묶음에 있습니다." $w }}{{ end }}{{ $seen = merge $seen (dict $w true) }}{{ end }}{{ end -}}
+{{- $order := dict -}}
+{{- range partialCached "data/posts.html" "all" }}{{ $f := .File.Path }}{{ $p := .Params }}{{ $raw := .RawContent -}}
+  {{- with $p.status }}{{ if not (index hugo.Data.post_status .) }}{{ errorf "%s: status %q가 data/post_status.yaml에 없습니다." $f . }}{{ end }}{{ end -}}
+  {{- if and (eq $p.status "verified") (not $p.verified_at) }}{{ errorf "%s: status가 verified면 verified_at도 적어야 합니다." $f }}{{ end -}}
+  {{- with $p.article_type }}{{ if not (where hugo.Data.article_types "id" .) }}{{ errorf "%s: article_type %q가 data/article_types.yaml에 없습니다." $f . }}{{ end }}{{ end -}}
+  {{- with $p.series }}{{ if not (where hugo.Data.series "id" .) }}{{ errorf "%s: series %q가 data/series.yaml에 없습니다." $f . }}{{ end }}{{ if not $p.series_order }}{{ errorf "%s: series_order가 없습니다." $f }}{{ end }}{{ $k := printf "%s/%v" . $p.series_order }}{{ with index $order $k }}{{ errorf "%s와 %s의 series_order가 같습니다." $f . }}{{ end }}{{ $order = merge $order (dict $k $f) }}{{ end -}}
+  {{- range $p.products }}{{ $product = merge $product (dict . $f) }}{{ end -}}
+  {{- range $key := slice "related" "prerequisites" }}{{ range index $p $key }}{{ if not (site.GetPage .) }}{{ errorf "%s: %s의 %q 글이 없습니다." $f $key . }}{{ end }}{{ end }}{{ end -}}
+  {{- range $key := slice "official_docs" "kb" }}{{ range index $p $key }}{{ if reflect.IsMap . }}{{ if not (and .title .url) }}{{ errorf "%s: %s에는 title과 url을 적습니다." $f $key }}{{ end }}{{ else }}{{ $source = merge $source (dict . $f) }}{{ end }}{{ end }}{{ end -}}
+  {{- range $p.error_codes }}{{ if not (and .symptom .fix) }}{{ errorf "%s: error_codes에는 symptom과 fix가 있어야 합니다." $f }}{{ end }}{{ with .text }}{{ if not (in $raw .) }}{{ errorf "%s: 오류 문구 %q가 본문에 없습니다." $f . }}{{ end }}{{ end }}{{ end -}}
+{{- end -}}
+{{- range hugo.Data.commands }}{{ range .items }}{{ $cmd := .cmd }}{{ with site.GetPage .post }}{{ if not (in .RawContent $cmd) }}{{ errorf "commands: %q가 %s에 없습니다." $cmd .File.Path }}{{ end }}{{ else }}{{ errorf "commands: 글 %q가 없습니다." .post }}{{ end }}{{ end }}{{ end -}}
+{{- range $id, $where := $product }}{{ if not (index $all $id) }}{{ errorf "%s: 제품 id %q가 data/products에 없습니다." $where $id }}{{ end }}{{ end -}}
+{{- range $id, $where := $source }}{{ if not (index $src $id) }}{{ errorf "%s: 출처 %q가 data/sources.yaml에 없습니다." $where $id }}{{ end }}{{ end -}}
+{{- range $id, $s := $src }}{{ if not (and .title (hasPrefix .url "https://") (index hugo.Data.source_kinds .kind)) }}{{ errorf "sources %s: kind, title, https로 시작하는 url이 필요합니다." $id }}{{ end }}{{ end -}}

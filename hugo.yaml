@@ -1,0 +1,110 @@
+baseURL: "https://huntedhappy.github.io/"
+title: "Dokyung's Tech Notes"
+# vSphere, vSAN 태그의 첫 글자를 대문자로 바꾸지 않습니다.
+capitalizeListTitles: false
+theme: hextra
+enableRobotsTXT: true
+hasCJKLanguage: true
+# 그림을 처음 줄일 때 느린 컴퓨터에서 기본 30초를 넘을 수 있어 늘려 둡니다.
+timeout: 180s
+defaultContentLanguage: ko
+languages:
+  ko:
+    label: 한국어
+    locale: ko-KR
+    weight: 1
+
+outputs:
+  home: [html, rss]
+  page: [html]
+  section: [html]
+
+taxonomies: { tag: tags }
+
+# 태그 목록은 글 링크만 있어 검색 결과와 사이트맵에서 뺍니다.
+cascade:
+  - target: { kind: "{taxonomy,term}" }
+    sitemap: { disable: true }
+    params: { noindex: true }
+
+# 그림을 화면 크기에 맞춰 줄이려고 static/images를 읽기용으로도 연결합니다. 원본은 static/images에 그대로 있고 주소도 같습니다.
+module:
+  mounts:
+    - { source: content, target: content }
+    - { source: data, target: data }
+    - { source: layouts, target: layouts }
+    - { source: static, target: static }
+    - { source: assets, target: assets }
+    - { source: static/images, target: assets/images }
+
+# 관련 글 추천. 같은 제품을 다룬 글을 먼저, 그다음 태그가 겹치는 글을 고릅니다.
+related:
+  threshold: 60
+  includeNewer: true
+  indices:
+    - { name: products, weight: 100 }
+    - { name: series, weight: 60 }
+    - { name: tags, weight: 80 }
+
+markup:
+  highlight:
+    noClasses: false
+  goldmark:
+    renderer:
+      unsafe: true
+
+menu:
+  main:
+    - { identifier: home, name: 홈, url: /, weight: 1 }
+    - { identifier: products, name: 제품 포트폴리오, url: /products/, weight: 2 }
+    - { identifier: posts, name: 전체 글, url: /posts/, weight: 3 }
+    - { identifier: library, name: 자료실, weight: 4 }
+    - { identifier: lib-series, parent: library, name: 구축 가이드 시리즈, url: /series/, weight: 1 }
+    - { identifier: lib-troubleshooting, parent: library, name: 문제 해결, url: /troubleshooting/, weight: 2 }
+    - { identifier: lib-commands, parent: library, name: 명령어 모음, url: /commands/, weight: 3 }
+    - { identifier: lib-compare, parent: library, name: 제품 비교, url: /products/compare/, weight: 4 }
+    - { identifier: lib-license, parent: library, name: 라이선스 변경 이력, url: /products/license-changes/, weight: 5 }
+    - { identifier: lib-tags, parent: library, name: 태그, url: /tags/, weight: 6 }
+    - { identifier: lib-saved, parent: library, name: 북마크와 최근 읽은 글, url: /saved/, weight: 7 }
+    # 하나는 pageRef여야 합니다. 모두 url이면 휴대폰 메뉴에 모든 페이지가 펼쳐집니다.
+    - { identifier: about, name: 소개, pageRef: /about, weight: 5 }
+    - { name: Search, weight: 6, params: { type: search } }
+    - { name: GitHub, weight: 7, url: "https://github.com/huntedhappy", params: { icon: github } }
+    - { name: 화면 밝기, weight: 8, params: { type: theme-toggle } }
+
+params:
+  description: "VMware, 쿠버네티스, 네트워크를 직접 구성하며 남긴 글과 Broadcom 제품 정보"
+  # 글로 세지 않는 폴더입니다. 여기 없는 폴더에 넣은 글은 자동으로 글 수, 목록, RSS, 검색에 들어갑니다.
+  notPosts: [products, topics]
+  shareImage: /images/share.png
+  comments:
+    repo: huntedhappy/comments
+    repoId: R_kgDOGmjtLg
+    category: Announcements
+    categoryId: DIC_kwDOGmjtLs4DOf6_
+  visits:
+    endpoint: https://huntedhappy.goatcounter.com/count
+    data: https://raw.githubusercontent.com/huntedhappy/huntedhappy.github.io/stats/visits.json
+  navbar:
+    displayTitle: true
+    displayLogo: true
+    logo: { path: images/avatar.png, width: 32, height: 32 }
+    width: wide
+  page:
+    width: wide
+  theme:
+    default: system
+    displayToggle: true
+  footer:
+    displayCopyright: false
+    displayPoweredBy: false
+    width: wide
+  search:
+    enable: true
+  imageZoom:
+    enable: true
+    js: lib/medium-zoom.min.js
+  highlight:
+    copy: { enable: true, display: hover }
+  editURL:
+    enable: false

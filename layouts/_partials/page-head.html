@@ -1,0 +1,1 @@
+<header class="phead">{{ with .page.Parent }}{{ if not .IsHome }}{{ partial "breadcrumb.html" (dict "page" $.page "enable" true) }}{{ end }}{{ end }}<h1>{{ .page.Title }}</h1>{{ with .text }}<p>{{ . }}</p>{{ end }}</header>

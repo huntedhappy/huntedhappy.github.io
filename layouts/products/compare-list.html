@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+<main id="content" class="wrap">
+  {{ partial "page-head.html" (dict "page" . "text" .Description) }}
+  <ul class="clist">{{ range hugo.Data.comparisons }}<li><a href="{{ printf "products/compare/%s/" .id | relURL }}"><span class="t">{{ .name }}</span><span class="d">{{ .description }}</span></a></li>{{ end }}</ul>
+</main>
+{{ end }}

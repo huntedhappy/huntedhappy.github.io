@@ -1,0 +1,5 @@
+{{- /* 글 목록. 영상 글은 대표 장면으로, 나머지는 아이콘과 제목으로 보여 줍니다. */ -}}
+{{- $v := slice }}{{ $p := slice -}}
+{{- range . }}{{ if and .Params.video .Params.cover }}{{ $v = $v | append . }}{{ else }}{{ $p = $p | append . }}{{ end }}{{ end -}}
+{{- with $v }}<ul class="vcards">{{ range . }}<li>{{ partial "post-card.html" . }}</li>{{ end }}</ul>{{ end -}}
+{{- with $p }}<ul class="prows">{{ range . }}<li>{{ partial "post-row.html" . }}</li>{{ end }}</ul>{{ end -}}

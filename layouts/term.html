@@ -1,0 +1,5 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+<main id="content" class="wrap"><header class="phead"><p class="up"><a href="{{ "tags/" | relURL }}">태그</a></p><h1>{{ .LinkTitle }}</h1><p>글 {{ len .Pages }}편</p></header>
+{{ partial "post-list.html" .Pages.ByDate.Reverse }}</main>
+{{ end }}

@@ -1,0 +1,10 @@
+{{- $id := .Get 0 }}{{ $all := partialCached "data/products.html" "all" -}}
+{{- range where hugo.Data.comparisons "id" $id }}{{ $c := . -}}
+{{- if .rows }}<div class="tw"><table class="cmp"><thead><tr><th scope="col"><span class="hx:sr-only">항목</span></th>
+{{- range $i, $p := .columns }}{{ $x := index $all $p }}<th scope="col"><a href="{{ $x.url }}">{{ with $c.labels }}{{ index . $i }}{{ else }}{{ $x.short | default $x.name }}{{ end }}</a>{{ with $c.statuses }}{{ partial "status.html" (index . $i) }}{{ else }}{{ partial "status.html" $x.license_status }}{{ end }}</th>{{ end }}</tr></thead><tbody>
+{{- range .rows }}{{ $r := . }}<tr><th scope="row">{{ index . 0 }}</th>{{ range $i, $p := $c.columns }}{{ $x := index $all $p }}<td data-c="{{ with $c.labels }}{{ index . $i }}{{ else }}{{ $x.short | default $x.name }}{{ end }}">{{ index $r (add $i 1) }}</td>{{ end }}</tr>{{ end }}</tbody></table></div>{{ end -}}
+{{- if eq .table "bases" }}{{ $cols := where hugo.Data.entitlements.bases "id" "in" .columns -}}
+{{ partial "entitlement-table.html" (dict "title" "들어 있는 것" "cols" $cols "rows" hugo.Data.entitlements.core) }}
+{{ range hugo.Data.entitlements.addons }}{{ partial "entitlement-table.html" (dict "title" (printf "따로 사는 것: %s" .group) "cols" $cols "rows" .items) }}{{ end }}
+{{- end -}}
+{{- end -}}

@@ -1,0 +1,15 @@
+<div class="lic-wrap"><div class="lic">
+{{- range hugo.Data.licenses }}
+<section class="lic-fam lic-{{ lower .family }}"><p class="lic-name">{{ .family }}</p>
+{{- range .licenses }}
+<div class="lic-box"><p class="lic-title"><strong><a href="#{{ .id }}">{{ .name }}</a></strong><span>{{ .about }}</span></p>
+<div class="lic-in">
+{{- range .inner }}
+<div class="lic-inner"><p>{{ .name }}</p><ul>{{ range .items }}<li>{{ . }}</li>{{ end }}</ul></div>
+{{- end }}
+<ul>{{ range .shared }}<li class="same">{{ . }}</li>{{ end }}{{ range .items }}<li>{{ . }}</li>{{ end }}{{ range .docs }}<li class="docs">{{ . }}</li>{{ end }}</ul></div></div>
+{{- end }}
+</section>
+{{- end }}
+</div>
+<p class="lic-key"><span class="same">두 라이선스에 똑같이 들어 있는 제품</span><span class="docs">라이선스 원문에는 없고 제품 문서에만 나오는 것</span></p></div>

@@ -1,0 +1,3 @@
+{{- $p := .Page.RegularPages.ByWeight }}{{ $s := .Page.Sections.ByWeight -}}
+{{- with $s }}<ul class="gcards">{{ range . }}<li><a class="gcard" href="{{ .RelPermalink }}"><span class="b"><span class="t">{{ .LinkTitle }}</span><span class="d">{{ .Description }}</span></span><span class="n">글 {{ len .RegularPages }}</span></a></li>{{ end }}</ul>{{ end -}}
+{{- with $p }}{{ partial "post-list.html" . }}{{ end -}}

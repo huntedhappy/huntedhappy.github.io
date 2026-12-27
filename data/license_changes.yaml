@@ -1,0 +1,74 @@
+# 라이선스와 SPD 변경 이력입니다. 최근 것부터 적습니다.
+# 두 판의 원문을 직접 비교했거나 공식 안내에 적힌 것만 넣습니다. 바뀐 이유는 추측해서 적지 않습니다.
+# kind: spd(원문 개정) / scope(포함 범위) / eol(판매, 지원 종료)
+# changes 칸: [항목, 이전, 이후]
+- date: "2026-12"
+  kind: spd
+  title: VCF SPD 2026년 12월판
+  products: [vcf, vcf-disaster-recovery, vks, private-ai-services]
+  changes:
+    - [재해 복구, 항목 없음, "VCF Disaster Recovery가 들어왔습니다. 보호하는 가상 머신이 있는 vCenter의 코어를 모두 라이선스로 덮어야 합니다."]
+    - [통신사용 기능, 항목 없음, "VCF Telco Service가 들어왔습니다. 통신망 기능을 실행하는 작업에만 지원합니다."]
+    - [VKS 추가 패키지, "Standard Packages라고 부르고 설치와 업그레이드만 지원", "VKS Add-ons로 바뀌었고 등급에 따라 지원 범위가 다릅니다."]
+    - [클라우드 사업자 환경, "Azure VMware Solution, Google Cloud VMware Engine, Oracle Cloud VMware Solution도 산 코어 수만큼 VCF Operations와 Automation으로 관리 가능", "이 문구가 빠졌습니다."]
+    - [Private AI용 데이터베이스, "Data Services Manager로 PostgreSQL을 배포할 수 있다는 문구가 있음", "VCF SPD에서 빠졌고, VCF Private AI Services SPD에 있습니다."]
+    - [사용량 보고, 버전 9 이상을 쓰는 고객, "버전 조건 없이 180일마다 보고합니다."]
+  sources: [vcf-spd, vcf-spd-2605, pais-spd]
+- date: "2026-12"
+  kind: spd
+  title: VVF SPD 2026년 12월판
+  products: [vvf, vcf-disaster-recovery, vks, vcf-operations]
+  changes:
+    - [재해 복구, 항목 없음, "VVF Disaster Recovery가 들어왔습니다."]
+    - [운영 도구, Aria Suite Standard, "VCF Operations for VVF로 적혀 있습니다. VVF 코어만 관리할 수 있는 조건은 같습니다."]
+    - [VKS 추가 패키지, "Standard Packages라고 부르고 설치와 업그레이드만 지원", "VKS Add-ons로 바뀌었고 등급에 따라 지원 범위가 다릅니다."]
+    - [사용량 보고, 버전 9 이상을 쓰는 고객, "버전 조건 없이 180일마다 보고합니다."]
+  sources: [vvf-spd, vvf-spd-2605]
+- date: "2026-12"
+  kind: spd
+  title: VCF Edge SPD 2026년 12월판
+  products: [vcfe, vcf-disaster-recovery, private-ai-services]
+  changes:
+    - [재해 복구, 항목 없음, "VCF Disaster Recovery가 들어왔습니다."]
+    - [VCF Private AI Services, "주문서에 있으면 포함", "항목이 빠졌습니다."]
+    - [VKS 추가 패키지, "Standard Packages라고 부르고 설치와 업그레이드만 지원", "VKS Add-ons로 바뀌었고 등급에 따라 지원 범위가 다릅니다."]
+  sources: [vcfe-spd, vcfe-spd-2605]
+- date: "2026-12"
+  kind: spd
+  title: vSAN SPD 2026년 12월판
+  products: [vsan]
+  changes:
+    - [추가 용량을 붙일 수 있는 제품, "VCF, Telco Cloud Platform, VVF, 2023년 12월 13일 전에 산 vSphere와 VCF", "Telco Cloud Platform이 빠졌습니다. 나머지는 같습니다."]
+  sources: [vsan-spd, vsan-spd-2605]
+- date: "2026-11-05"
+  kind: scope
+  title: NSX 기본 로드 밸런서를 쓸 수 있는 기한 안내
+  products: [nsx, avi]
+  text: VCF 9.0부터 NSX 로드 밸런서는 VCF 구성요소와 Supervisor의 L4 부하 분산에만 쓸 수 있습니다. 일반 앱에 쓰던 고객은 코어 100개마다 Avi Service Unit 1개를 확보하면 2027년 5월 30일까지 계속 쓸 수 있습니다.
+  sources: [nsx-lb-move, nsx-lb]
+- date: "2026-11-02"
+  kind: scope
+  title: Site Recovery Manager를 VCF와 VVF에 포함
+  products: [vcf-disaster-recovery, live-recovery]
+  text: 따로 팔던 VMware Site Recovery Manager(이전 이름 VMware Live Site Recovery)의 판매가 끝났고, 재해 복구 기능이 VCF와 VVF에 들어갔습니다. 이날 전에 산 구독은 9.1.3부터 자동으로 쓸 수 있고, 그 전에는 2027년 5월 2일까지 쓰는 임시 키를 받습니다.
+  sources: [srm-kb]
+- date: "2026-05"
+  kind: spd
+  title: Advanced Cyber Compliance SPD 2026년 5월판
+  products: [advanced-cyber-compliance]
+  changes:
+    - [붙일 수 있는 기본 라이선스, "VCF, Telco Cloud Platform, VCF Edge", "VCF Edge가 빠졌습니다."]
+    - [프로세서당 최소 코어, 기본 라이선스의 최소 코어 수를 따름, 16코어]
+  sources: [acc-spd, acc-spd-2512]
+- date: "2025-10-25"
+  kind: eol
+  title: Avi Essentials Edition 판매 종료
+  products: [avi]
+  text: 새로 배포하는 용도로는 2025년 10월 25일에 끝났습니다. 이미 쓰는 환경의 지원은 2026년 12월 31일에 끝납니다.
+  sources: [avi-essentials]
+- date: "2024-05-06"
+  kind: eol
+  title: 이전 Tanzu SKU 판매 종료
+  products: [tanzu-platform]
+  text: 예전 Tanzu 상품(SKU)을 모두 닫고 새 상품으로 묶었습니다. 이미 산 구독은 기간이 끝날 때까지 지원하고, 갱신할 때 새 상품으로 옮깁니다. 끝난 것은 상품이고 제품 지원이 끝난 것은 아니라고 설명합니다.
+  sources: [tanzu-eoa]

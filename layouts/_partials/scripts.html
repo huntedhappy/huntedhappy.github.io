@@ -1,0 +1,16 @@
+{{/* 테마의 scripts.html과 같고, 화면 동작(site.js)과 맨 아래 접속 집계만 더했습니다. */}}
+{{- partial "scripts/core.html" . -}}
+
+{{- partial "scripts/search.html" . -}}
+
+{{- if (.Store.Get "hasImageZoom") -}}
+  {{- partial "scripts/medium-zoom.html" . -}}
+{{- end -}}
+
+{{- with resources.Get "js/site.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+
+{{- if hugo.IsProduction }}{{ with site.Params.visits }}
+<script data-goatcounter="{{ .endpoint }}" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+{{- end }}{{ end -}}

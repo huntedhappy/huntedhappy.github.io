@@ -1,0 +1,61 @@
+# 기본 라이선스 세 가지에 무엇이 들어 있는지 적은 표입니다. 제품 포트폴리오의 구성도, 제품 페이지의 표, VCF/VVF/VCF Edge 비교가 모두 이 파일을 씁니다.
+# 칸 순서: [구분, 분량이나 조건]. 구분은 data/license_status.yaml의 이름입니다.
+# 기존 data/licenses.yaml(Tanzu와 TrueSource 글)과는 별개입니다.
+bases:
+  - { id: vcf, name: VCF, full: VMware Cloud Foundation, spd: vcf-spd, metric: "코어당, 프로세서당 최소 16코어" }
+  - { id: vvf, name: VVF, full: VMware vSphere Foundation, spd: vvf-spd, metric: "코어당, 프로세서당 최소 16코어" }
+  - { id: vcfe, name: VCF Edge, full: VMware Cloud Foundation Edge, spd: vcfe-spd, metric: "코어당, 프로세서당 최소 8코어" }
+
+core:
+  - { product: vsphere, name: "vSphere(ESX, vCenter)", vcf: [included, ""], vvf: [included, ""], vcfe: [included, "현장에서만"] }
+  - { product: vsan, name: vSAN, vcf: [included, "코어당 1TiB"], vvf: [included, "코어당 0.25TiB"], vcfe: [included, "코어당 1TiB"] }
+  - { product: vks, name: "Supervisor와 VKS", vcf: [included, "Add-on은 등급별 지원"], vvf: [included, "Add-on은 등급별 지원"], vcfe: [included, "Add-on은 등급별 지원"] }
+  - { product: vcf-operations, name: VCF Operations, vcf: [included, ""], vvf: [included, "기능을 줄인 VVF용"], vcfe: [included, ""] }
+  - { product: vcf-automation, name: VCF Automation, vcf: [included, ""], vvf: [none, ""], vcfe: [included, ""] }
+  - { product: vcf-operations-for-networks, name: VCF Operations for Networks, vcf: [included, ""], vvf: [none, ""], vcfe: [included, ""] }
+  - { product: nsx, name: "NSX 네트워킹", vcf: [included, ""], vvf: [none, ""], vcfe: [included, ""] }
+  - { product: nsx, anchor: nsx-load-balancer, name: "기본 로드 밸런서", vcf: [limited, "VCF 구성요소와 Supervisor용"], vvf: [limited, "Supervisor용 Foundation LB"], vcfe: [limited, "VCF 구성요소와 Supervisor용"] }
+  - { product: vcf-disaster-recovery, name: "재해 복구", vcf: [included, "온프레미스"], vvf: [included, "온프레미스"], vcfe: [included, "온프레미스"] }
+  - { product: vcf, anchor: hcx, name: "HCX(가상 머신 이동)", vcf: [included, ""], vvf: [check, "문서에 VCF만 적혀 있음"], vcfe: [check, "문서에 VCF만 적혀 있음"] }
+  - { product: private-ai-services, name: VCF Private AI Services, vcf: [sku, "주문서의 SKU에 따라"], vvf: [none, ""], vcfe: [check, "비교표와 SPD가 다름"] }
+
+addons:
+  - group: 스토리지와 복구
+    items:
+      - { product: vsan, name: "vSAN 추가 용량", vcf: [separate, "TiB 단위"], vvf: [separate, "TiB 단위"], vcfe: [check, "비교표와 SPD가 다름"] }
+      - { product: live-recovery, name: VMware Live Recovery, vcf: [separate, ""], vvf: [none, ""], vcfe: [separate, ""] }
+      - { product: live-recovery-cloud, name: VMware Live Recovery Cloud, vcf: [separate, ""], vvf: [separate, ""], vcfe: [separate, ""] }
+  - group: 보안과 규정 준수
+    items:
+      - { product: hyperarmor, name: VMware HyperArmor, vcf: [separate, ""], vvf: [separate, ""], vcfe: [separate, ""] }
+      - { product: vdefend, name: VMware vDefend, vcf: [separate, ""], vvf: [separate, "일부 기능 사용 불가"], vcfe: [separate, ""] }
+      - { product: ccm, name: Compliance and Configuration Management, vcf: [separate, ""], vvf: [none, ""], vcfe: [check, "비교표와 SPD가 다름"] }
+      - { product: agentminder, name: AgentMinder, vcf: [separate, ""], vvf: [none, ""], vcfe: [separate, ""] }
+      - { product: privileged-access-management, name: Privileged Access Management, vcf: [separate, ""], vvf: [none, ""], vcfe: [separate, ""] }
+  - group: 부하 분산과 네트워크
+    items:
+      - { product: avi, name: VMware Avi Load Balancer, vcf: [separate, ""], vvf: [separate, ""], vcfe: [separate, ""] }
+      - { product: network-observability, name: Network Observability, vcf: [separate, ""], vvf: [none, ""], vcfe: [separate, ""] }
+  - group: AI와 애플리케이션
+    items:
+      - { product: private-ai-foundation, name: Private AI Foundation with NVIDIA, vcf: [separate, ""], vvf: [none, ""], vcfe: [none, ""] }
+      - { product: tanzu-platform, name: Tanzu Platform, vcf: [separate, ""], vvf: [check, "공식 문서가 서로 다름"], vcfe: [separate, ""] }
+      - { product: tanzu-data-intelligence, name: Tanzu Data Intelligence, vcf: [separate, ""], vvf: [check, "공식 문서가 서로 다름"], vcfe: [separate, ""] }
+  - group: 오픈소스와 업무 자동화
+    items:
+      - { product: truesource-spring-enterprise, name: TrueSource Spring Enterprise, vcf: [separate, ""], vvf: [check, "비교표에 표시 없음"], vcfe: [separate, ""] }
+      - { product: truesource-trusted-artifacts, name: TrueSource Trusted Artifacts, vcf: [separate, ""], vvf: [check, "비교표에 표시 없음"], vcfe: [separate, ""] }
+      - { product: truesource-data-services, name: TrueSource Data Services, vcf: [separate, ""], vvf: [check, "비교표에 표시 없음"], vcfe: [separate, ""] }
+      - { product: automic-automation, name: Automic Automation, vcf: [separate, "VCF와 같은 코어 수"], vvf: [none, ""], vcfe: [check, "비교표와 SPD가 다름"] }
+      - { product: valueops, name: ValueOps, vcf: [separate, ""], vvf: [none, ""], vcfe: [separate, ""] }
+
+# 기술 구조입니다. 라이선스와 상관없이 어디에서 동작하는지만 나타냅니다.
+layers:
+  - { name: 신청과 운영, text: "사용자가 자원을 신청하고 운영팀이 상태를 보는 곳", products: [vcf-automation, vcf-operations, vcf-operations-for-networks] }
+  - { name: 애플리케이션, text: "앱, 데이터, AI가 실행되는 곳", products: [tanzu-platform, tanzu-data-intelligence, truesource-data-services, private-ai-services] }
+  - { name: 쿠버네티스, text: "컨테이너와 클러스터를 만드는 곳", products: [supervisor, vks] }
+  - { name: 앱 앞단, text: "들어오는 요청을 나누고 검사하는 곳", products: [avi] }
+  - { name: 네트워크, text: "가상 네트워크와 그 안의 방화벽", products: [nsx, vdefend] }
+  - { name: 운영체제, text: "가상 머신 안의 설정을 지키는 곳", products: [ccm] }
+  - { name: 서버와 스토리지, text: "가상 머신과 데이터가 있는 곳", products: [vsphere, vsan, hyperarmor] }
+  - { name: 복구 사이트, text: "문제가 생겼을 때 되살리는 곳", products: [vcf-disaster-recovery, live-recovery, live-recovery-cloud] }

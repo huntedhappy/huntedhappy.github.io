@@ -1,0 +1,26 @@
+{{- /* 글 맨 위: 상태, 제목, 날짜와 버전, 단추, 달라진 점, 차례. 없는 항목은 나오지 않습니다. */ -}}
+{{- $m := partialCached "data/post-meta.html" . .RelPermalink }}{{ $p := .Params -}}
+<header class="ph">
+  {{ if or $m.type $m.status }}<p class="ph-k">{{ with $m.type }}<a href="{{ printf "posts/?type=%s" .id | relURL }}">{{ .name }}</a>{{ end }}{{ partial "post-status.html" $m.status }}</p>{{ end }}
+  <h1>{{ .Title }}</h1>
+  <dl class="ph-m">
+    <div><dt>작성</dt><dd>{{ with $m.date }}<time datetime="{{ . }}">{{ . }}</time>{{ else }}기록 없음{{ end }}</dd></div>
+    {{- with $m.mod }}<div><dt>수정</dt><dd><time datetime="{{ . }}">{{ . }}</time></dd></div>{{ end }}
+    {{- with $p.verified_at }}{{ $d := time.Format "2006-01-02" . }}<div><dt>검증</dt><dd><time datetime="{{ $d }}">{{ $d }}</time></dd></div>{{ end }}
+    {{- with $m.versions }}<div><dt>적용 버전</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+    {{- with $m.products }}<div><dt>관련 제품</dt><dd>{{ range $i, $x := . }}{{ if $i }}, {{ end }}<a href="{{ $x.url }}">{{ $x.short | default $x.name }}</a>{{ end }}</dd></div>{{ end }}
+    {{- with $p.prerequisites }}<div><dt>먼저 볼 글</dt><dd>{{ range $i, $x := . }}{{ if $i }}, {{ end }}{{ with site.GetPage $x }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}</dd></div>{{ end }}
+    {{- with $p.series }}{{ $all := partialCached "data/series.html" . . }}{{ $s := index (where hugo.Data.series "id" .) 0 }}<div><dt>시리즈</dt><dd><a href="{{ printf "series/#%s" . | relURL }}">{{ $s.name }}</a> {{ len $all }}편 중 {{ range $i, $x := $all }}{{ if eq $x.RelPermalink $.RelPermalink }}{{ add $i 1 }}{{ end }}{{ end }}번째</dd></div>{{ end }}
+  </dl>
+  <div class="ph-a" data-post="{{ .RelPermalink }}" data-title="{{ .LinkTitle }}">
+    <button type="button" data-copy-link="{{ .Permalink }}">{{ partial "icon.html" "link" }}<span>링크 복사</span></button>
+    <button type="button" data-mark aria-pressed="false">{{ partial "icon.html" "bookmark" }}<span>북마크</span></button>
+  </div>
+  {{- if $p.changed }}
+  <div class="adm adm-warning"><p class="adm-title">지금은 달라진 점</p><div class="adm-body"><p>{{ $p.changed }}</p></div></div>
+  {{- end }}
+  {{- if ne $m.status "verified" }}<p class="ph-n">작성 당시 버전 기준이라 지금 제품과 명령이나 화면이 다를 수 있습니다.</p>{{ end }}
+  {{- if and (ne $p.toc false) (gt (len (findRE "<li>" .TableOfContents)) 2) }}
+  <details class="ph-t"><summary>목차</summary>{{ .TableOfContents }}</details>
+  {{- end }}
+</header>

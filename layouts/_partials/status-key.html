@@ -1,0 +1,5 @@
+<dl class="st-key">
+{{- range $k := slice "included" "separate" "sku" "limited" "docs" "check" "legacy" }}{{ $s := index hugo.Data.license_status $k }}
+<div><dt>{{ partial "status.html" $k }}</dt><dd>{{ $s.text }}</dd></div>
+{{- end }}
+</dl>

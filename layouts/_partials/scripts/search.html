@@ -1,0 +1,5 @@
+{{- /* 검색 스크립트. 테마의 FlexSearch 대신 assets/js/search-engine.js를 쓰고, 검색창은 테마의 것을 이어받아 고쳤습니다. */ -}}
+{{- $data := resources.Get "json/search-data.json" | resources.ExecuteAsTemplate "ko.search-data.json" site.Home | minify | fingerprint -}}
+{{- $load := resources.Get "js/search-load.js" | resources.ExecuteAsTemplate "js/search-load.tmp.js" (dict "url" $data.RelPermalink) -}}
+{{- $js := slice (resources.Get "js/search-engine.js") $load (resources.Get "js/search-dialog.js") | resources.Concat "js/search.js" | minify | fingerprint -}}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

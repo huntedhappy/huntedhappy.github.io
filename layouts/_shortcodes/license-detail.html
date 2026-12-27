@@ -1,0 +1,4 @@
+{{- range hugo.Data.licenses }}{{ range .licenses }}
+<section class="lic-sec"><div><h2 id="{{ .id }}">{{ .name }}</h2><p>{{ .text }}</p></div>
+<dl>{{ range .detail }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl></section>
+{{- end }}{{ end }}

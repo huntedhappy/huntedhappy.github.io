@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+<main id="content" class="wrap">
+  {{ partial "page-head.html" (dict "page" . "text" .Description) }}
+  {{- $all := partialCached "data/products.html" "all" }}
+  <div class="content lcs">
+  {{- range hugo.Data.license_changes }}
+  <section class="lc"><h2 id="{{ partial "license-change-id.html" . }}">{{ .title }}</h2>{{ partial "license-change.html" . }}
+    <ul class="its">{{ range .products }}{{ $p := index $all . }}<li><a href="{{ $p.url }}">{{ $p.short | default $p.name }}</a></li>{{ end }}</ul>
+    {{ partial "source-list.html" .sources }}</section>
+  {{- end }}
+  <p class="note">두 판의 원문을 직접 비교했거나 공식 안내에 적힌 것만 넣었습니다. 표현만 다듬은 부분은 뺐고, 모든 변경을 담지는 않습니다. 실제 조건은 주문서와 계약할 때 적용되는 SPD를 따릅니다.</p>
+  </div>
+</main>
+{{ end }}

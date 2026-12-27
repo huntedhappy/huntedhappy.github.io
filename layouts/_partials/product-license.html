@@ -1,0 +1,11 @@
+{{- /* 기본 라이선스 세 가지에서 이 제품이 어떤 구분인지 표로 보여 줍니다. data/entitlements.yaml을 씁니다. */ -}}
+{{- $id := .id }}{{ $rows := slice -}}
+{{- range hugo.Data.entitlements.core }}{{ if eq .product $id }}{{ $rows = $rows | append . }}{{ end }}{{ end -}}
+{{- range hugo.Data.entitlements.addons }}{{ range .items }}{{ if eq .product $id }}{{ $rows = $rows | append . }}{{ end }}{{ end }}{{ end -}}
+{{- if and $rows (ne .license_status "base") -}}
+<div class="tw"><table class="ent"><thead><tr><th scope="col">기본 라이선스</th>{{ range $rows }}<th scope="col">{{ .name }}</th>{{ end }}</tr></thead><tbody>
+{{- range $b := hugo.Data.entitlements.bases }}<tr><th scope="row">{{ .name }}</th>{{ range $rows }}{{ $c := index . $b.id }}<td>{{ partial "status.html" (index $c 0) }}{{ with index $c 1 }}<small>{{ . }}</small>{{ end }}</td>{{ end }}</tr>{{ end -}}
+</tbody></table></div>
+{{- else if eq .license_status "base" -}}
+<p>들어 있는 것과 따로 사야 하는 것은 <a href="{{ printf "products/#%s" .id | relURL }}">구성도</a>와 <a href="{{ "products/compare/vcf-vvf-vcfe/" | relURL }}">VCF, VVF, VCF Edge 비교</a>에 있습니다.</p>
+{{- end -}}

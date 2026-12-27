@@ -1,0 +1,16 @@
+{{- /* VCF, VVF, VCF Edge 구성도. data/entitlements.yaml을 씁니다. */ -}}
+{{- $all := partialCached "data/products.html" "all" -}}
+<div class="bm" data-tabs>
+  <div class="seg" role="tablist" aria-label="기본 라이선스 고르기">{{ range $i, $b := hugo.Data.entitlements.bases }}<button type="button" role="tab" id="bt-{{ .id }}" aria-controls="{{ .id }}" aria-selected="{{ eq $i 0 }}"{{ if $i }} tabindex="-1"{{ end }}>{{ .name }}</button>{{ end }}</div>
+  {{- range $i, $b := hugo.Data.entitlements.bases }}{{ $none := slice }}
+  <div class="bm-p{{ if eq $i 0 }} on{{ end }}" id="{{ .id }}" role="tabpanel" aria-labelledby="bt-{{ .id }}">
+    <section class="bm-core"><header><h3><a href="{{ (index $all .id).url }}">{{ .full }}</a></h3><p>{{ .metric }}</p></header>
+      <ul>{{ range hugo.Data.entitlements.core }}{{ $c := index . $b.id }}{{ if eq (index $c 0) "none" }}{{ $none = $none | append .name }}{{ else }}{{ $s := index hugo.Data.license_status (index $c 0) }}<li><a class="chip st-{{ index $c 0 }}" href="{{ (index $all .product).url }}{{ with .anchor }}#{{ . }}{{ end }}"><i aria-hidden="true">{{ $s.mark }}</i><span><b>{{ .name }}</b><small>{{ $s.label }}{{ with index $c 1 }}, {{ . }}{{ end }}</small></span></a></li>{{ end }}{{ end }}</ul></section>
+    <section class="bm-add"><header><h3>따로 사서 붙이는 제품</h3><p>공식 문서에서 Advanced Services라고 부릅니다.</p></header>
+      <div class="bm-g">{{ range hugo.Data.entitlements.addons }}{{ $h := false }}{{ range .items }}{{ if ne (index (index . $b.id) 0) "none" }}{{ $h = true }}{{ else }}{{ $none = $none | append .name }}{{ end }}{{ end }}{{ if $h }}<div><h4>{{ .group }}</h4><ul>{{ range .items }}{{ $c := index . $b.id }}{{ if ne (index $c 0) "none" }}{{ $s := index hugo.Data.license_status (index $c 0) }}<li><a class="chip st-{{ index $c 0 }}" href="{{ (index $all .product).url }}"><i aria-hidden="true">{{ $s.mark }}</i><span><b>{{ .name }}</b><small>{{ $s.label }}{{ with index $c 1 }}, {{ . }}{{ end }}</small></span></a></li>{{ end }}{{ end }}</ul></div>{{ end }}{{ end }}</div></section>
+    {{ with $none }}<p class="bm-none"><b>{{ $b.name }}에 없거나 비교표에 추가 항목으로 나오지 않는 것</b> {{ delimit . ", " }}</p>{{ end }}
+    <p class="note">근거: <a href="{{ (index hugo.Data.sources .spd).url }}" target="_blank" rel="noopener">{{ (index hugo.Data.sources .spd).title }}</a> {{ (index hugo.Data.sources .spd).date }}, <a href="{{ hugo.Data.sources.compare.url }}" target="_blank" rel="noopener">{{ hugo.Data.sources.compare.title }}</a> {{ hugo.Data.sources.compare.date }}</p>
+  </div>
+  {{- end }}
+  <noscript><style>.bm-p{display:block!important}</style></noscript>
+</div>

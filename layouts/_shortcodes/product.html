@@ -1,0 +1,17 @@
+{{- $p := index (partialCached "data/products.html" "all") .Page.Params.product -}}
+{{- $all := partialCached "data/products.html" "all" -}}
+{{- $what := .Get 0 -}}
+{{- if eq $what "features" -}}
+<dl class="facts">{{ range $p.features }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl>
+{{- else if eq $what "section" -}}
+{{- $id := .Get 1 }}{{ range where $p.sections "id" $id }}{{ with .license_status }}<p class="sec-st">{{ partial "status.html" . }}</p>{{ end }}{{ with .sources }}<p class="sec-src">출처: {{ range $i, $s := . }}{{ if $i }}, {{ end }}{{ $x := index hugo.Data.sources $s }}<a href="{{ $x.url }}" target="_blank" rel="noopener">{{ $x.title }}</a>{{ end }}</p>{{ end }}{{ end }}
+{{- else if eq $what "architecture" -}}
+<ol class="arch">{{ range $p.architecture }}<li><strong>{{ index . 0 }}</strong><span>{{ index . 1 }}</span></li>{{ end }}</ol>
+<p class="note">무엇이 어디에서 동작하는지 나타낸 그림입니다. 라이선스 포함 관계와는 다릅니다.</p>
+{{- else if eq $what "related" -}}
+<ul class="rel">{{ range $p.related_products }}{{ $r := index $all (index . 0) }}{{ if not $r }}{{ errorf "제품 %s의 related_products에 없는 id: %s" $p.id (index . 0) }}{{ else }}<li><a href="{{ $r.url }}">{{ $r.name }}</a><span>{{ index . 1 }}</span></li>{{ end }}{{ end }}</ul>
+{{- else if eq $what "license" -}}
+{{ partial "product-license.html" $p }}
+{{- else if eq $what "limits" -}}
+{{ with $p.restrictions }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}{{ with $p.license_check }}<p class="chk">{{ partial "status.html" "check" }} {{ . }}</p>{{ end }}
+{{- else }}{{ errorf "product 단축코드: 모르는 항목 %q" $what }}{{ end -}}

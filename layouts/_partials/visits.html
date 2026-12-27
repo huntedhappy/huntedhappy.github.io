@@ -1,0 +1,20 @@
+{{- /* 오늘, 누적 방문 수. GoatCounter는 같은 사람이 8시간 안에 같은 페이지를 다시 열면 한 번으로 셉니다. 페이지를 연 횟수(조회수)도, 사람 수(순방문자)도 아닙니다. 못 읽으면 이 줄만 비어 있습니다. .github/workflows/visits.yml이 한 시간마다 stats 가지에 올린 값을 읽습니다. */ -}}
+{{- with site.Params.visits -}}
+<p class="visits" title="페이지마다 센 방문을 더한 수입니다. 같은 사람이 8시간 안에 같은 페이지를 다시 열면 한 번으로 셉니다."></p>
+<script>
+  fetch({{ .data }}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(v => {
+    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" })
+    const n = x => Number(x).toLocaleString("ko-KR")
+    const add = (label, x) => {
+      const s = document.createElement("span"), b = document.createElement("b")
+      b.textContent = n(x)
+      s.append(label + " ", b)
+      document.querySelector(".visits").append(s)
+    }
+    // 날짜가 바뀌고 아직 새로 집계하지 않았으면 어제 숫자나 0을 오늘로 보이지 않게 뺍니다.
+    if (v.date === today) add("오늘 방문", v.today)
+    add("누적 방문", v.total)
+    if (v.at) document.querySelector(".visits").title += " " + new Date(v.at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }) + "에 읽은 값입니다."
+  }).catch(() => {})
+</script>
+{{- end -}}

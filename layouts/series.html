@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+<main id="content" class="wrap">
+  {{ partial "page-head.html" (dict "page" . "text" .Description) }}
+  {{- $use := slice }}{{ range hugo.Data.series }}{{ if partialCached "data/series.html" .id .id }}{{ $use = $use | append . }}{{ end }}{{ end }}
+  <nav class="jump" aria-label="시리즈">{{ range $use }}<a href="#{{ .id }}">{{ .name }}</a>{{ end }}</nav>
+  {{- range $use }}{{ $list := partialCached "data/series.html" .id .id }}
+  <section class="ser" aria-labelledby="{{ .id }}"><h2 id="{{ .id }}">{{ .name }}</h2><p class="lead">{{ .description }} 글 {{ len $list }}편입니다.</p>
+    <ol class="steps">{{ range $list }}{{ $m := partialCached "data/post-meta.html" . .RelPermalink }}<li><a href="{{ .RelPermalink }}"><span class="t">{{ .LinkTitle }}</span><span class="d">{{ .Description }}</span><span class="m">{{ with $m.versions }}<span>{{ delimit . ", " }}</span>{{ end }}{{ partial "post-status.html" $m.status }}</span></a></li>{{ end }}</ol>
+  </section>
+  {{- end }}
+</main>
+{{ end }}

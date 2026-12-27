@@ -1,0 +1,2 @@
+{{- /* 시리즈 하나의 글을 차례대로 돌려줍니다. */ -}}
+{{- return (sort (where (partialCached "data/posts.html" "all") "Params.series" .) "Params.series_order") -}}

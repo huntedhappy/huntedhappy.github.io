@@ -1,0 +1,16 @@
+{{- /* 글 아래: 공식 문서, 시리즈 앞뒤 글, 관련 글, 댓글 */ -}}
+{{- $p := .Params }}{{ $near := slice .RelPermalink -}}
+<div class="pf">
+{{- with $p.official_docs }}<section><h2>공식 문서</h2>{{ partial "doc-links.html" . }}</section>{{ end }}
+{{- with $p.kb }}<section><h2>공식 지식 문서(KB)</h2>{{ partial "doc-links.html" . }}</section>{{ end }}
+{{- if $p.series }}
+  {{- $all := partialCached "data/series.html" $p.series $p.series }}{{ $s := index (where hugo.Data.series "id" $p.series) 0 }}{{ $i := 0 }}{{ range $k, $x := $all }}{{ if eq $x.RelPermalink $.RelPermalink }}{{ $i = $k }}{{ end }}{{ end }}
+  <nav class="sr" aria-labelledby="sr-t"><h2 id="sr-t">시리즈: <a href="{{ printf "series/#%s" $s.id | relURL }}">{{ $s.name }}</a></h2><ul>
+  {{- if gt $i 0 }}{{ with index $all (sub $i 1) }}{{ $near = $near | append .RelPermalink }}<li><a href="{{ .RelPermalink }}" rel="prev"><small>이전 글</small><b>{{ .LinkTitle }}</b></a></li>{{ end }}{{ end }}
+  {{- if lt (add $i 1) (len $all) }}{{ with index $all (add $i 1) }}{{ $near = $near | append .RelPermalink }}<li class="nx"><a href="{{ .RelPermalink }}" rel="next"><small>다음 글</small><b>{{ .LinkTitle }}</b></a></li>{{ end }}{{ end }}</ul></nav>
+{{- else }}{{ partial "components/pager.html" . }}{{ end -}}
+{{- $rel := slice }}{{ range $p.related }}{{ with site.GetPage . }}{{ if not (in $near .RelPermalink) }}{{ $rel = $rel | append . }}{{ $near = $near | append .RelPermalink }}{{ end }}{{ end }}{{ end -}}
+{{- range site.RegularPages.Related . }}{{ if and (lt (len $rel) 4) (partial "data/is-post.html" .) (not (in $near .RelPermalink)) }}{{ $rel = $rel | append . }}{{ end }}{{ end -}}
+{{- with $rel }}<section><h2>관련 글</h2><ul class="prows">{{ range . }}<li>{{ partial "post-row.html" . }}</li>{{ end }}</ul></section>{{ end -}}
+{{ partial "comments.html" . }}
+</div>

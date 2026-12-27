@@ -1,0 +1,13 @@
+{{- /* 검색 자료. 글과 제품 페이지를 제목, 설명, 태그, 제품, 오류 문구, 본문(소제목별)으로 나눠 담습니다. excludeSearch: true인 페이지는 뺍니다. */ -}}
+{{- $docs := slice }}{{ $names := dict -}}
+{{- range partialCached "data/products.html" "all" }}{{ $names = merge $names (dict .id (slice .name (.short | default "") | append (.aliases | default slice))) }}{{ end -}}
+{{- $types := dict "product" "제품 정보" "compare" "제품 비교" }}{{ range hugo.Data.article_types }}{{ $types = merge $types (dict .id .name) }}{{ end -}}
+{{- range where site.RegularPages "Params.excludeSearch" "!=" true }}{{ if and (ne .Section "topics") (ne .Content "") -}}
+  {{- $post := partial "data/is-post.html" . }}{{ $m := partial "data/post-meta.html" . }}{{ $p := slice }}{{ $type := "" -}}
+  {{- if .Params.product }}{{ $p = slice .Params.product }}{{ $type = "product" }}{{ else if .Params.comparison }}{{ $p = (index (where hugo.Data.comparisons "id" .Params.comparison) 0).columns }}{{ $type = "compare" }}{{ else if $post }}{{ range $m.products }}{{ $p = $p | append .id }}{{ end }}{{ $type = $m.type.id | default "" }}{{ end -}}
+  {{- $errors := slice }}{{ range $m.errors }}{{ $errors = $errors | append (delimit (slice (.text | default "") .symptom) " ") }}{{ end -}}
+  {{- $s := slice }}{{ range $k, $v := partial "utils/fragments" (dict "context" . "type" "content") }}{{ $i := split $k "#" }}{{ $s = $s | append (dict "i" (index $i 0) "h" (delimit (after 1 $i) "#") "b" (replaceRE "\\s+" " " $v)) }}{{ end -}}
+  {{- with .Params.changed }}{{ $s = $s | append (dict "i" "" "h" "지금은 달라진 점" "b" .) }}{{ end -}}
+  {{- $docs = $docs | append (dict "u" .RelPermalink "t" .Title "d" (.Description | default "") "g" (.Params.tags | default slice) "p" $p "y" $type "v" (cond $post $m.versions slice) "e" $errors "m" ($m.mod | default $m.date) "c" (cond $post "" (cond (eq $type "") "" (index $types $type))) "s" $s) -}}
+{{- end }}{{ end -}}
+{{- dict "docs" $docs "products" $names "types" $types "synonyms" hugo.Data.synonyms | jsonify -}}

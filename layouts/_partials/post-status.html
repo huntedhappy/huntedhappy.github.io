@@ -1,0 +1,1 @@
+{{- with . }}{{ $s := index hugo.Data.post_status . }}<span class="ps ps-{{ . }}"><i aria-hidden="true">{{ $s.mark }}</i>{{ $s.label }}</span>{{ end -}}

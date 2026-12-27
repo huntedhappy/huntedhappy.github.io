@@ -1,0 +1,33 @@
+{{- /* data/products, data/comparisons.yaml로 제품 페이지와 비교 페이지를 만듭니다. 제품을 더할 때 이 파일은 고치지 않아도 됩니다. */ -}}
+{{- $families := slice
+  (dict "id" "vmware" "title" "VMware" "text" "VCF와 VVF, 그리고 여기에 붙여 쓰는 네트워크, 보안, 복구, AI 제품입니다.")
+  (dict "id" "tanzu" "title" "Tanzu" "text" "앱 플랫폼, 데이터 제품, Spring 업그레이드 도구입니다.")
+  (dict "id" "truesource" "title" "TrueSource" "text" "Spring, 데이터 엔진, 오픈소스 라이브러리의 기술 지원 제품입니다.")
+  (dict "id" "broadcom" "title" "그 밖의 Broadcom 제품" "text" "VCF에 붙여 쓸 수 있는 권한 관리, 네트워크 관측, 작업 자동화 제품입니다.") -}}
+{{- range $i, $f := $families -}}
+  {{- $.AddPage (dict "kind" "section" "path" .id "title" .title "weight" (add $i 1) "description" .text "params" (dict "family" .id)
+    "content" (dict "mediaType" "text/markdown" "value" .text)) -}}
+{{- end -}}
+{{- range $file, $list := hugo.Data.products -}}
+  {{- range $list -}}
+    {{- $md := printf "## 개요\n\n%s\n\n## 주요 기능\n\n{{< product features >}}\n\n" .overview -}}
+    {{- with .sections -}}
+      {{- $md = printf "%s## 세부 항목\n\n" $md -}}
+      {{- range . }}{{ $md = printf "%s### %s {#%s}\n\n%s\n\n{{< product section %q >}}\n\n" $md .name .id .text .id }}{{ end -}}
+    {{- end -}}
+    {{- if .architecture }}{{ $md = printf "%s## 구조와 동작 방식\n\n{{< product architecture >}}\n\n" $md }}{{ end -}}
+    {{- if .related_products }}{{ $md = printf "%s## 다른 제품과의 관계\n\n{{< product related >}}\n\n" $md }}{{ end -}}
+    {{- $md = printf "%s## 라이선스와 포함 범위\n\n%s\n\n{{< product license >}}\n\n" $md .license_text -}}
+    {{- if or .restrictions .license_check }}{{ $md = printf "%s## 지원 조건과 제한 사항\n\n{{< product limits >}}\n" $md }}{{ end -}}
+    {{- $title := .name -}}
+    {{- $.AddPage (dict "kind" "page" "path" (printf "%s/%s" .family .id) "title" $title "linkTitle" (.short | default .name) "weight" .weight
+      "dates" (dict "lastmod" (time.AsTime .verified_at))
+      "description" .description "params" (dict "product" .id)
+      "content" (dict "mediaType" "text/markdown" "value" $md)) -}}
+  {{- end -}}
+{{- end -}}
+{{- range $i, $c := hugo.Data.comparisons -}}
+  {{- $.AddPage (dict "kind" "page" "path" (printf "compare/%s" .id) "title" .title "linkTitle" .name "weight" (add $i 1) "layout" "compare" "description" .description
+    "params" (dict "comparison" .id)
+    "content" (dict "mediaType" "text/markdown" "value" (printf "%s\n\n{{< compare %q >}}" .summary .id))) -}}
+{{- end -}}

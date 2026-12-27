@@ -1,0 +1,6 @@
+# 글의 상태(status)입니다. 글에 status가 없고 changed가 있으면 changed로 봅니다. 둘 다 없으면 상태를 표시하지 않습니다.
+verified: { label: 검증 완료, mark: "✓", text: "verified_at에 적은 날에 실제 환경이나 공식 문서로 확인했습니다." }
+changed: { label: 변경 사항 있음, mark: "!", text: "글을 쓴 뒤에 제품이나 명령이 바뀌었습니다." }
+recheck: { label: 재검증 필요, mark: "?", text: "내용이 지금도 맞는지 다시 확인해야 합니다." }
+eos: { label: 지원 종료, mark: "×", text: "글에서 쓴 버전이나 서비스의 지원이 끝났습니다." }
+archive: { label: 이전 버전 기록, mark: "↺", text: "지금 버전과 다른 예전 버전으로 남긴 기록입니다." }

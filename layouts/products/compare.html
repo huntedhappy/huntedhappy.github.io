@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+{{- $c := index (where hugo.Data.comparisons "id" .Params.comparison) 0 }}{{ $all := partialCached "data/products.html" "all" -}}
+<main id="content" class="wrap">
+  {{ partial "page-head.html" (dict "page" .) }}
+  <div class="content cmpc">{{ .Content }}
+    {{ with $c.note }}<p>{{ .text }}: <a href="{{ with site.GetPage .page }}{{ .RelPermalink }}{{ else }}{{ errorf "비교표 note의 글이 없습니다: %s" $c.id }}{{ end }}">{{ (site.GetPage .page).LinkTitle }}</a></p>{{ end }}
+    <h2 id="sources">근거로 쓴 문서</h2>{{ partial "source-list.html" $c.sources }}
+    {{- $v := "" }}{{ range $c.columns }}{{ $d := time.Format "2006-01-02" (index $all .).verified_at }}{{ if or (eq $v "") (lt $d $v) }}{{ $v = $d }}{{ end }}{{ end }}
+    <p class="note">마지막 검증일 {{ $v }}</p>
+    <h2 id="more">다른 비교</h2>
+    <ul class="clist">{{ range hugo.Data.comparisons }}{{ if ne .id $c.id }}<li><a href="{{ printf "products/compare/%s/" .id | relURL }}"><span class="t">{{ .name }}</span><span class="d">{{ .description }}</span></a></li>{{ end }}{{ end }}</ul>
+  </div>
+</main>
+{{ end }}

@@ -1,0 +1,2 @@
+{{- $n := len (partialCached "data/match.html" (dict "products" (slice .id)) .id) -}}
+<a class="pcard" href="{{ .url }}"><span class="ico">{{ partial "icon.html" .icon }}</span><span class="b"><span class="t">{{ .name }}</span><span class="d">{{ .description }}</span><span class="m">{{ partial "status.html" .license_status }}{{ with $n }}<span class="n">글 {{ . }}편</span>{{ end }}</span></span></a>

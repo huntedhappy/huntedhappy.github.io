@@ -1,0 +1,5 @@
+{{- /* 변경 이력 한 건 */ -}}
+{{- $all := partialCached "data/products.html" "all" }}{{ $kinds := dict "spd" "원문 개정" "scope" "포함 범위" "eol" "판매, 지원 종료" -}}
+<p class="lc-k"><time datetime="{{ .date }}">{{ .date }}</time><span>{{ index $kinds .kind }}</span></p>
+{{- with .text }}<p>{{ . }}</p>{{ end }}
+{{- with .changes }}<div class="tw"><table class="cmp"><thead><tr><th scope="col">항목</th><th scope="col">이전</th><th scope="col">이후</th></tr></thead><tbody>{{ range . }}<tr><th scope="row">{{ index . 0 }}</th><td data-c="이전">{{ index . 1 }}</td><td data-c="이후">{{ index . 2 }}</td></tr>{{ end }}</tbody></table></div>{{ end }}

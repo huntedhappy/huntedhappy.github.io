@@ -1,0 +1,114 @@
+# 항목 설명은 data/products/vmware.yaml 맨 위에 있습니다.
+- id: supervisor
+  name: vSphere Supervisor
+  family: vmware
+  icon: template
+  weight: 9
+  description: vSphere 클러스터에 쿠버네티스 제어부를 올려 가상 머신과 쿠버네티스를 같은 API로 만들게 하는 기능입니다.
+  overview: >-
+    Supervisor를 켜면 vSphere 클러스터가 쿠버네티스 API를 받습니다.
+    vSphere Namespace로 자원 한도와 권한을 나누고, 그 안에서 가상 머신, vSphere Pod, VKS 클러스터를 만듭니다.
+  features:
+    - [vSphere Namespace, "팀마다 CPU, 메모리, 스토리지 한도와 권한을 정하는 단위입니다."]
+    - [VM Service, "가상 머신을 쿠버네티스 방식의 YAML로 만듭니다."]
+    - [vSphere Zone, "클러스터 세 개에 걸쳐 배포해 한 곳이 멈춰도 버티게 합니다."]
+  sections:
+    - id: supervisor-services
+      name: Supervisor Services
+      text: Supervisor 위에 설치해 여러 네임스페이스가 함께 쓰는 서비스입니다. Harbor, Contour, Argo CD, Secret Store, Private AI Services 등이 있고 VKS도 이 방식으로 설치됩니다. Argo CD와 Secret Store는 VVF에 없습니다.
+      sources: [vks-using, compare]
+  architecture:
+    - [사용자, "kubectl, VCF CLI, VCF Automation"]
+    - [Supervisor 제어부, "vSphere 클러스터에 올라가는 제어용 가상 머신"]
+    - [vSphere Namespace, "가상 머신, vSphere Pod, VKS 클러스터"]
+    - [ESX 클러스터, "실제로 실행되는 곳"]
+  related_products:
+    - [vks, "Supervisor 위에서 쿠버네티스 클러스터를 만드는 서비스입니다."]
+    - [nsx, "VPC 네트워크를 쓰려면 NSX가 필요합니다. NSX 없이 구성할 수도 있습니다."]
+    - [avi, "Supervisor와 VKS의 로드 밸런서로 쓸 수 있습니다."]
+  license_status: included
+  license_metric: VCF, VVF, VCF Edge 코어에 포함
+  license_text: 세 기본 라이선스에 모두 들어 있습니다. 네트워크 서비스와 스토리지 서비스는 VVF에서 VM Service와 VKS 용도로만 쓸 수 있습니다.
+  restrictions:
+    - 세 구역에 나눠 배포하려면 vSphere Zone이 정확히 세 개 있어야 합니다.
+  spd: vcf-spd
+  documentation: [supervisor, vks-components, compare]
+  verified_at: 2026-12-27
+  aliases: [vSphere with Tanzu]
+  related_tags: []
+
+- id: vks
+  name: vSphere Kubernetes Service
+  short: VKS
+  family: vmware
+  icon: cube-transparent
+  weight: 10
+  description: Supervisor 위에서 쿠버네티스 클러스터를 만들고 업그레이드하는 서비스입니다.
+  overview: >-
+    CNCF 인증을 받은 쿠버네티스 클러스터를 YAML로 만들고 버전을 올립니다.
+    예전 이름은 TKG Service(TKGS)입니다. vSphere 9부터는 Supervisor Service로 설치되어 vCenter와 따로 업데이트합니다.
+  features:
+    - [클러스터 만들기, "노드 수, 크기, 쿠버네티스 버전을 적어 두면 VKS가 그대로 맞춥니다."]
+    - [따로 업데이트, "vCenter를 올리지 않아도 VKS만 새 버전으로 올릴 수 있습니다."]
+    - [여러 클러스터 관리, "VCF에서는 VCF Automation으로 목록, 정책, 백업을 함께 관리합니다."]
+  sections:
+    - id: vks-addons
+      name: VKS Add-ons
+      text: 인그레스, 인증서, 모니터링처럼 클러스터에 더해 쓰는 패키지입니다. 지원 범위는 Product, Partner, Ecosystem, Community 등급마다 다르므로 쓰기 전에 등급을 확인해야 합니다. VKS 3.7부터 이 이름이 Core와 Standard 구분을 대신합니다.
+      sources: [vcf-spd, vks-notes]
+    - id: cluster-api
+      name: Cluster API
+      text: 쿠버네티스 클러스터를 쿠버네티스 방식으로 만드는 오픈소스 표준입니다. VKS는 클러스터 정의를 받아 가상 머신을 만들고 상태를 맞춥니다.
+      sources: [vks-components]
+  architecture:
+    - [클러스터 정의, "버전, 노드 수, 스토리지를 적은 YAML"]
+    - [VKS, "Supervisor에서 실행되며 클러스터를 만들고 맞추는 서비스"]
+    - [워크로드 클러스터, "제어부와 작업 노드 가상 머신"]
+    - [vSphere, "네트워크, 스토리지, 가상 머신"]
+  related_products:
+    - [supervisor, "VKS가 실행되는 바탕입니다."]
+    - [avi, "인그레스와 Gateway API를 맡길 수 있습니다."]
+    - [tkg, "이전 방식입니다. 새로 만들 때는 VKS를 씁니다."]
+  license_status: included
+  license_metric: VCF, VVF, VCF Edge 코어에 포함
+  license_text: VCF와 VVF 양쪽에 모두 들어 있습니다. 여러 클러스터를 한곳에서 관리하는 기능은 VCF와 VCF Edge에만 있습니다.
+  restrictions:
+    - VKS 구성요소의 지원 기간은 VCF보다 짧습니다.
+    - Add-on의 지원 범위는 등급에 따라 다릅니다.
+    - Core Supervisor Service라서 지우거나 이전 버전으로 되돌릴 수 없습니다.
+  spd: vcf-spd
+  documentation: [vks-components, vks-using, vks-notes, compare]
+  verified_at: 2026-12-27
+  aliases: [VKS, TKG Service, TKGS]
+  related_tags: []
+
+- id: tkg
+  name: Tanzu Kubernetes Grid
+  short: TKG / TKGi
+  family: vmware
+  icon: archive
+  weight: 11
+  description: VKS 이전에 쓰던 쿠버네티스 제품입니다. 관리 클러스터를 따로 두는 TKG는 2.5.4가 마지막 버전입니다.
+  overview: >-
+    TKG는 관리 클러스터가 워크로드 클러스터를 만드는 방식이고, TKGi는 Tanzu Operations Manager로 설치하는 방식입니다.
+    이름이 비슷하지만 서로 다른 제품입니다. TKGi는 지금 Tanzu Platform 라이선스에 들어 있습니다.
+  features:
+    - [TKG, "Tanzu CLI와 관리 클러스터로 쿠버네티스 클러스터를 만듭니다."]
+    - [TKGi, "정식 이름은 Tanzu Kubernetes Grid integrated입니다. 1코어에 Tanzu Platform 1유닛을 씁니다."]
+  architecture:
+    - [Tanzu CLI, "명령을 내리는 곳"]
+    - [관리 클러스터, "Cluster API로 다른 클러스터를 만드는 클러스터"]
+    - [워크로드 클러스터, "앱이 올라가는 클러스터"]
+  related_products:
+    - [vks, "공식 문서가 안내하는 이전 대상입니다."]
+    - [tanzu-platform, "TKGi가 들어 있는 라이선스입니다."]
+  license_status: legacy
+  license_metric: TKG는 더 나오지 않음, TKGi는 Tanzu Platform 유닛
+  license_text: 새로 구성할 때는 VKS를 봅니다. 쓰고 있는 TKG는 지원 종료일을 Broadcom 지원 포털에서 확인해야 합니다.
+  restrictions:
+    - TKG 2.5.4가 관리 클러스터 방식의 마지막 기업용 버전입니다.
+  spd: tp-spd
+  documentation: [tkg-docs, tanzu-eoa]
+  verified_at: 2026-12-27
+  aliases: [TKG, TKGi]
+  related_tags: [TKG]

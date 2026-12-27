@@ -1,0 +1,68 @@
+# 검색에서 같은 말로 볼 낱말입니다. 한 줄이 한 묶음이고, 묶음 안의 어느 말로 찾아도 나머지가 함께 검색됩니다.
+# 대소문자와 띄어쓰기 차이(Argo CD, ArgoCD)도 여기에 적습니다. 같은 말을 두 묶음에 적으면 빌드가 멈춥니다.
+# 제품의 이전 이름은 data/products의 aliases로도 그 제품 페이지를 찾지만, 글 본문까지 찾으려면 여기에도 적어야 합니다.
+
+# 쿠버네티스
+- [Kubernetes, K8s, 쿠버네티스, 쿠버]
+- [vSphere Kubernetes Service, VKS, TKG Service, TKGS]
+- [vSphere Supervisor, vSphere with Tanzu, 슈퍼바이저]
+- [Tanzu Kubernetes Grid, TKG, TKGM]
+- [OpenShift, 오픈시프트, OCP]
+- [Amazon EKS, EKS, Elastic Kubernetes Service]
+
+# CI/CD와 저장소
+- [Argo CD, ArgoCD, Argo-CD, 아르고CD, 아르고 CD]
+- [GitLab, 깃랩, Git Lab]
+- [Jenkins, 젠킨스]
+- [Harbor, 하버]
+- [CI/CD, CICD]
+
+# Tanzu와 TrueSource
+- [Tanzu, 탄주]
+- [Tanzu Hub, 탄주 허브, TanzuHub]
+- [TrueSource, True Source, 트루소스, 트루 소스]
+- [TrueSource Hub, Hub for TrueSource, 트루소스 허브]
+- [Tanzu Application Platform, TAP]
+- [Tanzu Mission Control, TMC]
+- [Tanzu Data Intelligence, Tanzu Data Suite]
+- [Application Advisor, Spring Application Advisor, 애플리케이션 어드바이저]
+- [TrueSource Trusted Artifacts, Bitnami Secure Images]
+- [Spring Boot, 스프링 부트, 스프링부트]
+
+# VMware 제품과 이전 이름
+- [VMware Cloud Foundation, VCF]
+- [VMware vSphere Foundation, VVF]
+- [VMware Cloud Foundation Edge, VCF Edge, VCFE, VCF 엣지]
+- [VCF Operations, Aria Operations, vRealize Operations, vROps]
+- [VCF Automation, Aria Automation, vRealize Automation, vRA]
+- [VCF Operations for Networks, Aria Operations for Networks, vRealize Network Insight, vRNI]
+- [NSX, NSX-T, NSXT]
+- [Avi, NSX Advanced Load Balancer, NSX ALB, Avi Load Balancer, Avi Networks]
+- [vDefend, NSX Firewall, NSX Security]
+- [Site Recovery Manager, SRM, Live Site Recovery, VLSR]
+- [VCF Disaster Recovery, 재해 복구, 재해복구, DR]
+- [Compliance and Configuration Management, CCM, SaltStack, VMware Salt]
+- [Advanced Cyber Compliance, ACC]
+- [VCF Private AI Services, PAIS]
+- [Private AI Foundation, PAIF, PAIF-N]
+- [Data Services Manager, DSM]
+- [VxRail, 브이엑스레일]
+
+# 그 밖의 도구
+- [NGINX, 엔진엑스, 엔진X]
+- [Kasten, K10, 카스텐]
+- [MinIO, 미니오]
+- [Keycloak, 키클록]
+- [Okta, 옥타]
+- [Ansible, 앤서블]
+- [WordPress, 워드프레스]
+
+# 일반 낱말
+- [라이선스, 라이센스, license, licensing]
+- [SPD, Specific Program Documentation]
+- [취약점, CVE, vulnerability]
+- [로드 밸런서, 로드밸런서, 부하 분산, load balancer, load balancing]
+- [WAF, 웹 방화벽, 웹방화벽, web application firewall]
+- [백업, backup]
+- [인증서, certificate]
+- [오류, 에러, error]

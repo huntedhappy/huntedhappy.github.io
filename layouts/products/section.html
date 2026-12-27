@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+{{- $all := partialCached "data/products.html" "all" -}}
+<main id="content" class="wrap">
+  {{ partial "page-head.html" (dict "page" . "text" .Description) }}
+  {{- if .Params.family }}{{ $f := .Params.family }}
+  <ul class="pcards">{{ range where (sort (partialCached "data/values.html" $all "products") "weight") "family" $f }}<li>{{ partial "product-card.html" . }}</li>{{ end }}</ul>
+  {{- else }}
+  <nav class="jump" aria-label="이 페이지"><a href="#bundle">기본 라이선스 구성</a><a href="#tanzu-truesource">Tanzu와 TrueSource 구성</a><a href="#structure">기술 구조</a><a href="#compare">제품 비교</a><a href="#catalog">전체 제품</a></nav>
+
+  <section aria-labelledby="bundle"><h2 id="bundle">기본 라이선스에 들어 있는 것과 따로 사는 것</h2>
+    <p class="lead">기본 라이선스를 고르면 구성이 바뀝니다. 제품 이름을 누르면 자세한 설명과 근거가 나옵니다.</p>
+    {{ partial "bundle-map.html" . }}
+    <details class="key"><summary>표시가 뜻하는 것</summary>{{ partial "status-key.html" . }}</details>
+  </section>
+
+  <section aria-labelledby="tanzu-truesource"><h2 id="tanzu-truesource">Tanzu와 TrueSource 라이선스 구성</h2>
+    <p class="lead">다섯 라이선스에 든 제품과 겹치는 제품을 나타냅니다. 이름을 누르면 <a href="{{ "part1/licenses/" | relURL }}">라이선스 글</a>의 설명으로 이동합니다.</p>
+    {{ replace (partial "license-map.html" .) "href=\"#" (printf "href=\"%s#" ("part1/licenses/" | relURL)) | safeHTML }}
+  </section>
+
+  <section aria-labelledby="structure"><h2 id="structure">기술 구조</h2>
+    <p class="lead">각 제품이 어느 층에서 동작하는지 나타냅니다. 라이선스 포함 관계와는 다릅니다.</p>
+    {{ partial "layer-map.html" . }}
+  </section>
+
+  <section aria-labelledby="compare"><h2 id="compare">제품 비교</h2>
+    <ul class="clist">{{ range hugo.Data.comparisons }}<li><a href="{{ printf "products/compare/%s/" .id | relURL }}"><span class="t">{{ .name }}</span><span class="d">{{ .description }}</span></a></li>{{ end }}</ul>
+  </section>
+
+  <section aria-labelledby="catalog" data-filter><h2 id="catalog">전체 제품</h2>
+    <div class="fbar"><input type="search" data-q placeholder="제품 이름이나 하는 일" aria-label="제품 찾기">
+      {{- range $k := slice "" "base" "included" "separate" "sku" "docs" "legacy" }}<button type="button" data-f="{{ $k }}" aria-pressed="{{ eq $k "" }}">{{ if $k }}{{ (index hugo.Data.license_status $k).label }}{{ else }}전체{{ end }}</button>{{ end }}</div>
+    <p class="fnone" role="status" hidden>맞는 제품이 없습니다.</p>
+    {{- $seen := dict }}{{ range (index hugo.Data.categories 0).groups }}{{ $name := .name }}{{ $list := slice }}
+    {{- range .products }}{{ if not (index $seen .) }}{{ $list = $list | append (index $all .) }}{{ $seen = merge $seen (dict . true) }}{{ end }}{{ end }}
+    {{- with $list }}
+    <section class="cat" data-group><h3>{{ $name }}</h3>
+      <ul class="pcards">{{ range . }}<li data-k="{{ .license_status }}" data-t="{{ lower (printf "%s %s %s %s" .name (.short | default "") .description (delimit (.aliases | default slice) " ")) }}">{{ partial "product-card.html" . }}</li>{{ end }}</ul></section>
+    {{- end }}{{ end }}
+    {{- range $id, $p := $all }}{{ if not (index $seen $id) }}{{ errorf "제품 %s가 data/categories.yaml의 vmware 묶음에 없습니다." $id }}{{ end }}{{ end }}
+  </section>
+  {{- end }}
+</main>
+{{ end }}

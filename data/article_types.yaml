@@ -1,0 +1,7 @@
+# 글의 유형(article_type)입니다. 화면의 필터는 글이 있는 유형만 이 순서대로 보여 줍니다.
+- { id: guide, name: 구축 가이드, text: "설치하고 구성하는 순서" }
+- { id: integration, name: 연동과 설정, text: "이미 있는 제품끼리 잇거나 설정을 바꾸는 방법" }
+- { id: troubleshooting, name: 문제 해결, text: "생긴 문제를 고치는 방법" }
+- { id: review, name: 사용 기록, text: "직접 써 보고 확인한 결과" }
+- { id: concept, name: 개념 설명, text: "동작 방식과 용어" }
+- { id: license, name: 라이선스, text: "라이선스에 들어 있는 것과 조건" }

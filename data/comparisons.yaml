@@ -1,0 +1,131 @@
+# 제품 비교표입니다. columns는 제품 id, rows는 [항목, 첫 번째 칸, 두 번째 칸, ...]입니다.
+# table: bases는 data/entitlements.yaml을 그대로 표로 보여 줍니다(addons: true면 추가 제품까지).
+- id: vcf-vvf-vcfe
+  name: VCF, VVF, VCF Edge
+  title: VCF, VVF, VCF Edge 비교
+  description: 세 기본 라이선스에 무엇이 들어 있고 무엇을 더 사야 하는지 비교합니다.
+  summary: 가상 네트워크와 셀프서비스 포털이 필요하면 VCF, 서버 가상화와 쿠버네티스면 충분하면 VVF입니다. VCF Edge는 데이터센터 밖 현장 전용입니다.
+  columns: [vcf, vvf, vcfe]
+  rows:
+    - [쓰는 곳, 데이터센터 전체를 프라이빗 클라우드로, "가상 머신과 쿠버네티스 실행", "지점, 매장, 공장"]
+    - [최소 코어, 프로세서당 16코어, 프로세서당 16코어, 프로세서당 8코어]
+    - [규모 제한, 없음, 없음, "첫해 안에 현장 10곳 이상, 현장당 256코어 이하"]
+    - [클라우드로 옮기기, "인증된 클라우드 사업자만 가능", 불가, 불가]
+  table: bases
+  sources: [vcf-spd, vvf-spd, vcfe-spd, compare]
+- id: vcf-advanced-services
+  name: VCF 기본 구성과 Advanced Services
+  title: VCF 기본 구성과 Advanced Services 비교
+  description: VCF를 사면 들어 있는 것과 따로 사야 하는 것을 나눠 보여 줍니다.
+  summary: Advanced Services는 VCF에 붙여 쓰는 추가 제품을 부르는 이름입니다. 공식 비교표는 모두 따로 사야 하며 기본 구성에 들어 있지 않다고 적고 있습니다.
+  columns: [vcf]
+  rows: []
+  table: bases
+  addons: true
+  sources: [vcf-spd, compare, vcf-advanced, vcf-faq]
+- id: nsx-vdefend
+  name: NSX와 vDefend
+  title: NSX와 vDefend 비교
+  description: 네트워크를 만드는 제품과 그 안을 지키는 제품의 차이입니다.
+  summary: NSX가 길을 만들고 vDefend가 그 길을 지나는 트래픽을 검사합니다. VCF에는 NSX만 들어 있습니다.
+  columns: [nsx, vdefend]
+  rows:
+    - [하는 일, "가상 네트워크, 라우팅, VPC, NAT, VPN", "분산 방화벽, 게이트웨이 방화벽, 위협 방지"]
+    - [보는 것, "어디로 보낼지", "보내도 되는지, 공격인지"]
+    - [VVF에서, 없음, "따로 살 수 있지만 오버레이, VPC 보안, Gateway Firewall은 불가"]
+    - [계산 단위, VCF 코어에 포함, "분산 방화벽은 1코어에 1코어, 게이트웨이는 1코어에 3코어"]
+  sources: [vcf-spd, vdefend-spd, vdefend-editions, compare]
+- id: nsx-lb-avi
+  name: NSX Load Balancer와 Avi
+  title: NSX Load Balancer와 Avi Load Balancer 비교
+  description: VCF에 들어 있는 로드 밸런서로 할 수 있는 일과 Avi가 필요한 경우입니다.
+  summary: VCF 9.0부터 NSX Load Balancer는 VCF 구성요소와 Supervisor의 L4 용도로만 쓸 수 있습니다. 일반 앱에는 Avi가 필요합니다.
+  columns: [nsx, avi]
+  labels: [NSX Load Balancer, VMware Avi Load Balancer]
+  statuses: [limited, separate]
+  rows:
+    - [쓸 수 있는 곳, "VCF 관리 구성요소, Supervisor의 L4", "가상 머신, 쿠버네티스, 일반 앱 전체"]
+    - [L7과 WAF, "새 구성에서는 쓸 수 없음", "지원"]
+    - [여러 지역 분산(GSLB), 없음, 지원]
+    - [쿠버네티스 연동, "Supervisor와 VKS의 L4", "AKO로 Ingress와 Gateway API"]
+    - [이전 기한, "Avi 라이선스를 확보하면 2027년 5월 30일까지 기존 용도 유지", "대상 VCF 100코어마다 1 Service Unit 필요"]
+  sources: [nsx-lb, nsx-lb-move, avi-spd, avi-design, compare]
+- id: hyperarmor-vdefend-avi
+  name: HyperArmor, vDefend, Avi
+  title: HyperArmor, vDefend, Avi 비교
+  description: 보안 제품 세 가지가 각각 어느 층을 지키는지 비교합니다.
+  summary: 서로 대신하는 제품이 아니라 지키는 층이 다릅니다. HyperArmor는 ESX, vDefend는 가상 머신 사이, Avi는 앱과 API 앞을 맡습니다.
+  columns: [hyperarmor, vdefend, avi]
+  rows:
+    - [보호하는 층, ESX 호스트, 워크로드와 네트워크, 애플리케이션과 API]
+    - [막는 공격, "ESX 취약점 공격, 훔친 관리자 계정", "서버 사이를 옮겨 다니는 공격", "SQL 삽입 같은 웹 공격, 과도한 요청"]
+    - [막는 방법, "승인한 프로그램만 실행, SSH 2단계 인증", "가상 머신별 방화벽, IDS/IPS, 트래픽 분석", "WAF, 요청 검사, 부하 분산"]
+    - [동작하는 곳, "ESX에 설치한 에이전트", "ESX 안의 분산 방화벽과 게이트웨이", "Service Engine 가상 머신"]
+    - [계산 단위, 확인 필요, "코어(배치 방식별 환산)", Service Unit]
+  sources: [hyperarmor-blog, hyperarmor-docs, defense-blog, vdefend-spd, avi-spd, compare]
+- id: vcf-dr-live-recovery
+  name: VCF Disaster Recovery와 Live Recovery
+  title: VCF Disaster Recovery와 VMware Live Recovery 비교
+  description: VCF와 VVF에 들어 있는 재해 복구와 따로 사는 사이버 복구의 차이입니다.
+  summary: 장비 고장이나 정전에 대비한 온프레미스 복구는 VCF, VVF, VCF Edge에 들어 있습니다. 랜섬웨어를 검사하며 되살리거나 클라우드로 복구하려면 따로 삽니다.
+  columns: [vcf-disaster-recovery, live-recovery, live-recovery-cloud]
+  rows:
+    - [대비하는 일, "정전, 장비 고장, 사이트 장애", "랜섬웨어 감염 뒤 복구", "랜섬웨어와 재해를 클라우드에서 복구"]
+    - [복구하는 곳, 다른 온프레미스 사이트, "온프레미스의 격리된 환경", VMware Cloud on AWS]
+    - [붙일 수 있는 곳, "VCF, VVF, VCF Edge", "VCF, VCF Edge", "VCF, VVF, VCF Edge"]
+    - [계산 단위, 기본 코어에 포함, 코어 수, "가상 머신 수와 저장 용량(TiB)"]
+  sources: [srm-kb, vcf-spd, vvf-spd, vcf-faq, pnr-docs, vlr-spd, vlrc-spd, compare]
+- id: tanzu-platform-tdi
+  name: Tanzu Platform과 Tanzu Data Intelligence
+  title: Tanzu Platform과 Tanzu Data Intelligence 비교
+  description: 앱 플랫폼과 데이터 제품 묶음의 차이입니다.
+  summary: 앱을 올리고 실행하는 곳이 Tanzu Platform이고, 데이터 제품을 플랫폼 없이 따로 설치하는 라이선스가 Tanzu Data Intelligence입니다.
+  columns: [tanzu-platform, tanzu-data-intelligence]
+  rows:
+    - [하는 일, "앱 올리기, 실행, 서비스 연결", "데이터 저장, 분석, 캐시, 메시지 전달"]
+    - [데이터 서비스, "플랫폼 안의 앱에서만 사용", "가상 머신이나 쿠버네티스에 따로 설치"]
+    - [Greenplum과 GemFire, "AI용 데이터 기반으로만", "용도 제한 없음"]
+    - [계산 단위, "유닛(앱이나 서비스 1개에 6유닛)", "유닛(제품마다 코어 환산)"]
+  sources: [tp-spd, tdi-spd, tdi-docs]
+  note: { text: "두 라이선스에 든 것을 그림으로 정리한 글", page: /part1/licenses }
+- id: tanzu-platform-truesource
+  name: Tanzu Platform과 TrueSource
+  title: Tanzu Platform과 TrueSource 비교
+  description: 앱을 실행하는 플랫폼과 오픈소스 기술 지원의 차이입니다.
+  summary: Tanzu Platform은 앱을 실행하는 환경이고, TrueSource는 이미 있는 환경에서 쓰는 오픈소스의 패치와 기술 지원입니다.
+  columns: [tanzu-platform, truesource-spring-enterprise, truesource-trusted-artifacts, truesource-data-services]
+  rows:
+    - [하는 일, "앱 실행 환경 제공", "Spring과 Java 지원", "검증된 라이브러리와 이미지 제공", "데이터 엔진 4종 지원"]
+    - [Tanzu Platform이 필요한가, "제품 자체", 필요 없음, 필요 없음, 필요 없음]
+    - [관리 화면, Tanzu Hub, TrueSource Hub, "없음(저장소로 받음)", Data Services Manager]
+    - [계산 단위, "유닛(앱이나 서비스 1개에 6유닛)", "앱을 실행하는 코어", "앱이나 이미지를 실행하는 코어", "클러스터나 서버의 코어"]
+  sources: [tp-spd, tsse-spd, tsta-spd, tsds-spd]
+  note: { text: "라이선스에 든 것을 그림으로 정리한 글", page: /part1/licenses }
+- id: hub
+  name: Tanzu Hub와 TrueSource Hub
+  title: Tanzu Hub와 TrueSource Hub 비교
+  description: 같은 바탕에서 나온 두 관리 화면의 차이입니다.
+  summary: TrueSource Hub는 Tanzu Hub에서 Spring 앱 관리에 필요한 모듈만 설치하는 버전입니다.
+  columns: [tanzu-hub, truesource-hub]
+  rows:
+    - [Spring 앱 관리, 있음, 있음]
+    - [지표, 있음, 없음]
+    - [로그 관리, 있음, 없음]
+    - [Intelligent Assist, 있음, 없음]
+    - [필요한 자원, "지표 저장용 가상 머신까지 필요", "더 적음"]
+    - [함께 쓰는 라이선스, Tanzu Platform, TrueSource Spring Enterprise]
+  sources: [tshub-docs, hub-docs, tp-docs]
+  note: { text: "두 Hub에 같은 앱을 넣어 비교한 글", page: /part1/existing-app }
+- id: pais-paif
+  name: Private AI Services와 Private AI Foundation with NVIDIA
+  title: VCF Private AI Services와 Private AI Foundation with NVIDIA 비교
+  description: 이름이 비슷한 두 AI 제품의 역할과 라이선스 차이입니다.
+  summary: Private AI Services는 모델을 실행하고 에이전트를 만드는 서비스이고, Private AI Foundation with NVIDIA는 NVIDIA GPU 환경을 만드는 추가 제품입니다.
+  columns: [private-ai-services, private-ai-foundation]
+  rows:
+    - [하는 일, "모델 저장과 실행, 문서 검색, 에이전트", "GPU 가상 머신과 GPU 클러스터 만들기"]
+    - [GPU, "없어도 작은 모델은 실행 가능", NVIDIA GPU 필요]
+    - [사는 방법, "VCF SKU에 들어 있거나 따로 추가", "항상 따로 추가"]
+    - [따로 필요한 것, "벡터 저장용 PostgreSQL", "NVIDIA AI Enterprise(vGPU를 쓸 때)"]
+    - [붙일 수 있는 곳, VCF, VCF]
+  sources: [pais-spd, paif-spd, pais-model, paif-arch, compare]

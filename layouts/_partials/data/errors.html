@@ -1,0 +1,4 @@
+{{- /* 글 머리글의 error_codes를 모두 모읍니다. */ -}}
+{{- $out := slice -}}
+{{- range $p := partialCached "data/posts.html" "all" }}{{ range $p.Params.error_codes }}{{ $out = $out | append (merge . (dict "page" $p)) }}{{ end }}{{ end -}}
+{{- return $out -}}

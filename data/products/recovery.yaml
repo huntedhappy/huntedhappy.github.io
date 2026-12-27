@@ -1,0 +1,122 @@
+# 항목 설명은 data/products/vmware.yaml 맨 위에 있습니다.
+- id: vcf-disaster-recovery
+  name: VCF Disaster Recovery
+  family: vmware
+  icon: refresh
+  weight: 17
+  description: VCF와 VVF 라이선스에 들어 있는 재해 복구 기능입니다. 가상 머신을 다른 사이트로 복제해 되살립니다.
+  overview: >-
+    따로 사는 제품이 아니라 VCF, VVF, VCF Edge에 들어 있는 권한의 이름입니다. 2026년 11월 2일 전까지 따로 팔던 VMware Site Recovery Manager(SRM)가 여기로 들어왔습니다.
+    vSphere Replication과 vSAN 스냅샷, 복제로 다른 vCenter에 가상 머신을 준비해 둡니다.
+    격리된 곳에서 검사한 뒤 되살리는 사이버 복구는 여기에 들어 있지 않습니다.
+  features:
+    - [복제, "vSphere Replication으로 다른 사이트에 복제합니다. 복구 시점 간격(RPO)은 짧게는 1분입니다."]
+    - [스냅샷, "vSAN의 로컬, 원격 스냅샷으로 여러 시점을 남깁니다."]
+    - [VKS 백업, "쿠버네티스 작업을 S3 호환 저장소에 백업합니다."]
+    - [조직별 복제, "VCF Automation의 조직이 자기 가상 머신의 복제를 직접 관리합니다."]
+  architecture:
+    - [보호 사이트, "원래 가상 머신이 있는 vCenter"]
+    - [복제, "vSphere Replication 또는 vSAN 복제"]
+    - [복구 사이트, "되살릴 가상 머신을 준비해 둔 vCenter"]
+  related_products:
+    - [live-recovery, "랜섬웨어 대응까지 하려면 따로 사는 제품입니다."]
+    - [vsan, "스냅샷과 복제를 제공합니다."]
+  license_status: included
+  license_metric: VCF, VVF, VCF Edge 코어에 포함
+  license_text: 2026년 12월판 VCF, VVF, VCF Edge SPD에 모두 재해 복구 항목이 있습니다. 공식 안내(KB 461219)는 2026년 11월 2일부터 SRM을 따로 팔지 않고 VCF와 VVF에 넣었다고 설명합니다. 클라우드를 쓰는 재해 복구와 사이버 복구는 빠집니다.
+  restrictions:
+    - 보호하는 가상 머신이 하나라도 있으면, 그 vCenter가 관리하는 코어를 모두 라이선스로 덮어야 합니다. 꺼진 가상 머신도 셉니다.
+    - 2026년 11월 2일 전에 산 VCF, VVF 구독은 9.1.3(2027년 2~4월 예정)부터 자동으로 쓸 수 있습니다. 그 전에 쓰려면 지원 포털에서 기간이 정해진 SRM 키를 받아야 하고, 이 키는 2027년 5월 2일에 끝납니다.
+    - 구독이 아닌 영구 라이선스는 대상이 아닙니다.
+  spd: vcf-spd
+  documentation: [srm-kb, vvf-spd, vcfe-spd, pnr-docs, vcf-faq, compare]
+  verified_at: 2026-12-27
+  aliases: [VMware Site Recovery Manager, SRM, VMware Live Site Recovery]
+  related_tags: []
+
+- id: live-recovery
+  name: VMware Live Recovery
+  family: vmware
+  icon: support
+  weight: 18
+  description: 랜섬웨어 공격을 받은 뒤 깨끗한 시점을 찾아 되살리는 사이버 복구 제품입니다.
+  overview: >-
+    복구 지점을 격리된 환경에서 켜 보고, 문제가 없는 시점을 골라 되살립니다.
+    VCF 9.1 문서에서는 기능 이름을 Protection and Recovery로 부르고, 파는 제품 이름은 VMware Live Recovery로 씁니다.
+  features:
+    - [격리 검증, "격리된 환경에서 가상 머신을 켜 보고 감염 여부를 확인합니다. CrowdStrike를 연결하려면 그 라이선스는 따로 준비합니다."]
+    - [복구 계획, "켜는 순서와 네트워크를 미리 정해 자동으로 실행합니다."]
+    - [시험, "운영에 영향을 주지 않고 복구를 연습합니다."]
+  architecture:
+    - [보호 사이트, "업무용 가상 머신"]
+    - [변경할 수 없는 스냅샷, "공격자가 지우지 못하는 복구 지점"]
+    - [격리 복구 환경, "검사한 뒤 되살리는 곳"]
+  related_products:
+    - [vcf-disaster-recovery, "VCF와 VVF에 들어 있는 기본 재해 복구입니다."]
+    - [live-recovery-cloud, "복구 장소를 클라우드에 두는 구독입니다."]
+  license_status: separate
+  license_metric: 코어 수(프로세서당 최소 16코어), 구독
+  license_text: VCF와 VCF Edge에만 붙여 쓸 수 있습니다. VVF에는 붙일 수 없습니다.
+  restrictions:
+    - 보호하는 가상 머신이 있는 vCenter의 모든 코어를 라이선스로 덮어야 합니다.
+    - 클라우드 서비스에 설치해 쓸 수 없습니다.
+  spd: vlr-spd
+  documentation: [pnr-docs, pnr-notes, vlr-page, compare]
+  verified_at: 2026-12-27
+  aliases: [Protection and Recovery]
+  related_tags: []
+
+- id: live-recovery-cloud
+  name: VMware Live Recovery Cloud
+  family: vmware
+  icon: cloud-upload
+  weight: 19
+  description: 복구 장소를 VMware Cloud on AWS에 두는 클라우드 서비스입니다.
+  overview: >-
+    두 번째 데이터센터 없이 클라우드에 복제본을 두고, 필요할 때 VMware Cloud on AWS에서 되살립니다.
+    설치형인 VMware Live Recovery와 라이선스 계산 방식이 다릅니다.
+  features:
+    - [클라우드 보관, "복제본을 클라우드에 둡니다."]
+    - [클라우드에서 복구, "VMware Cloud on AWS에서 가상 머신을 켭니다."]
+  architecture:
+    - [보호 사이트, "온프레미스 vSphere"]
+    - [클라우드 저장소, "복제본과 여러 시점의 복구 지점"]
+    - [VMware Cloud on AWS, "복구한 가상 머신을 실행하는 곳"]
+  related_products:
+    - [live-recovery, "복구 장소도 온프레미스에 두는 제품입니다."]
+  license_status: separate
+  license_metric: 보호하는 가상 머신 수와 저장 용량(TiB), 구독
+  license_text: VCF, VVF, VCF Edge에 모두 붙일 수 있습니다. 용량은 리전마다 최소 10TiB입니다.
+  restrictions:
+    - VMware Cloud on AWS 호스트 비용은 별개이며, 복구에는 호스트가 최소 2대 필요합니다.
+  spd: vlrc-spd
+  documentation: [pnr-docs, compare]
+  verified_at: 2026-12-27
+  aliases: [VMware Cloud Disaster Recovery]
+  related_tags: []
+
+- id: advanced-cyber-compliance
+  name: Advanced Cyber Compliance
+  short: ACC
+  family: vmware
+  icon: archive
+  weight: 20
+  description: 규정 준수와 사이버 복구를 묶어 팔던 이전 제품입니다. 지금은 나뉘었습니다.
+  overview: >-
+    공개된 마지막 SPD는 2026년 5월판입니다. 규정 준수는 VMware Compliance and Configuration Management로, 복구는 VMware Live Recovery로 각각 팝니다.
+    이미 산 고객은 구독이 끝날 때까지 쓰고, 그 뒤에 두 제품 가운데 필요한 것을 삽니다.
+  features:
+    - [나뉜 제품, "규정 준수는 CCM, 사이버 복구는 Live Recovery를 보면 됩니다."]
+  architecture: []
+  related_products:
+    - [ccm, "규정 준수 부분을 이어받았습니다."]
+    - [live-recovery, "사이버 복구 부분입니다."]
+  license_status: legacy
+  license_metric: 코어 수(이전 기준)
+  license_text: 새로 살 때 고르는 제품이 아닙니다. 이미 산 고객의 조건은 계약할 때 받은 SPD를 따릅니다.
+  restrictions: []
+  spd: acc-spd
+  documentation: [vcf-faq, ccm-blog]
+  verified_at: 2026-12-27
+  aliases: [ACC]
+  related_tags: []

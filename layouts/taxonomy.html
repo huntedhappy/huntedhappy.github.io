@@ -1,0 +1,5 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+<main id="content" class="wrap"><header class="phead"><h1>태그</h1><p>글에 붙인 태그 {{ len .Data.Terms }}개입니다. 많이 쓴 순서로 놓았습니다.</p></header>
+<ul class="tags all">{{ range .Data.Terms.ByCount }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <small>{{ .Count }}</small></a></li>{{ end }}</ul></main>
+{{ end }}

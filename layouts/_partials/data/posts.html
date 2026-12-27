@@ -1,0 +1,2 @@
+{{- /* 기술 글 전체(최신순). 폴더 이름과 상관없이 제품, 주제처럼 자동으로 만든 곳(notPosts)과 맨 위 폴더의 안내 페이지만 뺍니다. */ -}}
+{{- return (where site.RegularPages "Section" "not in" (site.Params.notPosts | append "")).ByDate.Reverse -}}

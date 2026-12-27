@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+{{- $all := partialCached "data/products.html" "all" }}{{ $cats := hugo.Data.categories }}{{ $one := .Params.category -}}
+{{- if $one }}{{ $cats = where $cats "id" $one }}{{ end -}}
+<main id="content" class="wrap">
+  {{ partial "page-head.html" (dict "page" . "text" .Description) }}
+  {{- range $c := $cats }}
+  <section class="tsec">{{ if not $one }}<h2><a href="{{ printf "topics/%s/" .id | relURL }}">{{ .name }}</a></h2>{{ end }}
+    <ul class="{{ if $one }}tcards{{ else }}gcards{{ end }}">
+    {{- range .groups }}{{ $n := len (partial "group-info.html" (dict "cat" $c.id "group" .)) }}{{ $u := printf "topics/%s/%s/" $c.id .id | relURL }}
+      {{- if $one }}
+      <li><h2><a href="{{ $u }}"><span class="ico">{{ partial "icon.html" .icon }}</span>{{ .name }}</a></h2><p>{{ .description }}</p>
+        <ul class="its">{{ if .items }}{{ range .items }}<li><a href="{{ (index $all (index . 1)).url }}{{ with index . 2 }}#{{ . }}{{ end }}">{{ index . 0 }}</a></li>{{ end }}{{ else }}{{ range .products }}{{ $p := index $all . }}<li><a href="{{ $p.url }}">{{ $p.short | default $p.name }}</a></li>{{ end }}{{ end }}{{ range .concepts }}<li><a href="{{ $u }}">{{ index . 0 }}</a></li>{{ end }}</ul>
+        {{ if $n }}<p class="n"><a href="{{ $u }}#posts">글 {{ $n }}편</a></p>{{ end }}</li>
+      {{- else }}
+      <li><a class="gcard" href="{{ $u }}"><span class="ico">{{ partial "icon.html" .icon }}</span><span class="b"><span class="t">{{ .name }}</span><span class="d">{{ .description }}</span></span><span class="n">{{ if $n }}글 {{ $n }}{{ else }}제품 {{ len .products }}{{ end }}</span></a></li>
+      {{- end }}
+    {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</main>
+{{ end }}

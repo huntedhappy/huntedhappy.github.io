@@ -1,0 +1,133 @@
+# 항목 설명은 data/products/vmware.yaml 맨 위에 있습니다.
+- id: hyperarmor
+  name: VMware HyperArmor
+  family: vmware
+  icon: shield-check
+  weight: 14
+  description: 가상 머신이 아니라 ESX 호스트 자체를 공격에서 보호하는 제품입니다.
+  overview: >-
+    ESX가 뚫리면 그 위의 가상 머신이 모두 위험해집니다. HyperArmor는 ESX에 설치해 허용한 프로그램만 실행하게 하고,
+    패치가 나오기 전에도 알려진 취약점 공격을 막습니다. 가상 머신 안에는 아무것도 설치하지 않습니다.
+  features:
+    - [가상 패치, "정식 패치를 적용하기 전까지 취약점을 노린 실행과 파일 쓰기를 막습니다."]
+    - [실행 제한, "승인하지 않은 실행 파일을 막고 일부 명령을 제한합니다."]
+    - [SSH 2단계 인증, "ESX에 SSH로 들어올 때 일회용 번호를 요구합니다."]
+    - [감시와 경보, "정책 위반과 의심스러운 행동을 콘솔에 모읍니다."]
+  architecture:
+    - [Management Console, "vCenter나 ESX에 OVA로 설치하는 관리 화면"]
+    - [정책과 그룹, "호스트를 묶어 허용, 차단, 감사 규칙을 배포"]
+    - [HyperArmor Agent, "vLCM으로 ESX에 설치하는 VIB"]
+  related_products:
+    - [vdefend, "가상 머신 사이의 트래픽을 보호합니다. 보호하는 층이 다릅니다."]
+    - [ccm, "가상 머신 안의 운영체제 설정을 지킵니다."]
+    - [vsphere, "보호 대상인 ESX입니다."]
+  license_status: separate
+  license_metric: 확인 필요
+  license_text: 공식 비교표에서 VCF, VVF, VCF Edge의 별도 구매 항목으로 확인했습니다. 독립된 SPD는 공개된 곳에서 찾지 못해 계산 단위와 사용 조건은 확인하지 못했습니다.
+  license_check: 라이선스 계산 단위와 사용 제한(SPD 미확보)
+  restrictions:
+    - ESX와 vCenter 8.0 Update 3부터 9.1.x까지 지원합니다.
+    - 1.0에서는 호스트를 FQDN으로 등록할 수 없습니다.
+  spd: ""
+  documentation: [hyperarmor-docs, hyperarmor-pdf, hyperarmor-blog, compare]
+  verified_at: 2026-12-27
+  aliases: []
+  related_tags: []
+
+- id: vdefend
+  name: VMware vDefend
+  family: vmware
+  icon: lock-closed
+  weight: 15
+  description: 가상 머신과 컨테이너 사이의 트래픽을 검사하고 막는 방화벽과 위협 방지 제품입니다.
+  overview: >-
+    공격자가 한 서버에서 옆 서버로 옮겨 가는 것을 막는 데 초점을 둡니다.
+    가상 머신마다 방화벽을 두는 방식이라 같은 네트워크 안의 통신도 검사합니다.
+  features:
+    - [마이크로세그멘테이션, "가상 머신 단위로 허용할 통신만 엽니다."]
+    - [위협 방지, "IDS/IPS, 샌드박스, 트래픽 분석으로 공격을 찾고 막습니다."]
+    - [여러 환경, "가상 머신, 컨테이너, 물리 서버, 가상 데스크톱에 적용합니다."]
+  sections:
+    - id: distributed-firewall
+      name: Distributed Firewall
+      text: ESX마다 들어가 가상 머신의 네트워크 카드 앞에서 검사합니다. 방화벽 장비로 트래픽을 돌리지 않습니다. 1코어를 보호하는 데 vDefend 1코어가 필요합니다.
+      sources: [vdefend-editions, vdefend-spd]
+    - id: gateway-firewall
+      name: Gateway Firewall
+      text: 구역 경계나 외부망 앞에서 검사합니다. 가상 머신이나 물리 서버로 설치합니다. 게이트웨이 1코어(1 vCPU)에 vDefend 3코어가 필요합니다. VVF에서는 쓸 수 없습니다.
+      sources: [vdefend-editions, vdefend-spd]
+    - id: atp
+      name: Advanced Threat Prevention
+      text: IDS/IPS, 네트워크 샌드박스, 트래픽 분석을 묶고 NDR로 연관 관계를 찾는 기능입니다. 지금 파는 VMware vDefend에는 들어 있습니다. 예전 vDefend Firewall만 산 경우에 추가하는 Add-on도 따로 있습니다.
+      sources: [vdefend-editions, vdefend-spd]
+    - id: ids-ips
+      name: IDS / IPS
+      text: 알려진 공격 형태와 비교해 탐지하거나 막습니다. ESX마다 나눠 처리합니다.
+      sources: [vdefend-editions]
+    - id: ndr
+      name: Network Detection and Response
+      text: 여러 탐지 결과를 모아 하나의 공격 흐름으로 묶어 보여 줍니다. 센서를 따로 두면 1코어에 vDefend 6코어가 필요합니다.
+      sources: [vdefend-editions, vdefend-spd]
+  architecture:
+    - [정책, "NSX Manager에서 그룹과 규칙을 정함"]
+    - [Distributed Firewall, "가상 머신마다 바로 앞에서 검사"]
+    - [Gateway Firewall, "구역 경계에서 검사"]
+    - [분석, "IDS/IPS, 샌드박스, 트래픽 분석 결과를 NDR로 묶음"]
+  related_products:
+    - [nsx, "네트워크는 NSX, 방화벽은 vDefend가 맡습니다."]
+    - [avi, "앱으로 들어오는 웹 요청은 Avi의 WAF가 맡습니다."]
+    - [hyperarmor, "ESX 호스트 자체는 HyperArmor가 맡습니다."]
+  license_status: separate
+  license_metric: 코어 수(배치 방식마다 환산), 구독
+  license_text: 지금 파는 것은 VMware vDefend와 Advanced Threat Prevention Add-on 두 가지입니다. vDefend Firewall 단독판과 vDefend Firewall with ATP라는 이름은 더 팔지 않습니다.
+  restrictions:
+    - VVF에서는 오버레이 네트워크, 멀티테넌시와 VPC 보안, VCF Automation 연동, Gateway Firewall을 쓸 수 없습니다.
+    - 물리 서버 에이전트는 4코어에 vDefend 1코어로 셉니다.
+    - 한 호스트에서 여러 방식을 함께 쓰면 방식마다 따로 셉니다.
+    - 사용 보고서를 180일마다 내야 합니다.
+  spd: vdefend-spd
+  documentation: [vdefend-editions, defense-blog, compare]
+  verified_at: 2026-12-27
+  aliases: [NSX Firewall, NSX Security]
+  related_tags: []
+
+- id: ccm
+  name: VMware Compliance and Configuration Management
+  short: Compliance and Configuration Management
+  family: vmware
+  icon: clipboard-check
+  weight: 16
+  description: 가상 머신 안의 운영체제와 미들웨어 설정을 기준에 맞게 지키고, 어긋나면 바로 되돌리는 제품입니다.
+  overview: >-
+    VMware Salt를 바탕으로 합니다. 서버에 가벼운 에이전트를 두고 보안 기준과 다른 점을 찾아 고칩니다.
+    공식 제품 소개에서는 Salt Security Automation이라는 이름도 함께 쓰며, 이 목록에서는 한 제품으로 다룹니다.
+  features:
+    - [기준 검사, "CIS 같은 보안 기준과 비교해 통과하지 못한 서버를 보여 줍니다."]
+    - [바로 고치기, "설정이 바뀐 순간을 감지해 정해 둔 상태로 되돌립니다."]
+    - [취약점 조치, "다른 도구의 검사 결과를 받아 여러 서버에 패치를 배포합니다."]
+  sections:
+    - id: salt-security-automation
+      name: Salt Security Automation
+      text: 제품 소개와 보안 블로그에서 쓰는 이름입니다. 제품 페이지가 Compliance and Configuration Management 발표문을 함께 안내합니다. 두 이름의 관계를 직접 설명한 공식 문서는 찾지 못했습니다.
+      sources: [salt-page, salt-blog, ccm-blog]
+      license_status: check
+  architecture:
+    - [Salt Server, "화면, API, 권한, 보고서"]
+    - [Salt Master, "정책을 갖고 명령을 내리는 제어부"]
+    - [Salt Minion, "Linux, Windows, macOS에 설치하는 에이전트"]
+  related_products:
+    - [advanced-cyber-compliance, "예전에는 이 묶음 안에 있었습니다."]
+    - [hyperarmor, "ESX 호스트를 지킵니다. CCM은 그 위의 운영체제를 지킵니다."]
+    - [vcf-operations, "VCF 구성요소 자체의 규정 준수는 VCF Operations가 봅니다."]
+  license_status: separate
+  license_metric: 코어 수(프로세서당 최소 16코어), 구독
+  license_text: VCF에만 붙여 쓸 수 있습니다. 단독으로는 팔지 않습니다.
+  license_check: Salt Security Automation과 같은 제품인지, VCF Edge에서도 살 수 있는지(비교표와 SPD가 다름)
+  restrictions:
+    - 기능을 쓰는 vCenter가 관리하는 코어를 모두 라이선스로 덮어야 합니다.
+    - 비교표는 VCF Edge에도 표시하지만 SPD는 VCF만 적고 있습니다.
+  spd: ccm-spd
+  documentation: [ccm-blog, salt-page, vcf-faq, vcf-advanced, compare]
+  verified_at: 2026-12-27
+  aliases: [Salt Security Automation, VMware Salt, SaltStack]
+  related_tags: []

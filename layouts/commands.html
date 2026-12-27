@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+<main id="content" class="wrap" data-filter>
+  {{ partial "page-head.html" (dict "page" . "text" .Description) }}
+  <div class="fbar"><input type="search" data-q placeholder="명령어나 하는 일" aria-label="명령어 찾기">
+    {{- range $i, $g := (slice (dict "id" "" "name" "전체")) | append hugo.Data.commands }}<button type="button" data-f="{{ .id }}" aria-pressed="{{ eq .id "" }}">{{ .name }}</button>{{ end }}</div>
+  <p class="fnone" role="status" hidden>맞는 명령어가 없습니다.</p>
+  {{- range $g := hugo.Data.commands }}
+  <section class="cmds" data-group aria-labelledby="{{ .id }}"><h2 id="{{ .id }}">{{ .name }}</h2>
+    <ul>{{ range .items }}{{ $p := site.GetPage .post }}<li data-k="{{ $g.id }}" data-t="{{ lower (printf "%s %s %s" .cmd .what $p.LinkTitle) }}"><p><b>{{ .what }}</b><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></p><div class="cmd"><code>{{ .cmd }}</code><button type="button" data-copy="{{ .cmd }}" aria-label="{{ .what }} 명령 복사">복사</button></div>{{ with .note }}<p class="cn">{{ . }}</p>{{ end }}</li>{{ end }}</ul>
+  </section>
+  {{- end }}
+</main>
+{{ end }}

@@ -1,0 +1,13 @@
+# 차례대로 읽는 글 묶음입니다. 글의 머리글에 series: <id>와 series_order: <숫자>를 적으면 들어갑니다.
+- id: tanzu-truesource
+  name: Tanzu와 TrueSource로 취약점 줄이기
+  icon: shield-check
+  description: 라이선스 구성을 확인하고, 앱의 취약점을 찾아 Spring Boot를 올리기까지의 기록입니다.
+- id: tap
+  name: Tanzu Application Platform 구축
+  icon: collection
+  description: 쿠버네티스와 OpenShift에 TAP를 설치하고 공급망, Jenkins, VS Code, TechDocs를 붙입니다.
+- id: tkg
+  name: Tanzu Kubernetes Grid 구성
+  icon: cube-transparent
+  description: 제품 구조를 이해하고 노드 이미지, IP 할당, 로드 밸런서, 로그인을 차례로 구성합니다.

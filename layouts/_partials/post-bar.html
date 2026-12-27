@@ -1,0 +1,6 @@
+{{- /* 글 목록 위의 정렬과 유형 고르기. 고른 값은 주소에 남습니다(?sort=updated&type=guide). */ -}}
+<div class="pbar">
+  <div class="seg" role="group" aria-label="정렬"><button type="button" data-sort="" aria-pressed="true">최근 작성</button><button type="button" data-sort="updated" aria-pressed="false">최근 수정</button></div>
+  <label>유형 <select data-type><option value="">전체 {{ len . }}</option>
+  {{- $posts := . }}{{ range hugo.Data.article_types }}{{ $n := len (where $posts "Params.article_type" .id) }}{{ if $n }}<option value="{{ .id }}">{{ .name }} {{ $n }}</option>{{ end }}{{ end }}</select></label>
+</div>

@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+{{- $posts := partialCached "data/posts.html" "all" -}}
+{{- $of := newScratch -}}
+{{- range $c := hugo.Data.categories }}{{ range .groups }}{{ range partial "group-info.html" (dict "cat" $c.id "group" .) }}{{ $of.SetInMap .RelPermalink $c.id true }}{{ end }}{{ end }}{{ end -}}
+<main id="content" class="wrap" data-posts>
+  {{ partial "page-head.html" (dict "page" . "text" .Description) }}
+  <div class="fbar" role="group" aria-label="주제로 거르기">
+    <button type="button" data-f="" aria-pressed="true">전체 <small>{{ len $posts }}</small></button>
+    {{- range $c := hugo.Data.categories }}{{ $n := 0 }}{{ range $posts }}{{ if index ($of.Get .RelPermalink | default dict) $c.id }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ if $n }}
+    <button type="button" data-f="{{ .id }}" aria-pressed="false">{{ .name }} <small>{{ $n }}</small></button>{{ end }}{{ end }}
+  </div>
+  {{ partial "post-bar.html" $posts }}
+  <p class="fnone" role="status" hidden>맞는 글이 없습니다.</p>
+  <div data-years>
+  {{- range $posts.GroupByDate "2006" }}
+  <section class="year"><h2>{{ if eq .Key "0001" }}날짜 없음{{ else }}{{ .Key }}{{ end }}</h2>
+    <ul class="prows">{{ range .Pages }}<li {{ partial "post-attrs.html" . }} data-k="{{ range $k, $_ := ($of.Get .RelPermalink | default dict) }}{{ $k }} {{ end }}">{{ partial "post-row.html" . }}</li>{{ end }}</ul>
+  </section>
+  {{- end }}
+  </div>
+</main>
+{{ end }}

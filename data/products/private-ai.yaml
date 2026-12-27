@@ -1,0 +1,126 @@
+# 항목 설명은 data/products/vmware.yaml 맨 위에 있습니다.
+- id: private-ai-services
+  name: VCF Private AI Services
+  family: vmware
+  icon: sparkles
+  weight: 21
+  description: VCF 안에서 AI 모델을 올리고 문서 검색과 에이전트를 붙이는 서비스입니다.
+  overview: >-
+    모델 저장, 실행, 문서 색인, 에이전트 네 가지로 이루어집니다. Supervisor Service로 설치하고,
+    쿠버네티스를 몰라도 화면이나 API로 모델을 올릴 수 있습니다. 언어 모델용이며 영상 인식이나 음성 모델은 실행하지 않습니다.
+  features:
+    - [OpenAI 호환 API, "올린 모델을 OpenAI와 같은 형식의 API로 부릅니다."]
+    - [데이터 연결, "Google Drive, Confluence, SharePoint, S3의 문서를 색인합니다."]
+    - [CPU만으로 실행, "GPU 없이 작은 모델을 실행할 수도 있습니다."]
+  sections:
+    - id: model-store
+      name: Model Store
+      text: 검증한 모델을 보관하는 저장소입니다. 문서에 따라 Model Gallery라고도 하며, Harbor를 저장소로 씁니다.
+      sources: [pais-model]
+    - id: model-runtime
+      name: Model Runtime
+      text: 저장한 모델을 불러와 실행하고 API로 내보냅니다. 실행 엔진으로 vLLM, llama.cpp, Infinity를 씁니다.
+      sources: [pais-model]
+    - id: data-indexing
+      name: Data Indexing and Retrieval
+      text: 문서를 조각으로 나눠 벡터로 바꾸고, 질문과 가까운 조각을 찾습니다. 벡터는 pgvector를 켠 PostgreSQL에 저장합니다.
+      sources: [pais-model]
+    - id: agent-builder
+      name: Agent Builder
+      text: 모델, 지침, 검색할 문서를 묶어 에이전트를 만듭니다. MCP로 외부 도구를 연결합니다.
+      sources: [pais-model, compare]
+  architecture:
+    - [에이전트, "Agent Builder가 모델과 문서 검색을 묶음"]
+    - [모델과 검색, "Model Runtime과 Data Indexing and Retrieval"]
+    - [저장, "Harbor의 모델, PostgreSQL의 벡터"]
+    - [실행 환경, "Supervisor, VKS, GPU가 있는 ESX"]
+  related_products:
+    - [private-ai-foundation, "NVIDIA 소프트웨어와 함께 쓰는 별도 추가 제품입니다."]
+    - [data-services-manager, "벡터를 넣을 PostgreSQL을 만듭니다. 이 용도로만 쓸 수 있습니다."]
+    - [agentminder, "에이전트의 권한을 관리하는 별도 제품입니다."]
+  license_status: sku
+  license_metric: 코어 수(프로세서당 최소 16코어), 구독
+  license_text: 주문서에 적힌 VCF SKU가 이 서비스를 포함할 때만 들어 있습니다. 포함하지 않는 SKU라면 VCF에 추가로 삽니다.
+  license_check: VCF Edge에서 쓸 수 있는지(비교표에는 있지만 SPD는 VCF만 적음)
+  restrictions:
+    - VCF에만 붙여 쓸 수 있습니다. 클라우드 서비스에는 설치할 수 없습니다.
+    - 함께 주는 Data Services Manager는 PostgreSQL을 만들고 관리하는 데만 쓸 수 있습니다.
+    - 설치한 vCenter가 관리하는 코어를 모두 라이선스로 덮어야 합니다.
+  spd: pais-spd
+  documentation: [pais-model, pais-notes, vcf-spd, compare]
+  verified_at: 2026-12-27
+  aliases: [PAIS]
+  related_tags: []
+
+- id: private-ai-foundation
+  name: VMware Private AI Foundation with NVIDIA
+  short: Private AI Foundation with NVIDIA
+  family: vmware
+  icon: chip
+  weight: 22
+  description: VCF에서 NVIDIA GPU와 NVIDIA AI 소프트웨어를 쓰게 하는 추가 제품입니다.
+  overview: >-
+    GPU를 나눠 쓰는 가상 머신과 쿠버네티스 클러스터를 VCF에서 신청해 만듭니다.
+    NVIDIA AI Enterprise 라이선스는 NVIDIA에서 따로 삽니다.
+  features:
+    - [GPU 클러스터, "GPU가 달린 VKS 클러스터를 카탈로그에서 만듭니다."]
+    - [딥러닝 가상 머신, "프레임워크와 드라이버를 넣어 둔 가상 머신 이미지를 씁니다."]
+    - [설정 마법사, "AI용 카탈로그를 VCF Automation에 자동으로 만듭니다."]
+  sections:
+    - id: gpu-vgpu
+      name: GPU / vGPU
+      text: vGPU는 GPU 한 장을 여러 가상 머신이 나눠 쓰고 vMotion도 됩니다. 직접 연결은 GPU를 가상 머신 하나에 통째로 줍니다. vGPU를 쓰려면 ESX에 NVIDIA 드라이버와 NVIDIA AI Enterprise 라이선스가 필요합니다.
+      sources: [paif-compute, paif-arch]
+  architecture:
+    - [신청, "VCF Automation의 AI 카탈로그 또는 kubectl"]
+    - [실행, "딥러닝 가상 머신, GPU가 달린 VKS 클러스터"]
+    - [GPU 관리, "NVIDIA GPU Operator와 vGPU 드라이버"]
+    - [하드웨어, "NVIDIA GPU가 있는 ESX"]
+  related_products:
+    - [private-ai-services, "모델 실행과 에이전트를 맡는 서비스입니다. 라이선스가 다릅니다."]
+    - [vks, "GPU 작업이 실행되는 쿠버네티스입니다."]
+  license_status: separate
+  license_metric: 코어 수(프로세서당 최소 16코어), 구독
+  license_text: VCF에만 붙여 쓸 수 있습니다. 공개된 SPD는 2025년 11월판이 가장 최근 것입니다.
+  restrictions:
+    - NVIDIA AI Enterprise 라이선스는 들어 있지 않습니다.
+    - 설치한 vCenter의 모든 코어를 라이선스로 덮어야 합니다.
+    - 클라우드 서비스에 설치해 쓸 수 없습니다.
+  spd: paif-spd
+  documentation: [paif-arch, paif-compute, compare]
+  verified_at: 2026-12-27
+  aliases: [PAIF, PAIF-N]
+  related_tags: []
+
+- id: data-services-manager
+  name: VMware Data Services Manager
+  short: Data Services Manager
+  family: vmware
+  icon: database
+  weight: 23
+  description: vSphere에서 PostgreSQL과 MySQL을 만들고 백업, 패치를 자동으로 하는 관리 도구입니다.
+  overview: >-
+    관리자는 데이터베이스를 한곳에서 보고, 사용자는 직접 신청해 씁니다.
+    9.1.1부터는 VCF Automation에서도 관리할 수 있습니다. 여러 제품에 함께 들어 있고 제품마다 허용하는 범위가 다릅니다.
+  features:
+    - [데이터베이스 만들기, "PostgreSQL과 MySQL을 신청받아 만듭니다."]
+    - [운영 자동화, "백업, 보안 패치, 버전 업데이트를 자동으로 합니다."]
+  architecture:
+    - [화면과 API, "관리자와 사용자"]
+    - [Data Services Manager, "만들기, 백업, 패치"]
+    - [vSphere, "데이터베이스 가상 머신"]
+  related_products:
+    - [private-ai-services, "벡터 저장용 PostgreSQL에만 쓸 수 있게 들어 있습니다."]
+    - [truesource-data-services, "이 라이선스에 들어 있습니다."]
+    - [tanzu-data-intelligence, "이 라이선스에도 들어 있습니다."]
+  license_status: separate
+  license_metric: 코어 수(프로세서당 최소 16코어), 구독
+  license_text: VCF에는 들어 있지 않습니다. 2026년 11월 4일부터 TrueSource Data Services에 포함해 팔고, Tanzu Data Intelligence에도 들어 있습니다. Private AI 제품에 들어 있는 것은 PostgreSQL 용도로 한정됩니다.
+  restrictions:
+    - 단독 SPD 기준으로 관리하는 데이터베이스 제품의 라이선스와 지원은 들어 있지 않습니다.
+    - VCF Installer로는 설치되지 않아 따로 설치합니다.
+  spd: dsm-spd
+  documentation: [dsm-docs, vcf-faq, tsds-spd, tdi-spd, pais-spd]
+  verified_at: 2026-12-27
+  aliases: [DSM]
+  related_tags: []

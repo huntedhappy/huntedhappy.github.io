@@ -1,0 +1,2 @@
+{{- $m := partialCached "data/post-meta.html" . .RelPermalink -}}
+{{- return (printf "data-date=%q data-mod=%q data-type=%q" $m.date ($m.mod | default $m.date) ($m.type.id | default "") | safeHTMLAttr) -}}

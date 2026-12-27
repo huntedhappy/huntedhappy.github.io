@@ -1,0 +1,22 @@
+{{- /*
+  그림 하나를 냅니다. 원본 파일은 고치지 않습니다.
+  src, alt, class, zoom(눌러서 확대), eager(바로 읽기), widths(만들 너비), sizes, attrs
+  화면에는 너비별 WebP를 보내고, src와 확대할 때는 원본을 씁니다. 원본이 더 작으면 원본을 그대로 씁니다.
+*/ -}}
+{{- $src := .src }}{{ $local := hasPrefix $src "/images/" }}{{ $url := cond (hasPrefix $src "/") (relURL $src) $src -}}
+{{- $r := false }}{{ if $local }}{{ $r = resources.Get (strings.TrimPrefix "/" $src) }}{{ if not $r }}{{ errorf "그림이 없습니다: static%s" $src }}{{ end }}{{ end -}}
+{{- /* 이름은 png인데 내용이 jpg인 그림이 있습니다. 너비를 못 읽으면 jpg로 다시 읽습니다. */ -}}
+{{- if and $r (eq $r.MediaType.SubType "png") (eq $r.Width 0) }}{{ $r = resources.FromString (printf "images/_jpg%s.jpg" (strings.TrimPrefix "/images" $src)) $r.Content }}{{ end -}}
+{{- $set := slice }}{{ $w := 0 }}{{ $h := 0 -}}
+{{- if and $r (ne $r.MediaType.SubType "svg") (ne $r.MediaType.SubType "gif") -}}
+  {{- $w = $r.Width }}{{ $h = $r.Height }}{{ if not $w }}{{ errorf "그림의 크기를 읽지 못했습니다: static%s" $src }}{{ end -}}
+  {{- range .widths | default (slice 480 800 1200) }}{{ if lt . (mul 0.9 $w) }}{{ $x := $r.Resize (printf "%dx webp q85 text" .) }}{{ $set = $set | append (printf "%s %dw" $x.RelPermalink .) }}{{ end }}{{ end -}}
+  {{- if not .cap }}{{ $full := $r.Resize (printf "%dx webp q88 text" $w) }}{{ if lt (len $full.Content) (len $r.Content) }}{{ $set = $set | append (printf "%s %dw" $full.RelPermalink $w) }}{{ else }}{{ $set = $set | append (printf "%s %dw" $url $w) }}{{ end }}{{ end -}}
+{{- end -}}
+<img src="{{ $url | safeURL }}"
+{{- with $set }} srcset="{{ delimit . ", " | safeHTMLAttr }}" sizes="{{ $.sizes | default (printf "min(%dpx, 100vw, 64rem)" $w) | safeHTMLAttr }}"{{ end }}
+{{- if $w }} width="{{ $w }}" height="{{ $h }}"{{ end }} alt="{{ .alt }}"
+{{- with .class }} class="{{ . }}"{{ end }}{{ with .attrs }} {{ . | safeHTMLAttr }}{{ end }}
+{{- if .zoom }} data-zoomable data-zoom-src="{{ $url | safeURL }}"{{ end }}
+{{- if not .eager }} loading="lazy"{{ end }} decoding="async">
+{{- /**/ -}}
