@@ -44,7 +44,7 @@
   kind: scope
   title: NSX 기본 로드 밸런서를 쓸 수 있는 기한 안내
   products: [nsx, avi]
-  text: VCF 9.0부터 NSX 로드 밸런서는 VCF 구성요소와 Supervisor의 L4 부하 분산에만 쓸 수 있습니다. 일반 앱에 쓰던 고객은 코어 100개마다 Avi Service Unit 1개를 확보하면 2027년 5월 30일까지 계속 쓸 수 있습니다.
+  text: VCF 9.0부터 NSX 로드 밸런서는 VCF 구성요소와 Supervisor의 L4 부하 분산에만 쓸 수 있습니다. 일반 앱에 쓰던 고객은 NSX 로드 밸런서를 켠 NSX에 속한 VCF 코어 100개마다 Avi Service Unit 1개를 확보하면 2027년 5월 30일까지 계속 쓸 수 있습니다.
   sources: [nsx-lb-move, nsx-lb]
 - date: "2026-11-02"
   kind: scope

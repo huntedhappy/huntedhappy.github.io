@@ -61,7 +61,7 @@
   restrictions:
     - "VCF에만 붙여 쓸 수 있습니다. 클라우드 서비스에는 설치할 수 없습니다."
     - "함께 주는 Data Services Manager는 PostgreSQL을 만들고 관리하는 데만 쓸 수 있습니다."
-    - "설치한 vCenter가 관리하는 코어를 모두 라이선스로 덮어야 합니다. BIOS에서 끈 코어도 셉니다."
+    - "설치한 vCenter가 관리하는 서버 가운데 GPU가 있는 서버의 코어를 모두 라이선스로 덮어야 합니다. BIOS에서 끈 코어도 셉니다."
     - "3.1은 VCF 9.1.x에서 쓰고, PostgreSQL 16.8과 pgvector 0.8.0을 지원합니다."
   spd: pais-spd
   documentation: [pais-what, pais-model, pais-notes, vcf-spd, compare]
@@ -117,7 +117,7 @@
   license_text: "VCF에만 붙여 쓸 수 있습니다. SPD는 코어를 GPU가 있는 서버의 물리 코어로 정의하고, 프로세서 하나가 16코어보다 적어도 16코어로 셉니다. 공개된 SPD는 2025년 11월판이 가장 최근 것입니다."
   restrictions:
     - "NVIDIA AI Enterprise 라이선스는 들어 있지 않습니다. vGPU를 쓸 때 필요합니다."
-    - "설치한 vCenter의 모든 코어를 라이선스로 덮어야 합니다. BIOS에서 끈 코어도 셉니다."
+    - "설치한 vCenter에 있는 서버 가운데 GPU가 있는 서버의 코어를 모두 라이선스로 덮어야 합니다. BIOS에서 끈 코어도 셉니다."
     - "클라우드 서비스에 설치해 쓸 수 없습니다."
     - "GPU는 Broadcom 호환성 목록에 있는 것만 지원합니다."
     - "vSphere Client의 설정 마법사를 쓰려면 첫 클러스터에 GPU가 있는 ESX가 3대 이상 있어야 합니다."

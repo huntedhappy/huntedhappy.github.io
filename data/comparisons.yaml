@@ -85,7 +85,7 @@
     - [하는 일, "앱 올리기, 실행, 서비스 연결", "데이터 저장, 분석, 캐시, 메시지 전달"]
     - [데이터 서비스, "플랫폼 안의 앱에서만 사용", "가상 머신이나 쿠버네티스에 따로 설치"]
     - [Greenplum과 GemFire, "AI용 데이터 기반으로만", "용도 제한 없음"]
-    - [계산 단위, "유닛(앱이나 서비스 1개에 6유닛)", "유닛(제품마다 코어 환산)"]
+    - [계산 단위, "유닛(앱 인스턴스나 서비스 인스턴스 1개에 6유닛)", "유닛(제품마다 코어 환산)"]
   sources: [tp-spd, tdi-spd, tdi-docs]
   note: { text: "두 라이선스에 든 것을 그림으로 정리한 글", page: /part1/licenses }
 - id: tanzu-platform-truesource
@@ -98,7 +98,7 @@
     - [하는 일, "앱 실행 환경 제공", "Spring과 Java 지원", "검증된 라이브러리와 이미지 제공", "데이터 엔진 4종 지원"]
     - [Tanzu Platform이 필요한가, "제품 자체", 필요 없음, 필요 없음, 필요 없음]
     - [관리 화면, Tanzu Hub, TrueSource Hub, "없음(저장소로 받음)", Data Services Manager]
-    - [계산 단위, "유닛(앱이나 서비스 1개에 6유닛)", "앱을 실행하는 코어", "앱이나 이미지를 실행하는 코어", "클러스터나 서버의 코어"]
+    - [계산 단위, "유닛(앱 인스턴스나 서비스 인스턴스 1개에 6유닛)", "Spring 앱이나 Tanzu Build Service 이미지를 실행하는 코어", "앱이나 이미지를 실행하는 코어", "클러스터나 서버의 코어"]
   sources: [tp-spd, tsse-spd, tsta-spd, tsds-spd]
   note: { text: "라이선스에 든 것을 그림으로 정리한 글", page: /part1/licenses }
 - id: hub
