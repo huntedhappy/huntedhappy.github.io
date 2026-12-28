@@ -108,11 +108,8 @@ html:not(.dark) .content pre :is(.c,.c1,.ch,.cm,.cs,.cp){color:#57616b}
 /* VMware: 라이선스 네 가지와 추가 SKU */
 .mcards{display:grid;gap:.75rem;grid-template-columns:minmax(0,1fr)}@media(min-width:700px){.mcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mcards .gcard{flex-wrap:wrap;align-items:flex-start;align-content:flex-start;row-gap:.6rem;padding:1rem 1.1rem}.mcards .t{font-size:1.08rem}.mcards .in{flex:0 0 100%;font-size:.925rem;line-height:1.55}@media(min-width:1240px){.mcards .in{padding-left:3.3rem}}
-.addon{margin-top:.75rem;padding:1rem 1.1rem .6rem;border:1.5px dashed var(--mut);border-radius:.6rem}.addon-h{display:flex;gap:.8rem;align-items:flex-start}.addon h4{font-size:1.08rem;font-weight:600;line-height:1.4}.addon h4 a:hover{color:var(--acc)}.addon-h p{color:var(--mut);font-size:.9rem;line-height:1.5}
-.addon dl{margin-top:.75rem}.addon dl>div{display:grid;grid-template-columns:minmax(0,1fr);padding:.35rem 0;border-top:1px solid var(--rule)}.addon dt{padding-top:.35rem;color:var(--mut);font-size:.9rem}.addon dd{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin:0}.addon dd a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;line-height:1.35}.addon dd a:hover{color:var(--acc);text-decoration:underline;text-underline-offset:.2em}
-@media(min-width:700px){.addon dl>div{grid-template-columns:11rem minmax(0,1fr)}.addon dt{display:flex;align-items:center;padding:0}}
-@media(min-width:1240px){.addon dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25rem;padding-top:.6rem;border-top:1px solid var(--rule)}.addon dl>div{display:block;padding:0;border:0}.addon dd{display:block;margin-top:.15rem}.addon dd a{display:flex;min-height:36px;padding:.2rem 0}}
-.mcards .in small{display:block;margin-top:.25rem;color:var(--mut);font-size:.875rem}.addon dd small{color:var(--mut);font-size:.8125rem;font-weight:400;white-space:nowrap}
+.mcards.addon{margin-top:.75rem;grid-template-columns:minmax(0,1fr)}.addon .gcard{border:1.5px dashed var(--mut)}.pcard .f{color:var(--mut);font-size:.875rem}.cat>.lead{margin-top:.25rem}
+.mcards .in small{display:block;margin-top:.25rem;color:var(--mut);font-size:.875rem}
 .nf-s{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;margin-top:1.25rem;padding:0 1.25rem;border-radius:.5rem;background:var(--navy);color:#fff;font-weight:600;cursor:pointer}.dark .nf-s{color:#0e1720}.nf-s svg{width:1.2rem;height:1.2rem}.nf .gcards{margin-top:1.75rem}
 /* 글 목록 */
 .vcards{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr);margin-top:.75rem!important}@media(min-width:600px){.vcards{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}}

@@ -1,7 +1,7 @@
 {{- /* 첫 화면 라이선스 카드에 적는 제품 이름. 기본 라이선스는 data/entitlements.yaml에서 실제로 들어 있는 것만, 나머지는 제품 목록에서 가져옵니다. */ -}}
 {{- $id := .id }}{{ $all := partialCached "data/products.html" "all" }}{{ $in := slice }}{{ $some := slice }}{{ $old := slice -}}
 {{- if where hugo.Data.entitlements.bases "id" $id -}}
-  {{- range hugo.Data.entitlements.core }}{{ $c := index (index . $id) 0 }}{{ if eq $c "included" }}{{ $in = $in | append .name }}{{ else if in (slice "limited" "sku") $c }}{{ $some = $some | append .name }}{{ end }}{{ end -}}
+  {{- range hugo.Data.entitlements.core }}{{ $c := index (index . $id) 0 }}{{ if eq $c "included" }}{{ $in = $in | append (cond (.card | default false) (printf "%s(%s)" .name (index (index . $id) 1)) .name) }}{{ else if in (slice "limited" "sku") $c }}{{ $some = $some | append .name }}{{ end }}{{ end -}}
 {{- else -}}
   {{- range complement (slice $id) .products }}{{ $p := index $all . }}{{ $n := replaceRE "^(VMware|TrueSource) " "" ($p.short | default $p.name) }}{{ if eq $p.license_status "legacy" }}{{ $old = $old | append $n }}{{ else }}{{ $in = $in | append $n }}{{ end }}{{ end -}}
 {{- end -}}

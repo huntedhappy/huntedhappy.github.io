@@ -7,7 +7,7 @@
   {{ partial "page-head.html" (dict "page" . "text" .Description) }}
   {{ with $g.items }}<nav class="jump" aria-label="세부 항목">{{ range . }}<a href="{{ (index $all (index . 1)).url }}{{ with index . 2 }}#{{ . }}{{ end }}">{{ index . 0 }}</a>{{ end }}</nav>{{ end }}
   {{ with $g.sets }}<section><h2 id="products">제품</h2>
-  {{- range . }}<div class="cat"><h3>{{ .name }}</h3>
+  {{- range . }}<div class="cat"><h3>{{ .name }}</h3>{{ with .text }}<p class="lead">{{ . }}</p>{{ end }}
     <ul class="pcards">{{ range .products }}<li>{{ partial "product-card.html" (index $all .) }}</li>{{ end }}</ul>
     {{ with .items }}<ul class="its" aria-label="세부 항목">{{ range . }}<li><a href="{{ (index $all (index . 1)).url }}#{{ index . 2 }}">{{ index . 0 }}</a></li>{{ end }}</ul>{{ end }}</div>{{ end }}</section>{{ end }}
   {{ with $g.products }}<section><h2 id="products">제품</h2><ul class="pcards">{{ range . }}<li>{{ partial "product-card.html" (index $all .) }}</li>{{ end }}</ul></section>{{ end }}

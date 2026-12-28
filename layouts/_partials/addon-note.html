@@ -1,4 +1,0 @@
-{{- /* 추가 SKU 이름 옆에 붙이는 말. 판매가 끝났으면 "이전 제품", 공식 비교표에 VVF용이 없으면 "VVF 제외". */ -}}
-{{- $id := . }}{{ $r := "" }}{{ range hugo.Data.entitlements.addons }}{{ range .items }}{{ if and (eq .product $id) (eq (index .vvf 0) "none") }}{{ $r = "VVF 제외" }}{{ end }}{{ end }}{{ end -}}
-{{- if eq (index (partialCached "data/products.html" "all") $id).license_status "legacy" }}{{ $r = "이전 제품" }}{{ end -}}
-{{- return $r -}}

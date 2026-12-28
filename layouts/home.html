@@ -18,11 +18,9 @@
           <li><a class="gcard" href="{{ printf "topics/%s/%s/" $c.id .id | relURL }}"><span class="ico">{{ partial "icon.html" .icon }}</span><span class="b"><span class="t">{{ .name }}</span><span class="d">{{ .description }}</span></span><span class="n">{{ if $n }}글 {{ $n }}{{ else }}제품 {{ len $p }}{{ end }}</span>{{ if $big }}<span class="in">{{ partial "names.html" (dict "id" .id "products" $p) }}</span>{{ end }}</a></li>
           {{- end }}{{ end }}
         </ul>
-        {{- range $big }}{{ $u := printf "topics/%s/%s/" $c.id .id | relURL }}
-        <div class="addon">
-          <div class="addon-h"><span class="ico">{{ partial "icon.html" .icon }}</span><div><h4><a href="{{ $u }}">{{ .name }}</a></h4><p>{{ .description }} "VVF 제외"는 공식 비교표에 VVF용이 없는 제품입니다.</p></div></div>
-          <dl>{{ range .sets }}<div><dt>{{ .name }}</dt><dd>{{ range .products }}{{ $p := index $all . }}<a href="{{ $p.url }}"><span>{{ replaceRE "^VMware | by Broadcom$" "" $p.name }}{{ with partialCached "addon-note.html" . . }} <small>{{ . }}</small>{{ end }}</span></a>{{ end }}</dd></div>{{ end }}</dl>
-        </div>
+        {{- range $big }}{{ $n := slice }}{{ $more := "" }}
+          {{- range .sets }}{{ if .more }}{{ $more = printf "%s %d개" .name (len .products) }}{{ else if not .past }}{{ range .products }}{{ if eq . "vsan" }}{{ $n = $n | append "vSAN 추가 용량" }}{{ else }}{{ $n = $n | append (replaceRE "^VMware " "" (index $all .).name) }}{{ end }}{{ end }}{{ end }}{{ end }}
+        <div class="mcards addon"><a class="gcard" href="{{ printf "topics/%s/%s/" $c.id .id | relURL }}"><span class="ico">{{ partial "icon.html" .icon }}</span><span class="b"><span class="t">{{ .name }}</span><span class="d">{{ .description }}</span></span><span class="in">{{ delimit $n ", " }}{{ with $more }}<small>그 밖에: {{ . }}</small>{{ end }}</span></a></div>
         {{- end }}
       </div>
       {{- end }}

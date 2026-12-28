@@ -1,7 +1,8 @@
 # 화면의 주제 구조입니다. 글이 저장된 폴더와는 상관이 없습니다.
 # products: 제품 id(data/products) / tags: 제품과 관계없이 이 주제에 넣을 태그 / items: 화면에 보여 줄 세부 항목
 # items 칸: [이름, 제품 id, 제품 안 항목 id(없으면 빈 칸)]
-# sets: 제품이 많은 주제를 다시 나눈 것. products와 items를 이 안에 적습니다. / addon: true면 첫 화면에서 카드 대신 제품 목록으로 나옵니다.
+# sets: 제품이 많은 주제를 다시 나눈 것. products와 items를 이 안에 적습니다. / addon: true면 첫 화면 맨 아래에 넓은 카드로 나옵니다.
+# sets의 text: 묶음 설명 / more: true면 첫 화면에 이름 대신 개수만 / past: true면 첫 화면에서 뺍니다.
 # old: 합쳐서 없어진 주제의 id. 옛 주소를 이 주제로 넘깁니다.
 # concepts: 특정 제품의 기능이 아닌 일반 기술 주제
 - id: vmware
@@ -83,13 +84,13 @@
       name: TrueSource
       icon: badge-check
       description: Spring, 데이터 엔진, 검증된 오픈소스의 기술 지원
-      products: [truesource-spring-enterprise, truesource-trusted-artifacts, truesource-data-services, truesource-hub]
+      products: [truesource-spring-enterprise, truesource-trusted-artifacts, truesource-data-services, data-services-manager, truesource-hub]
       tags: [TrueSource]
       compare: [tanzu-platform-truesource, hub]
     - id: add-on
       name: 추가 SKU
       icon: view-grid-add
-      description: VCF나 VVF에 따로 사서 붙이는 제품. 공식 문서에서는 Advanced Services라고 부릅니다.
+      description: VCF와 VVF에 들어 있지 않아 필요할 때만 더 사는 제품
       old: [security, recovery-compliance, private-ai, identity, operations]
       addon: true
       sets:
@@ -105,17 +106,25 @@
             - [IDS / IPS, vdefend, ids-ips]
             - [Network Detection and Response, vdefend, ndr]
         - name: 복구와 규정 준수
-          products: [live-recovery, live-recovery-cloud, ccm, advanced-cyber-compliance]
+          text: 다른 사이트로 옮겨 되살리는 재해 복구(SRM)는 VCF와 VVF에 이미 들어 있습니다. 여기 있는 것은 랜섬웨어에 대비한 사이버 복구, 클라우드 복구, 규정 준수입니다.
+          products: [live-recovery, live-recovery-cloud, ccm]
           items:
             - [Salt Security Automation, ccm, salt-security-automation]
-        - name: AI와 데이터
-          products: [private-ai-foundation, data-services-manager]
+        - name: AI
+          text: 모델 저장과 실행 같은 기본 기능(VCF Private AI Services)은 산 SKU에 따라 VCF에 들어 있습니다. 여기 있는 것은 NVIDIA 소프트웨어를 함께 쓰는 제품입니다.
+          products: [private-ai-foundation]
           items:
             - [GPU / vGPU, private-ai-foundation, gpu-vgpu]
-        - name: 계정과 에이전트 권한
-          products: [agentminder, privileged-access-management]
-        - name: 관측과 업무 자동화
-          products: [network-observability, automic-automation, valueops]
+        - name: 스토리지 용량
+          text: vSAN은 VCF에 코어당 1TiB, VVF에 코어당 0.25TiB가 들어 있습니다. 그보다 많이 쓸 때 넘는 만큼만 TiB 단위로 더 삽니다.
+          products: [vsan]
+        - name: 다른 Broadcom 제품
+          text: VCF의 기능이 아니라 원래 따로 있던 제품입니다. Broadcom이 VCF 고객에게도 팔아서 공식 비교표에 함께 나옵니다.
+          more: true
+          products: [agentminder, privileged-access-management, network-observability, automic-automation, valueops]
+        - name: 이전 제품
+          past: true
+          products: [advanced-cyber-compliance]
       compare: [nsx-lb-avi, nsx-vdefend, hyperarmor-vdefend-avi, vcf-dr-live-recovery, pais-paif]
 
 - id: kubernetes
