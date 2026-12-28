@@ -104,7 +104,7 @@
     - "복구 사이트는 Protection and Recovery 9.1.x와 vSAN ESA를 갖춰야 합니다."
     - "Carbon Black이나 CrowdStrike로 검사하려면 클린룸에서 인터넷으로 나가는 연결이 필요합니다. 이 통합 검사를 쓰지 않으면 인터넷을 끊어 둘 수 있습니다."
   spd: vlr-spd
-  documentation: [vlr-cyber, vlr-checklist, vlr-timeline, pnr-rpo, pnr-docs, pnr-notes, vlr-page, vcf-faq, compare]
+  documentation: [vlr-cyber, vlr-checklist, vlr-tasks, vlr-snapshot, vlr-timeline, pnr-rpo, pnr-docs, pnr-notes, vlr-page, vcf-faq, compare]
   verified_at: 2026-12-29
   aliases: [Protection and Recovery]
   related_tags: []
