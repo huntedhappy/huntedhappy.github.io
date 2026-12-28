@@ -61,8 +61,8 @@
     - [막는 공격, "ESX 취약점 공격, 훔친 관리자 계정", "서버 사이를 옮겨 다니는 공격", "SQL 삽입 같은 웹 공격, 과도한 요청"]
     - [막는 방법, "승인한 프로그램만 실행, SSH 2단계 인증", "가상 머신별 방화벽, IDS/IPS, 트래픽 분석", "WAF, 요청 검사, 부하 분산"]
     - [동작하는 곳, "ESX에 설치한 에이전트", "ESX 안의 분산 방화벽과 게이트웨이", "Service Engine 가상 머신"]
-    - [계산 단위, 확인 필요, "코어(배치 방식별 환산)", Service Unit]
-  sources: [hyperarmor-blog, hyperarmor-docs, defense-blog, vdefend-spd, avi-spd, compare]
+    - [계산 단위, "코어(프로세서당 최소 16코어)", "코어(배치 방식별 환산)", Service Unit]
+  sources: [hyperarmor-blog, hyperarmor-docs, hyperarmor-license, defense-blog, vdefend-spd, avi-spd, compare]
 - id: vcf-dr-live-recovery
   name: VCF Disaster Recovery와 Live Recovery
   title: VCF Disaster Recovery와 VMware Live Recovery 비교

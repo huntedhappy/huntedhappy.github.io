@@ -1,6 +1,5 @@
 # 기본 라이선스 세 가지에 무엇이 들어 있는지 적은 표입니다. 제품 포트폴리오의 구성도, 제품 페이지의 표, VCF/VVF/VCF Edge 비교가 모두 이 파일을 씁니다.
 # 칸 순서: [구분, 분량이나 조건]. 구분은 data/license_status.yaml의 이름입니다.
-# card: true면 첫 화면 카드에 분량도 함께 적습니다.
 # 기존 data/licenses.yaml(Tanzu와 TrueSource 글)과는 별개입니다.
 bases:
   - { id: vcf, name: VCF, full: VMware Cloud Foundation, spd: vcf-spd, metric: "코어당, 프로세서당 최소 16코어" }
@@ -9,7 +8,7 @@ bases:
 
 core:
   - { product: vsphere, name: "vSphere(ESX, vCenter)", vcf: [included, ""], vvf: [included, ""], vcfe: [included, "현장에서만"] }
-  - { product: vsan, name: vSAN, card: true, vcf: [included, "코어당 1TiB"], vvf: [included, "코어당 0.25TiB"], vcfe: [included, "코어당 1TiB"] }
+  - { product: vsan, name: vSAN, vcf: [included, "코어당 1TiB"], vvf: [included, "코어당 0.25TiB"], vcfe: [included, "코어당 1TiB"] }
   - { product: vks, name: "Supervisor와 VKS", vcf: [included, "Add-on은 등급별 지원"], vvf: [included, "Add-on은 등급별 지원"], vcfe: [included, "Add-on은 등급별 지원"] }
   - { product: vcf-operations, name: VCF Operations, vcf: [included, ""], vvf: [included, "기능을 줄인 VVF용"], vcfe: [included, ""] }
   - { product: vcf-automation, name: VCF Automation, vcf: [included, ""], vvf: [none, ""], vcfe: [included, ""] }

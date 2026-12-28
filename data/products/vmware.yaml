@@ -9,73 +9,90 @@
   icon: cloud
   weight: 1
   description: 서버 가상화, 스토리지, 네트워크, 쿠버네티스와 운영 도구를 하나로 묶은 프라이빗 클라우드 플랫폼입니다.
-  overview: >-
-    vSphere, vSAN, NSX, VKS와 VCF Operations, VCF Automation을 함께 설치하고 같은 절차로 업데이트합니다.
-    제품을 따로 사서 직접 맞추는 대신, 버전 조합이 정해진 한 벌을 도메인 단위로 늘려 갑니다.
-    여기 적은 내용은 VCF 9.1을 기준으로 합니다.
+  overview: |-
+    VMware Cloud Foundation(VCF)은 회사가 가진 서버로 클라우드를 만드는 제품입니다. 서버를 가상 머신으로 나누는 vSphere, 디스크를 묶는 vSAN, 네트워크를 만드는 NSX, 쿠버네티스를 실행하는 VKS에 운영 도구와 신청 포털까지 한 벌로 들어 있습니다.
+
+    이런 제품을 따로 사서 맞추면 어떤 버전끼리 함께 쓸 수 있는지, 무엇부터 업데이트해야 하는지를 직접 챙겨야 합니다. VCF는 함께 쓰는 버전이 정해져 있고 설치 도구와 업데이트 화면도 하나입니다. 업무가 늘면 워크로드 도메인이라는 묶음을 더해 키웁니다.
+
+    이름이 비슷한 VVF는 여기에서 NSX와 VCF Automation 등이 빠진 제품입니다. 방화벽(vDefend)이나 고급 로드 밸런서(Avi) 같은 제품은 VCF를 사도 들어 있지 않고 따로 삽니다. 여기 적은 내용은 VCF 9.1을 기준으로 합니다.
+  uses:
+    - ["사내 클라우드를 새로 만들 때", "VCF Installer로 서버 가상화, 스토리지, 네트워크, 운영 도구를 한 번에 설치합니다."]
+    - ["쓰던 vSphere를 VCF로 바꿀 때", "이미 있는 vCenter 환경을 다시 만들지 않고 VCF로 전환하거나 워크로드 도메인으로 가져옵니다."]
+    - ["부서마다 자원을 나눠 줄 때", "VCF Automation에서 조직별로 자원을 정해 주면, 각 조직이 가상 머신과 쿠버네티스를 직접 신청해 씁니다."]
+    - ["가상 머신과 컨테이너를 같이 쓸 때", "같은 서버에서 가상 머신과 쿠버네티스 클러스터를 함께 운영합니다."]
+    - ["업데이트 순서를 맞추기 어려울 때", "VCF Operations에서 설치 파일을 받고 구성요소를 정해진 버전 조합으로 업데이트합니다."]
   features:
-    - [서버와 스토리지, "vSphere로 가상 머신을 실행하고 vSAN으로 서버의 디스크를 공유 스토리지로 묶습니다."]
-    - [네트워크, "NSX로 가상 네트워크, 라우팅, 테넌트별 VPC를 만듭니다."]
-    - [쿠버네티스, "Supervisor와 VKS로 쿠버네티스 클러스터를 만들고 업그레이드합니다."]
-    - [셀프서비스, "VCF Automation에서 조직별로 가상 머신과 클러스터를 신청해 씁니다."]
-    - [운영과 라이선스, "VCF Operations에서 상태, 용량, 인증서, 비밀번호, 업데이트, 라이선스를 관리합니다."]
+    - ["서버 가상화", "vSphere가 물리 서버의 CPU, 메모리, GPU를 가상 머신에 나눠 줍니다. 서버가 멈추면 가상 머신을 다른 서버에서 다시 켭니다."]
+    - ["스토리지", "vSAN이 서버에 달린 디스크를 공유 스토리지로 묶습니다. 코어당 1TiB가 들어 있고, Fibre Channel이나 NFS 같은 외부 스토리지도 쓸 수 있습니다."]
+    - ["네트워크", "NSX로 가상 스위치와 라우터를 만들고, 조직마다 VPC라는 독립된 네트워크를 나눠 줍니다."]
+    - ["쿠버네티스", "Supervisor와 VKS로 쿠버네티스 클러스터를 만들고 업그레이드합니다."]
+    - ["셀프서비스 포털", "VCF Automation에서 가상 머신, 클러스터, 네트워크를 신청합니다. 승인과 사용 기한도 정책으로 정합니다."]
+    - ["운영 관리", "VCF Operations에서 상태, 용량, 비용을 보고 인증서, 비밀번호, 업데이트, 라이선스를 관리합니다."]
+    - ["재해 복구", "가상 머신을 다른 사이트로 복제해 되살리는 온프레미스 재해 복구가 들어 있습니다. 랜섬웨어에 대비한 사이버 복구는 따로 삽니다."]
+    - ["가상 머신 이전", "VCF Operations HCX로 가상 머신을 다른 데이터센터나 클러스터로 옮깁니다. IP 주소를 그대로 두고 옮길 수 있습니다."]
   sections:
     - id: architecture
       name: VCF Architecture
-      text: 가장 큰 단위부터 Private Cloud, Fleet, Instance, Domain 순서로 나뉩니다. Fleet은 VCF Operations와 VCF Automation 한 벌이 함께 관리하는 범위이고, Instance는 관리 도메인 하나와 필요한 만큼의 워크로드 도메인으로 이루어집니다.
+      text: 가장 큰 단위부터 Private Cloud, Fleet, Instance, Domain 순서로 나뉩니다. Fleet은 VCF Operations와 VCF Automation 한 벌이 함께 관리하는 범위입니다. Fleet 안에는 Instance가 하나 이상 있고, 따로 쓰던 vCenter도 넣을 수 있습니다. Instance는 관리 도메인 하나와 필요한 만큼의 워크로드 도메인으로 이루어집니다.
       sources: [vcf-taxonomy]
     - id: installer
       name: VCF Installer
-      text: 처음 설치할 때 쓰는 도구입니다. 관리 도메인을 새로 만들거나, 이미 쓰던 vCenter 환경을 VCF로 전환합니다. VCF와 VVF 모두에서 씁니다.
-      sources: [vcf-taxonomy, compare]
+      text: 처음 설치할 때 쓰는 도구입니다. 설치 파일을 내려받아 관리 도메인을 새로 만들거나, 이미 쓰던 vCenter 환경을 VCF로 전환합니다. VCF와 VVF 모두에서 씁니다. 이미 설치한 구성요소를 패치하거나 업그레이드하는 일은 하지 않고, 그 일은 VCF Operations에서 합니다.
+      sources: [vcf-installer, vcf-taxonomy, compare]
     - id: management-domain
       name: Management Domain
-      text: VCF를 움직이는 구성요소가 올라가는 도메인입니다. SDDC Manager, vCenter, NSX Manager가 있고, 첫 번째 Instance의 관리 도메인에는 VCF Operations, VCF Automation, 라이선스 서버도 함께 올라갑니다.
+      text: VCF를 움직이는 구성요소가 올라가는 도메인입니다. SDDC Manager, vCenter, NSX Manager와 ESX 서버가 있고, 첫 번째 Instance의 관리 도메인에는 VCF Operations, VCF Automation, 라이선스 서버도 함께 올라갑니다. VCF Installer가 설치할 때 만듭니다.
       sources: [vcf-taxonomy, vcf-domains]
     - id: workload-domain
       name: Workload Domain
-      text: 업무용 가상 머신과 쿠버네티스를 실행하는 도메인입니다. 도메인마다 vCenter가 하나씩 있고, NSX Manager는 다른 워크로드 도메인과 같이 쓸 수 있습니다.
+      text: 업무용 가상 머신과 쿠버네티스를 실행하는 도메인입니다. VCF Operations에서 새로 만들거나 기존 vCenter를 가져옵니다. 도메인마다 vCenter가 하나씩 있고, NSX Manager는 다른 도메인과 같이 쓰거나 새로 둘 수 있습니다. 만든 뒤에는 vSphere Client에서 클러스터와 서버를 더하거나 뺍니다.
       sources: [vcf-taxonomy, vcf-domains]
     - id: services-runtime
       name: VCF Services Runtime
-      text: VCF 9.1에서 새로 생긴 관리 서비스의 실행 환경입니다. 수명 주기, 로그, 실시간 지표, 소프트웨어 저장소 같은 관리 기능이 여기에서 돌아갑니다. Instance마다 하나씩 있고, 첫 번째 Instance에는 Fleet 전체를 맡는 구성요소도 있습니다.
+      text: VCF 9.1에서 새로 생긴 관리 서비스의 실행 환경입니다. 쿠버네티스 클러스터 위에서 수명 주기, 로그, 실시간 지표, 소프트웨어 저장소 같은 관리 기능이 돌아갑니다. Instance마다 하나씩 있고, 첫 번째 Instance에는 Fleet 전체를 맡는 구성요소도 있습니다. 로그 관리와 실시간 지표는 설치한 뒤에 따로 추가합니다.
       sources: [vcf-services, vcf-components]
     - id: lifecycle
       name: Lifecycle Management
-      text: VCF Operations에서 설치 파일을 내려받고 구성요소를 업데이트합니다. VCF Operations와 Automation 같은 관리 구성요소는 Fleet 단위로, vCenter, NSX, ESX 같은 핵심 구성요소는 Instance 단위로 다룹니다. VVF는 구성요소마다 따로 업데이트합니다.
+      text: VCF Operations에서 설치 파일을 내려받고 구성요소를 업데이트합니다. VCF Operations와 Automation 같은 관리 구성요소는 Fleet 단위로, vCenter, NSX, ESX 같은 핵심 구성요소는 Instance 단위로 다룹니다. 9.1 같은 마이너 버전은 모든 구성요소를 함께 올립니다. VVF는 구성요소마다 따로 업데이트합니다.
       sources: [vcf-lcm]
     - id: licensing
       name: Licensing
-      text: 구독 라이선스를 VCF Operations와 라이선스 서버에 등록하고 vCenter에 할당하면, 그 vCenter에 속한 구성요소까지 함께 적용됩니다. 사용 보고서는 등록일부터 180일마다 보내야 합니다.
+      text: 구독 라이선스를 VCF Operations와 라이선스 서버에 등록하고 vCenter에 할당하면, 그 vCenter에 속한 구성요소까지 함께 적용됩니다. 9.1부터는 ESX 서버나 vSAN 클러스터에 라이선스를 직접 할당할 수도 있습니다. 사용 보고서는 등록일부터 180일마다 보내야 합니다. 인터넷에 연결된 환경에서는 자동으로 보내고, 아니면 파일을 만들어 콘솔에 올립니다.
       sources: [vcf-licensing, vcf-spd]
     - id: business-services-console
       name: VCF Business Services Console
-      text: 구독과 라이선스를 관리하는 Broadcom의 웹 콘솔(vcf.broadcom.com)입니다. 기본 라이선스를 나누거나 합치고, 라이선스 서버를 등록합니다.
+      text: 구독과 라이선스를 관리하는 Broadcom의 웹 콘솔(vcf.broadcom.com)입니다. 라이선스 서버를 등록하고 사용 보고서를 올리는 곳입니다. 처음에는 제품마다 기본 라이선스가 하나 생기고, 산 용량 안에서 여러 개로 나누거나 다시 합칩니다.
       sources: [vcf-console, vcf-licensing]
     - id: hcx
       name: VCF Operations HCX
-      text: 가상 머신을 다른 사이트나 클러스터로 옮기는 도구입니다. VCF 코어 라이선스가 있는 vCenter에 연결하면 모든 HCX 서비스를 쓸 수 있습니다. 라이선스가 없는 환경에서는 90일, 가상 머신 20대까지 평가용으로 씁니다.
-      sources: [hcx-licensing]
+      text: 가상 머신을 다른 사이트나 클러스터로 옮기는 도구입니다. 켜 둔 채로 옮기거나 여러 대를 묶어 옮기고, 네트워크를 늘려 IP 주소를 그대로 쓰게 합니다. VCF 코어 라이선스가 있는 vCenter에 연결하면 모든 HCX 서비스를 쓸 수 있습니다. 라이선스가 없는 환경에서는 90일 동안 평가용으로 씁니다. 9.1.1까지는 이전 방식마다 가상 머신 20대까지였고, 9.1.2부터는 대수 제한이 없습니다.
+      sources: [hcx-licensing, vcf-mobility]
+  how: |-
+    VCF Installer가 첫 관리 도메인을 만들고, 그 안에 vCenter, NSX, VCF Operations, VCF Automation 같은 관리 도구를 설치합니다. 운영팀은 VCF Operations에서 업무용 서버를 묶어 워크로드 도메인을 만듭니다.
+
+    준비가 되면 VCF Automation에서 조직별로 쓸 자원을 나눠 줍니다. 사용자가 포털에서 신청하면 워크로드 도메인에 가상 머신이나 쿠버네티스 클러스터가 생깁니다. 그 뒤의 상태 확인, 업데이트, 라이선스 관리는 VCF Operations에서 이어서 합니다.
   architecture:
-    - [VCF Fleet, "VCF Operations와 VCF Automation 한 벌이 관리하는 전체 범위"]
-    - [VCF Instance, "관리 도메인 하나와 워크로드 도메인으로 이루어진 설치 단위"]
-    - [관리 도메인, "SDDC Manager, vCenter, NSX Manager와 관리 서비스가 올라가는 곳"]
-    - [워크로드 도메인, "업무용 가상 머신과 쿠버네티스가 올라가는 곳"]
+    - ["VCF Fleet", "VCF Operations와 VCF Automation 한 벌이 관리하는 전체 범위. Instance를 하나 이상 둡니다."]
+    - ["VCF Instance", "관리 도메인 하나와 워크로드 도메인으로 이루어진 설치 단위"]
+    - ["관리 도메인", "SDDC Manager, vCenter, NSX Manager와 관리 서비스가 올라가는 곳"]
+    - ["워크로드 도메인", "업무용 가상 머신과 쿠버네티스가 올라가는 곳"]
   related_products:
-    - [vvf, "NSX와 VCF Automation이 빠진 구성입니다."]
-    - [vcfe, "지점이나 공장처럼 떨어진 현장에서만 쓰는 VCF입니다."]
-    - [private-ai-services, "산 SKU에 따라 VCF에 들어 있을 수 있습니다."]
+    - [vvf, "NSX, VCF Automation, VCF Operations for networks가 빠진 구성입니다. 가상 네트워크와 신청 포털이 필요 없을 때 봅니다."]
+    - [vcfe, "지점이나 공장처럼 떨어진 현장에서만 쓰는 VCF입니다. 데이터센터에는 쓸 수 없습니다."]
+    - [private-ai-services, "산 SKU에 따라 VCF에 들어 있을 수 있습니다. 주문서에서 확인합니다."]
+    - [avi, "VCF에 든 로드 밸런서는 VCF 구성요소와 Supervisor에만 씁니다. 일반 업무 앱에 쓰려면 Avi를 따로 삽니다."]
   license_status: base
   license_metric: 물리 코어 수(프로세서당 최소 16코어), 구독
-  license_text: vSAN 용량은 코어당 1TiB가 들어 있습니다. Advanced Services로 불리는 추가 제품은 모두 따로 삽니다.
+  license_text: 서버의 물리 코어 수만큼 사고, 프로세서 하나가 16코어보다 적어도 16코어로 셉니다. vSAN 용량은 코어당 1TiB가 들어 있습니다. Advanced Services로 불리는 추가 제품은 모두 따로 삽니다.
   restrictions:
     - 서버의 모든 코어를 라이선스로 덮어야 합니다. BIOS에서 끈 코어도 셉니다.
     - 사용 보고서를 180일마다 내지 않으면 관리 기능이 제한되고 기술 지원이 멈춥니다.
-    - 퍼블릭 클라우드로 옮겨 쓰는 것은 인증된 클라우드 사업자 목록에 있을 때만 됩니다.
+    - 퍼블릭 클라우드로 옮겨 쓰는 것은 인증된 클라우드 사업자 목록에 있을 때만 됩니다. 이때 구성요소 전체를 함께 옮겨야 합니다.
+    - 재해 복구 기능을 쓰면, 보호하는 가상 머신이 있는 vCenter가 관리하는 모든 코어의 라이선스가 있어야 합니다.
     - 이전 영구 라이선스는 5.x까지만 올릴 수 있습니다.
   spd: vcf-spd
-  documentation: [compare, vcf-taxonomy, vcf-components, vcf-licensing, vcf-faq]
-  verified_at: 2026-12-27
+  documentation: [vcf-what, compare, vcf-taxonomy, vcf-components, vcf-licensing, vcf-faq]
+  verified_at: 2026-12-29
   aliases: [VCF]
   related_tags: []
 
@@ -86,32 +103,48 @@
   icon: server
   weight: 2
   description: vSphere를 중심으로 vSAN, VKS, 운영 관리를 묶은 가상화 플랫폼입니다. NSX와 VCF Automation은 없습니다.
-  overview: >-
-    가상 머신과 쿠버네티스를 실행하고 상태를 지켜보는 데 필요한 것을 묶었습니다.
-    가상 네트워크와 셀프서비스 포털까지 필요하면 VCF를 봐야 합니다.
+  overview: |-
+    VMware vSphere Foundation(VVF)은 서버 가상화에 필요한 것을 묶은 제품입니다. 서버에 ESX를 설치해 가상 머신을 실행하고 vCenter로 관리하는 vSphere가 중심이고, 서버 디스크를 묶는 vSAN, 쿠버네티스를 쓰는 VKS, 상태를 보는 VCF Operations가 함께 들어 있습니다.
+
+    네트워크는 물리 스위치의 VLAN을 가상 스위치에 연결해 쓰고, 가상 머신은 운영팀이 직접 만들어 주는 환경에 맞습니다. 가상 라우터나 조직별 네트워크를 만드는 NSX와, 사용자가 자원을 신청하는 VCF Automation은 없습니다.
+
+    같은 이름의 기능이라도 VCF보다 적은 것이 있습니다. VVF에 든 VCF Operations에는 인증서와 비밀번호 관리, 실시간 예측 용량 관리, 규정 준수 관리가 없습니다. vSAN 용량도 VCF는 코어당 1TiB인데 VVF는 0.25TiB입니다.
+  uses:
+    - ["서버 가상화만 필요할 때", "ESX와 vCenter로 가상 머신을 실행하고, 서버가 멈추면 다른 서버에서 다시 켭니다."]
+    - ["쿠버네티스를 시작할 때", "VCF로 바꾸지 않고도 Supervisor와 VKS로 쿠버네티스 클러스터를 만듭니다."]
+    - ["서버와 비용을 한곳에서 볼 때", "VCF Operations로 상태, 로그, 경보와 서비스별 비용을 봅니다."]
+    - ["재해 복구가 필요할 때", "가상 머신을 다른 사이트로 복제해 되살리는 온프레미스 재해 복구를 씁니다."]
   features:
-    - [서버 가상화, "ESX와 vCenter, vMotion, HA, DRS를 그대로 씁니다."]
-    - [스토리지, "vSAN이 코어당 0.25TiB 들어 있습니다."]
-    - [쿠버네티스, "VCF와 똑같이 VKS가 들어 있습니다."]
-    - [운영 관리, "VCF Operations for VVF로 상태, 로그, 비용을 봅니다. 실시간 예측 용량 관리와 규정 준수 관리는 VCF에만 있습니다."]
+    - ["서버 가상화", "실행 중인 가상 머신을 옮기는 vMotion, 장애 때 다시 켜는 HA, 부하를 나누는 DRS를 VCF와 똑같이 씁니다."]
+    - ["스토리지", "vSAN이 코어당 0.25TiB 들어 있습니다. 더 쓰려면 용량을 추가로 삽니다. 외부 스토리지도 연결합니다."]
+    - ["쿠버네티스", "Supervisor와 VKS로 가상 머신과 쿠버네티스를 함께 실행합니다. Argo CD Operator, Secret Store Service처럼 VCF에만 있는 서비스도 있습니다."]
+    - ["운영 관리", "VCF Operations for VVF로 상태, 로그, 경보, 비용을 봅니다. 실시간 예측 용량 관리와 규정 준수 관리는 VCF에만 있습니다."]
+    - ["부하 분산", "Foundation Load Balancer가 들어 있습니다. Supervisor와 그 위의 쿠버네티스에만 쓸 수 있습니다."]
+    - ["재해 복구", "vSphere Replication과 온프레미스 재해 복구가 들어 있습니다."]
+  how: |-
+    VCF Installer로 새로 설치하거나, 이미 쓰는 vCenter에 VCF Operations와 라이선스 서버를 더해 VVF로 만듭니다. 라이선스를 vCenter에 할당하면 그 아래 ESX와 vSAN에도 함께 적용됩니다.
+
+    가상 머신과 클러스터는 vSphere Client에서 만들고, 상태와 비용은 VCF Operations에서 봅니다. VCF처럼 도메인을 만들고 전체를 한 번에 올리는 화면은 없습니다. vCenter, ESX는 구성요소마다 따로 업데이트합니다.
   architecture:
-    - [관리, "VCF Operations for VVF와 라이선스 서버"]
-    - [제어, "vCenter"]
-    - [실행, "ESX 클러스터와 vSAN, 필요하면 Supervisor와 VKS"]
+    - ["운영과 라이선스", "VCF Operations for VVF와 라이선스 서버. VVF 코어만 지켜볼 수 있습니다."]
+    - ["제어", "vCenter. 서버와 클러스터, 가상 머신을 관리합니다."]
+    - ["실행", "ESX 클러스터와 vSAN, 필요하면 Supervisor와 VKS"]
   related_products:
-    - [vcf, "NSX, VCF Automation, VCF Operations for networks가 더 있습니다."]
-    - [vsan, "0.25TiB보다 더 쓰려면 용량을 추가로 삽니다."]
-    - [avi, "VVF에도 붙일 수 있는 로드 밸런서입니다."]
+    - [vcf, "NSX, VCF Automation, VCF Operations for networks와 전체 업데이트 관리가 더 있습니다."]
+    - [vsan, "코어당 0.25TiB보다 더 쓰려면 용량을 추가로 삽니다."]
+    - [avi, "업무 앱에 쓸 로드 밸런서가 필요할 때 VVF에도 붙일 수 있습니다."]
   license_status: base
   license_metric: 물리 코어 수(프로세서당 최소 16코어), 구독
-  license_text: vSAN 용량은 코어당 0.25TiB가 들어 있습니다. 클라우드 서비스에 올려 쓰는 것은 허용하지 않습니다.
+  license_text: 서버의 물리 코어 수만큼 사고, 프로세서 하나가 16코어보다 적어도 16코어로 셉니다. vSAN 용량은 코어당 0.25TiB가 들어 있습니다. 클라우드 서비스에 올려 쓰는 것은 허용하지 않습니다.
   restrictions:
     - VCF Operations for VVF로는 VVF 코어만 지켜볼 수 있습니다.
     - 클라우드 서비스에 설치해 쓸 수 없습니다.
     - 부하 분산은 Supervisor용 Foundation Load Balancer만 쓸 수 있습니다.
+    - 사용 보고서를 180일마다 내야 합니다. BIOS에서 끈 코어도 라이선스 수에 셉니다.
+    - 재해 복구 기능을 쓰면, 보호하는 가상 머신이 있는 vCenter가 관리하는 모든 코어의 라이선스가 있어야 합니다.
   spd: vvf-spd
-  documentation: [compare, vcf-components, vcf-licensing]
-  verified_at: 2026-12-27
+  documentation: [vvf-what, vvf-start, compare, vcf-components, vcf-licensing]
+  verified_at: 2026-12-29
   aliases: [VVF]
   related_tags: []
 
@@ -122,40 +155,58 @@
   icon: location-marker
   weight: 3
   description: 지점, 매장, 공장처럼 데이터센터 밖의 작은 현장에서만 쓰는 VCF입니다.
-  overview: >-
-    구성요소는 VCF와 거의 같지만 쓸 수 있는 장소와 규모가 라이선스로 정해져 있습니다.
-    현장의 서버를 중앙의 VCF Operations에서 함께 관리하는 구성을 염두에 둔 제품입니다.
+  overview: |-
+    VMware Cloud Foundation Edge(VCF Edge)는 지점, 매장, 공장, 변전소처럼 데이터센터 밖에 흩어진 현장에 서버 몇 대씩 두고 쓰는 VCF입니다. 들어 있는 구성요소는 VCF와 거의 같습니다.
+
+    현장마다 관리 도구를 다 갖추면 서버도 많이 들고, 관리할 사람도 필요합니다. VCF Edge는 현장에는 업무용 서버만 두고 관리 도구는 본사 데이터센터에 두는 구성을 지원합니다. 외부와 연결할 수 없는 현장은 관리 도구까지 현장에 둘 수도 있습니다.
+
+    작은 데이터센터용 VCF는 아닙니다. 데이터센터, 코로케이션, 퍼블릭 클라우드는 라이선스가 말하는 현장에 들어가지 않고, 현장 수와 크기에도 조건이 있습니다. 공식 문서는 예전에 Remote Clusters라고 부르던 것이라고 적고 있습니다.
+  uses:
+    - ["매장이나 지점이 많을 때", "현장마다 서버 한두 대를 두고 본사의 VCF Operations에서 함께 관리합니다."]
+    - ["공장 설비 옆에서 처리할 때", "데이터가 생기는 현장에서 가상 머신과 쿠버네티스를 바로 실행합니다."]
+    - ["현장 서버가 적을 때", "1노드나 2노드 구성으로 장비 수를 줄입니다."]
+    - ["외부와 끊긴 현장일 때", "현장에 VCF 한 벌을 따로 두고 그 안에서 관리합니다."]
   features:
-    - [작은 구성, "1노드 클러스터부터 만들 수 있습니다. vSAN을 쓰는 워크로드 도메인은 3노드부터이고, 2노드 vSAN 구성도 따로 있습니다."]
-    - [중앙 관리, "현장마다 관리 도구를 두지 않고 중앙에서 업데이트할 수 있습니다."]
-    - [vSAN Witness, "현장의 소형 장비에 감시용 vSAN Witness를 올릴 권한이 따로 들어 있습니다."]
+    - ["작은 구성", "1노드 클러스터부터 만들 수 있습니다. 1노드는 서버의 디스크나 외부 스토리지를 씁니다. vSAN을 쓰는 워크로드 도메인은 3노드부터이고, 2노드 vSAN 구성도 따로 있습니다."]
+    - ["중앙 관리", "본사에서 여러 현장의 상태를 보고 업데이트합니다. 1노드 구성은 vCenter로, 나머지는 VCF Operations로 업데이트합니다."]
+    - ["현장의 쿠버네티스", "공식 설계의 네 구성 모두에서 VKS를 쓸 수 있습니다."]
+    - ["네트워크 선택", "NSX를 쓰거나, 간단하게 vSphere Distributed Switch만 쓸 수 있습니다."]
+    - ["vSAN Witness", "2노드 vSAN에는 판정을 맡는 Witness가 필요합니다. 현장의 소형 장비에 Witness를 올릴 권한이 따로 들어 있어 코어 라이선스를 더 사지 않습니다."]
+    - ["느린 회선 지원", "본사와 현장 사이는 지연 300ms 이하, 대역폭 10Mbps면 됩니다."]
   sections:
     - id: edge-architecture
       name: Edge Architecture
-      text: 공식 설계 문서는 네 가지를 보여 줍니다. 1노드 클러스터, 외부 스토리지를 쓰는 2노드, vSAN을 쓰는 3노드, 그리고 현장에 VCF 한 벌을 두는 4노드 구성입니다. 이와 별도로 2노드 vSAN 구성도 설명합니다.
+      text: 공식 설계 문서는 네 가지를 보여 줍니다. 1노드 클러스터, 외부 스토리지를 쓰는 2노드, vSAN을 쓰는 3노드, 그리고 현장에 VCF 한 벌을 두는 4노드 구성입니다. 이와 별도로 2노드 vSAN 구성도 설명합니다. 2노드 vSAN은 vCenter, VCF Operations, 라이선스 서버를 관리 클러스터에 두고, 그 클러스터는 현장이나 본사 어느 쪽에 있어도 됩니다.
       sources: [vcfe-design, vcfe-two-node]
     - id: edge-conditions
       name: 배포 및 사용 조건
-      text: 첫해 안에 현장 10곳 이상에 배포해야 하고, 현장 한 곳에서 256코어를 넘길 수 없습니다. 데이터센터 업무용 서버와는 물리적으로 떨어져 있어야 합니다.
+      text: 첫해 안에 현장 10곳 이상에 배포해야 하고, 현장 한 곳에서 256코어를 넘길 수 없습니다. 데이터센터 업무용 서버와는 물리적으로 떨어져 있어야 합니다. vSphere와 vSAN은 현장에만 설치할 수 있지만, 현장을 관리하는 vCenter는 데이터센터에 둘 수 있습니다.
       sources: [vcfe-spd, vcfe-models]
+  how: |-
+    먼저 본사에 관리 도구를 둡니다. 현장에 서버를 놓고 ESX를 설치한 뒤 본사의 vCenter에 연결하면 업데이트와 상태 확인을 본사에서 합니다. 현장 서버는 그 안에서 가상 머신과 쿠버네티스를 실행합니다.
+
+    현장을 스스로 운영해야 하면 4노드로 VCF 한 벌을 현장에 둡니다. 어떤 구성이든 라이선스를 적용하려면 VCF Operations가 있어야 합니다.
   architecture:
-    - [중앙, "VCF Operations와 VCF Automation, 필요하면 Edge용 vCenter"]
-    - [현장, "ESX 1~4노드 이상과 vSAN 또는 외부 스토리지"]
-    - [네트워크, "NSX 또는 vSphere Distributed Switch"]
+    - ["중앙", "VCF Operations와 VCF Automation, 필요하면 Edge용 vCenter"]
+    - ["현장", "ESX 1노드부터. 서버의 디스크, vSAN, 외부 스토리지 가운데 골라 씁니다."]
+    - ["네트워크", "NSX 또는 vSphere Distributed Switch. 본사와는 지연 300ms, 대역폭 10Mbps 조건입니다."]
   related_products:
     - [vcf, "데이터센터용입니다. 두 코어를 함께 관리할 때는 VCF 쪽 운영 도구로 합니다."]
+    - [vvf, "데이터센터에서 가상화만 필요하면 VVF를 봅니다. VCF Edge는 현장에서만 씁니다."]
     - [vsan, "코어당 1TiB가 들어 있습니다."]
   license_status: base
   license_metric: 물리 코어 수(프로세서당 최소 8코어), 구독
-  license_text: vSAN 용량은 코어당 1TiB가 들어 있습니다. 현장(Edge Location) 밖에서는 쓸 수 없습니다.
+  license_text: 프로세서당 최소 수가 VCF의 절반인 8코어라 작은 서버에 맞습니다. vSAN 용량은 코어당 1TiB가 들어 있습니다. 현장(Edge Location) 밖에서는 쓸 수 없습니다.
   restrictions:
     - 첫해 안에 현장 10곳 이상에 배포해야 합니다.
     - 현장 한 곳에서 256코어를 넘길 수 없습니다.
-    - 클라우드 서비스에 설치해 쓸 수 없습니다.
+    - 데이터센터, 코로케이션, 클라우드 서비스에서 업무용 서버로 쓸 수 없습니다. 현장을 관리하는 vCenter는 데이터센터에 둘 수 있습니다.
+    - 여기에 든 VCF Operations와 VCF Automation으로는 VCF Edge 코어만 관리할 수 있습니다.
+    - 비교표는 2노드 vSAN이 VCF와 호환되지만 VCF Operations의 Fleet 관리와는 통합되지 않았다고 적습니다.
     - Private AI 기능은 비교표에는 있다고 나오지만 라이선스 원문에는 없어 확인이 필요합니다.
   spd: vcfe-spd
-  documentation: [vcfe-models, vcfe-design, compare]
-  verified_at: 2026-12-27
+  documentation: [vcfe-models, vcfe-design, vcfe-two-node, compare]
+  verified_at: 2026-12-29
   aliases: [VCFE, VCF Edge]
   related_tags: []
 
@@ -165,32 +216,48 @@
   icon: chart-square-bar
   weight: 4
   description: VCF 전체의 상태, 용량, 비용, 업데이트, 라이선스를 한곳에서 관리하는 운영 도구입니다.
-  overview: >-
-    운영팀이 쓰는 화면입니다. 9.0부터는 모니터링뿐 아니라 인증서, 비밀번호, 구성 차이, 라이선스까지 여기에서 다룹니다.
-    사용자가 자원을 신청하는 화면은 VCF Automation이고 역할이 다릅니다.
+  overview: |-
+    VCF Operations는 VCF로 만든 사내 클라우드를 운영하는 팀이 매일 여는 화면입니다. 서버와 가상 머신에 이상이 없는지, 자원이 언제 모자랄지, 비용이 어디에 드는지, 인증서와 비밀번호가 곧 만료되지 않는지를 한곳에서 봅니다.
+
+    예전 이름은 vRealize Operations, Aria Operations입니다. 예전에는 상태와 용량을 지켜보는 도구였지만, 9.0부터는 인증서와 비밀번호를 바꾸고 라이선스를 나눠 주고 업데이트를 하는 관리 작업도 여기에서 합니다.
+
+    공식 문서는 이 제품이 하는 일을 만들기, 관리하기, 운영하기, 보호하기 네 가지로 나눕니다. 사용자가 가상 머신을 신청하는 화면은 아닙니다. 그 일은 VCF Automation이 합니다.
+  uses:
+    - ["가상 머신이 갑자기 느려졌을 때", "지표, 로그, 네트워크 흐름을 함께 놓고 어느 서버나 스토리지에서 문제가 시작됐는지 좁혀 갑니다."]
+    - ["서버를 더 사야 하는지 정할 때", "CPU, 메모리, 디스크가 앞으로 얼마나 버틸지 보고, 업무가 늘어나는 경우를 넣어 미리 계산합니다."]
+    - ["부서별 사용 비용을 알려 줄 때", "장비 값과 운영비를 넣어 가상 머신과 조직별 비용을 계산합니다."]
+    - ["인증서 만료를 놓치기 쉬울 때", "곧 만료되는 인증서와 비밀번호를 한 목록에서 보고 갱신하거나 교체합니다. VCF에서만 됩니다."]
+    - ["보안 점검을 준비할 때", "기준에 맞지 않는 설정, 암호화 상태, 해당하는 보안 취약점 공지, 사용자의 작업 기록을 확인합니다."]
+  how: |-
+    vCenter, NSX 같은 대상에 연결해 두면 Cloud proxy가 지표와 로그를 모아 옵니다. VCF Operations 노드는 이것을 쌓아 두고 분석해 화면과 경보로 보여 줍니다. 데이터센터가 여러 곳이면 각 현장에 Cloud proxy를 둡니다.
   features:
-    - [모니터링, "가상 머신, 호스트, vSAN, GPU, VKS 클러스터의 지표와 경보를 봅니다."]
-    - [로그, "구성요소의 로그를 모아 검색하고 경보를 겁니다."]
-    - [Fleet 관리, "VCF에서 업데이트, 인증서, 비밀번호, 구성 차이를 관리합니다. VVF에는 없습니다."]
-    - [용량과 비용, "쓰지 않는 자원을 찾고 비용을 계산합니다."]
-    - [라이선스, "라이선스 서버와 연결해 할당과 사용량을 관리합니다."]
+    - ["상태 감시와 경보", "VCF에 속한 vCenter, 서버, 클러스터, 가상 머신을 목록 하나로 모아 상태와 성능을 보여 주고, 이상이 생기면 알립니다."]
+    - ["문제 진단", "이미 알려진 제품 문제와 보안 공지 가운데 내 환경에 해당하는 것을 찾아 원인과 조치 방법을 보여 줍니다. 시간 동기화나 DNS 설정이 틀어진 것도 찾습니다."]
+    - ["로그 분석", "구성요소의 로그를 한곳에 모아 검색합니다. 기술 지원을 받을 때 필요한 로그 묶음도 여기에서 Broadcom으로 보냅니다."]
+    - ["용량 계획", "자원이 모자라기까지 남은 시간을 예측합니다. 쓰지 않는 가상 머신과 너무 크게 잡은 가상 머신을 찾아 회수하거나 크기를 줄이고, 이 작업을 예약할 수도 있습니다. 실시간 예측은 VVF에 없습니다."]
+    - ["비용 계산", "서버 구입비 같은 비용을 CPU와 메모리에 나눠 가상 머신별 원가를 냅니다. 조직과 프로젝트별로 보여 주고 예산도 관리합니다."]
+    - ["인증서, 비밀번호, 로그인", "구성요소마다 따로 하던 인증서 갱신과 비밀번호 교체를 모아서 합니다. 한 번 로그인으로 여러 구성요소에 들어가게 하는 설정도 여기에 있습니다. VVF에는 없습니다."]
+    - ["Workload Domain과 업데이트", "업무용 서버 묶음인 Workload Domain을 새로 만들거나 기존 vCenter를 가져옵니다. 설치 파일을 받아 패치하고 업그레이드합니다. VVF에는 없습니다."]
+    - ["구성 차이 찾기", "vCenter와 클러스터의 설정을 기준과 비교해, 누군가 바꿔서 달라진 부분을 정해진 시간마다 찾습니다. VVF에는 없습니다."]
+    - ["보안과 감사", "서버, vSAN, 가상 머신의 암호화 상태와 규정 준수 여부를 보고, 누가 무엇을 했는지 기록을 모아 봅니다."]
+    - ["라이선스", "산 코어 수를 vCenter에 나눠 주고 사용량을 봅니다. 인터넷이 되는 곳과 안 되는 곳 모두 쓸 수 있습니다."]
   architecture:
-    - [화면과 분석, "VCF Operations 노드"]
-    - [수집, "현장 가까이에서 데이터를 모으는 Cloud proxy"]
-    - [대상, "vCenter, ESX, vSAN, NSX, VKS"]
+    - ["화면과 분석", "VCF Operations 노드. 데이터를 저장하고 예측과 경보를 계산합니다."]
+    - ["수집", "Cloud proxy. 두 대 이상을 한 묶음으로 두면 한 대가 멈춰도 다른 쪽이 이어받습니다."]
+    - ["대상", "vCenter, ESX, vSAN, NSX, VKS"]
   related_products:
-    - [vcf-automation, "사용자에게 자원을 나눠 주는 쪽입니다. 비용과 사용량 정보를 받아 씁니다."]
-    - [vcf-operations-for-networks, "네트워크 흐름 분석을 더합니다."]
+    - [vcf-automation, "사용자가 자원을 신청하는 포털입니다. VCF Operations는 운영팀이, VCF Automation은 자원을 받아 쓰는 조직이 주로 씁니다."]
+    - [vcf-operations-for-networks, "네트워크 흐름을 자세히 분석합니다. 어떤 서버끼리 통신하는지 알아야 할 때 함께 씁니다."]
     - [network-observability, "ISP와 퍼블릭 클라우드 구간까지 보려면 따로 사는 제품입니다."]
   license_status: included
   license_metric: VCF, VVF, VCF Edge 코어에 포함
   license_text: VVF에는 기능이 줄어든 VCF Operations for VVF가 들어 있습니다. VCF의 운영 도구로는 VCF와 VCF Edge 코어만 관리할 수 있습니다.
   restrictions:
     - VCF와 VCF Edge를 함께 관리할 때는 관리하는 코어 수가 산 코어 수를 넘으면 안 됩니다.
-    - VVF에서는 인증서, 비밀번호, 구성 차이 관리를 쓸 수 없습니다.
+    - VVF에서는 인증서, 비밀번호, 구성 차이 관리와 실시간 예측 용량 관리, 규정 준수 관리를 쓸 수 없습니다.
   spd: vcf-spd
-  documentation: [compare, vcf-components, vcf-lcm]
-  verified_at: 2026-12-27
+  documentation: [ops-overview, ops-operate, ops-capacity, ops-proxy, compare, vcf-components, vcf-lcm]
+  verified_at: 2026-12-29
   aliases: [vRealize Operations, Aria Operations]
   related_tags: []
 
@@ -200,33 +267,54 @@
   icon: view-grid-add
   weight: 5
   description: 조직별로 가상 머신, 쿠버네티스, 네트워크를 신청해 쓰게 하는 셀프서비스 포털입니다.
-  overview: >-
-    관리자가 자원과 정책을 정해 두면 사용자는 포털이나 API로 필요한 것을 직접 만듭니다.
-    예전 이름은 VMware Aria Automation입니다.
+  overview: |-
+    VCF Automation은 사내 클라우드의 신청 창구입니다. 관리자가 조직마다 쓸 수 있는 자원과 규칙을 정해 두면, 사용자는 포털에서 가상 머신, 쿠버네티스 클러스터, 네트워크, 데이터베이스를 직접 만들어 씁니다.
+
+    이런 창구가 없으면 개발팀이 요청서를 보내고 운영팀이 vCenter에서 하나씩 만들어 줘야 합니다. VCF Automation은 자주 쓰는 구성을 양식으로 만들어 두고, 승인과 사용 기간 같은 규칙을 자동으로 적용합니다. 예전 이름은 VMware Aria Automation, 그 전에는 vRealize Automation입니다.
+
+    조직은 두 종류이고 할 수 있는 일이 다릅니다. All Apps 조직은 Supervisor 위에서 가상 머신과 쿠버네티스를 모두 다루는 방식입니다. VM Apps 조직은 Aria Automation을 쓰던 고객이 기존 방식을 이어 가도록 남긴 것입니다. 서버 상태와 비용을 보는 일은 VCF Operations가 맡습니다.
+  uses:
+    - ["VM 신청을 직접 처리하게 할 때", "사용자가 카탈로그에서 양식을 채우면 정해 둔 구성대로 가상 머신이 만들어집니다."]
+    - ["부서별로 자원을 나눌 때", "조직마다 CPU, 메모리, 스토리지 한도를 주고 네트워크와 권한을 분리합니다."]
+    - ["쿠버네티스를 여러 팀이 쓸 때", "팀이 VKS 클러스터를 직접 만들고, 관리자는 정책과 백업을 한곳에서 관리합니다."]
+    - ["안 쓰는 자원이 쌓일 때", "사용 기간을 정해 두면 기간이 끝난 자원을 지우고 회수합니다."]
+    - ["코드로 인프라를 만들 때", "Terraform이나 API, 명령줄로 같은 자원을 만듭니다."]
+  how: |-
+    먼저 전체 관리자가 vCenter, NSX, Supervisor를 지역으로 묶고 조직을 만들어 한도를 줍니다. 조직 관리자는 프로젝트를 만들고, 카탈로그와 정책을 준비합니다.
+
+    사용자가 자원을 신청하면 VCF Automation이 정책을 확인하고, 승인이 필요하면 승인자에게 보냅니다. 통과한 신청은 Supervisor와 NSX가 실제 가상 머신, 쿠버네티스, 네트워크로 만듭니다. VM Apps 조직은 Supervisor 대신 연결해 둔 vCenter에 만듭니다.
   features:
-    - [조직 관리, "사업부나 고객별로 자원, 네트워크, 권한을 나눕니다."]
-    - [카탈로그와 블루프린트, "자주 쓰는 구성을 양식으로 만들어 신청받습니다."]
-    - [클라우드 서비스, "All Apps 조직에서는 가상 머신, 쿠버네티스, 볼륨, 데이터베이스, Harbor를 Kubernetes 방식 API로 만듭니다."]
-    - [정책, "승인, 사용 기간, 이름 규칙 같은 기준을 겁니다."]
-    - [VKS 여러 대 관리, "클러스터 목록, 정책, 백업을 한곳에서 관리합니다."]
+    - ["조직과 프로젝트", "사업부나 고객을 조직으로 나누고, 그 안에서 팀별 프로젝트로 다시 나눕니다. 조직마다 로그인 계정을 따로 연결합니다."]
+    - ["카탈로그와 블루프린트", "필요한 자원을 적은 설계도(블루프린트)를 관리자가 만들어 카탈로그에 올립니다. 사용자는 양식만 채웁니다."]
+    - ["클라우드 서비스", "All Apps 조직에서 가상 머신, 쿠버네티스, 볼륨, 네트워크, 데이터베이스, Harbor, AI 작업을 화면, 명령줄, API로 만듭니다."]
+    - ["정책", "승인받을 사람, 최대 사용 기간, 만든 뒤 할 수 있는 작업을 정합니다. 만들 수 있는 자원의 종류와 설정도 제한합니다."]
+    - ["자원 한도", "조직이 쓸 지역과 CPU, 메모리, 스토리지 양을 정합니다. All Apps 조직에만 적용됩니다."]
+    - ["VKS 여러 대 관리", "클러스터 목록, 정책, 추가 기능, 백업을 한곳에서 관리합니다. VM Apps 조직에서는 쓸 수 없습니다."]
+    - ["네트워크 셀프서비스", "조직이 자기 VPC를 직접 만듭니다. 9.1부터 vDefend 방화벽과 Avi 로드 밸런서 관리도 조직에 맡길 수 있습니다."]
+    - ["작업 자동화", "이벤트가 생기면 VCF Operations orchestrator의 작업을 실행해 사내 시스템과 잇습니다."]
   architecture:
-    - [사용자, "포털, CLI, Terraform, API"]
-    - [VCF Automation, "조직, 카탈로그, 정책"]
-    - [Supervisor와 NSX, "가상 머신, 쿠버네티스, 네트워크를 실제로 만드는 곳"]
+    - ["사용자", "조직 포털, 명령줄, Terraform, API로 신청합니다."]
+    - ["VCF Automation", "조직, 카탈로그, 정책, 승인을 처리합니다."]
+    - ["Supervisor와 NSX", "가상 머신, 쿠버네티스, 네트워크를 실제로 만듭니다."]
+    - ["vSphere와 vSAN", "만들어진 자원이 돌아가는 서버와 스토리지입니다."]
   related_products:
     - [vcf-operations, "운영팀이 쓰는 도구입니다. 상태와 비용을 봅니다."]
     - [supervisor, "All Apps 조직의 자원은 Supervisor를 거쳐 만들어집니다."]
     - [vdefend, "보안 그룹과 방화벽 정책을 신청받으려면 vDefend가 필요합니다."]
     - [avi, "로드 밸런서를 신청받으려면 Avi가 필요합니다."]
+    - [automic-automation, "이름은 비슷하지만 자원을 만드는 포털이 아닙니다. 여러 시스템의 업무 작업을 순서대로 실행합니다."]
   license_status: included
   license_metric: VCF, VCF Edge 코어에 포함
-  license_text: VVF에는 없습니다. VVF에는 VCF Operations orchestrator만 들어 있습니다.
+  license_text: "VCF와 VCF Edge에 들어 있어 따로 사지 않습니다. VVF에는 없습니다. VVF에는 VCF Operations orchestrator만 들어 있습니다."
   restrictions:
-    - VCF와 VCF Edge로 산 코어만 관리할 수 있습니다.
-    - 방화벽과 Avi 연동 기능은 해당 제품을 따로 사야 열립니다.
+    - "VCF와 VCF Edge로 산 코어만 관리할 수 있습니다."
+    - "방화벽과 Avi 연동 기능은 해당 제품을 따로 사야 열립니다."
+    - "All Apps 조직은 Supervisor를 켠 클러스터가 있어야 합니다."
+    - "9.1.1부터 VM Apps 조직에서 AWS, Azure, Google Cloud 자원을 직접 관리하는 기능이 기본으로 꺼져 있고, 앞으로 없어질 기능으로 바뀌었습니다."
+    - "VCF Automation에서 설치하는 Argo CD 서비스는 9.1.1 기준 미리보기 단계입니다."
   spd: vcf-spd
-  documentation: [vcfa-overview, vcfa-org, compare]
-  verified_at: 2026-12-27
+  documentation: [vcfa-overview, vcfa-services, vcfa-org, vcfa-policies, vcfa-quota, vcfa-events, vcfa-terraform, vks-multicluster, vcfa-new-91, vcfa-notes-911, compare]
+  verified_at: 2026-12-29
   aliases: [vRealize Automation, Aria Automation]
   related_tags: []
 
@@ -236,30 +324,53 @@
   icon: share
   weight: 6
   description: 가상 네트워크와 물리 네트워크의 흐름을 함께 보여 주는 분석 도구입니다.
-  overview: >-
-    어떤 가상 머신이 어디와 통신하는지 흐름 정보를 모아 보여 줍니다.
-    방화벽 정책을 만들기 전에 통신 관계를 확인하거나, 경로가 끊긴 곳을 찾을 때 씁니다.
+  overview: |-
+    VCF Operations for Networks는 어떤 가상 머신이 어디와 통신하는지 보여 주는 네트워크 분석 도구입니다. 통신 기록과 장비 설정을 모아 두 서버 사이의 경로, 앱을 이루는 서버 묶음, 필요한 방화벽 규칙을 알려 줍니다.
+
+    가상 네트워크와 물리 스위치는 관리 화면이 따로라, 연결이 안 될 때 어디에서 막혔는지 찾기 어렵습니다. 방화벽 규칙을 새로 만들 때도 실제 통신 관계를 모르면 업무를 끊을 수 있습니다. 이 도구는 양쪽을 한 화면에 이어서 보여 줍니다. 예전 이름은 vRealize Network Insight, Aria Operations for Networks입니다.
+
+    VCF에 들어 있지만 저절로 쓸 수 있는 것은 아니고 별도 가상 머신으로 설치해야 합니다. 통신을 막는 제품도 아닙니다. 추천 규칙을 실제로 적용하는 것은 vDefend 같은 방화벽입니다.
+  uses:
+    - ["두 서버가 통신되지 않을 때", "출발지부터 목적지까지 거치는 가상, 물리 장비를 한 경로로 보고 끊긴 곳을 찾습니다."]
+    - ["방화벽 규칙을 만들 때", "실제 통신 기록을 바탕으로 추천 규칙을 받아 검토합니다."]
+    - ["앱 구성을 모를 때", "통신 관계를 분석해 같은 앱에 속한 가상 머신을 묶어 줍니다."]
+    - ["데이터센터를 옮길 때", "함께 옮겨야 할 가상 머신을 묶어 순서를 정하고 HCX로 넘깁니다."]
+    - ["쿠버네티스 통신을 볼 때", "VKS 클러스터의 Pod 사이 통신과 외부 통신을 봅니다."]
+  how: |-
+    플랫폼과 수집기를 가상 머신으로 설치하고 vCenter, NSX, 물리 스위치와 방화벽을 대상으로 등록합니다. vSphere Distributed Switch는 IPFIX 형식으로, 물리 장비는 NetFlow 같은 형식으로 통신 기록을 수집기에 보냅니다.
+
+    수집기가 모은 기록과 장비 설정을 플랫폼이 합쳐 경로, 앱 묶음, 추천 규칙을 계산합니다. 운영자는 전용 화면이나 VCF Operations에서 결과를 봅니다.
   features:
-    - [흐름 분석, "vSphere Distributed Switch와 물리 장비의 흐름 정보를 모읍니다."]
-    - [경로 확인, "NSX 가상 네트워크와 물리 스위치를 한 경로로 보여 줍니다."]
-    - [애플리케이션 찾기, "이름, 태그, CSV로 통신하는 묶음을 애플리케이션으로 정리합니다."]
-    - [이전 계획, "함께 옮겨야 하는 가상 머신을 통신 관계로 찾습니다."]
+    - ["흐름 분석", "vSphere Distributed Switch와 NSX, 물리 장비가 보내는 통신 기록을 모아 누가 얼마나 주고받는지 보여 줍니다."]
+    - ["경로 확인", "두 가상 머신 사이의 스위치, 라우터, 방화벽, 로드 밸런서를 한 그림으로 잇습니다. 쿠버네티스 서비스와 Pod 사이도 볼 수 있습니다."]
+    - ["애플리케이션 찾기", "통신 기록, 가상 머신 이름과 태그, ServiceNow 정보로 앱을 이루는 서버를 묶습니다."]
+    - ["방화벽 규칙 추천", "그룹 사이의 실제 통신을 보고 허용할 규칙을 제안합니다. vDefend를 도입하기 전 계획에 씁니다."]
+    - ["이전 계획", "9.1부터 통신량, 지연, 대역폭을 보고 옮길 묶음과 순서를 자동으로 만듭니다. 결과는 HCX로 넘깁니다."]
+    - ["문제 찾기 안내", "문제가 생긴 대상과 연결된 것을 그림으로 잇고, 이상이 보이는 지표와 경보를 표시합니다."]
+    - ["네트워크 지도", "전체 네트워크를 그림으로 보여 주고, 정해 둔 연결 조건이 지켜지는지 주기적으로 검사합니다. 가장 큰 XL 크기로 설치해야 쓸 수 있습니다."]
+    - ["VCF Operations 연결", "경보와 흐름 정보를 VCF Operations 화면에서 함께 봅니다."]
   architecture:
-    - [플랫폼, "수집한 데이터를 처리하고 화면을 보여 주는 노드 또는 클러스터"]
-    - [수집기, "vCenter와 NSX Manager에서 데이터를 받아 플랫폼으로 전달"]
-    - [대상, "vCenter, NSX, 물리 스위치와 방화벽"]
+    - ["화면", "전용 화면과 VCF Operations의 네트워크 화면"]
+    - ["플랫폼", "모은 데이터를 분석하는 노드 한 대 또는 클러스터. VCF 전체에 하나를 둡니다."]
+    - ["수집기", "대상에서 설정과 통신 기록을 받아 플랫폼으로 보냅니다."]
+    - ["대상", "vCenter, NSX, VKS, 물리 스위치와 방화벽"]
   related_products:
-    - [vcf-operations, "네트워크 분석을 더하는 관계입니다."]
-    - [vdefend, "세그먼트 정책을 계획할 때 함께 씁니다. vDefend는 따로 삽니다."]
+    - [vcf-operations, "서버와 가상 머신 전체의 상태, 용량, 비용을 봅니다. 이 도구는 네트워크 분석을 더합니다."]
+    - [vdefend, "추천받은 규칙으로 통신을 실제로 막는 방화벽입니다. vDefend는 따로 삽니다."]
     - [avi, "Avi 상태를 함께 보려면 Avi를 따로 사야 합니다."]
+    - [network-observability, "ISP와 퍼블릭 클라우드 구간까지 보려면 따로 사는 제품입니다."]
   license_status: included
   license_metric: VCF, VCF Edge 코어에 포함
-  license_text: VVF에는 없습니다.
+  license_text: "VCF와 VCF Edge에 들어 있어 따로 사지 않습니다. VCF나 VCF Edge로 산 코어만 관리할 수 있습니다. VVF에는 없습니다."
   restrictions:
-    - vDefend와 Avi 연동 화면은 그 제품을 산 뒤에 쓸 수 있습니다.
+    - "vDefend와 Avi 연동 화면은 그 제품을 산 뒤에 쓸 수 있습니다."
+    - "9.1.1부터 AWS와 Azure를 대상으로 추가할 수 없습니다. 업그레이드하면 등록해 둔 AWS, Azure의 수집도 멈춥니다."
+    - "플랫폼을 클러스터로 늘리는 것은 처리량을 위한 것이고 장애 대비가 되지는 않습니다."
+    - "한 대 구성은 가장 큰 크기에서 가상 머신 1만 대까지 다룹니다. 메모리 64GB와 디스크 2TB가 필요합니다."
+    - "한 대 구성에서 통신 기록으로 앱을 찾는 기능은 가장 큰 크기에서만 됩니다."
   spd: vcf-spd
-  documentation: [opsnet, compare]
-  verified_at: 2026-12-27
+  documentation: [opsnet, opsnet-path, opsnet-rules, opsnet-apps, opsnet-migration, opsnet-map, opsnet-ipfix, opsnet-notes-911, compare]
+  verified_at: 2026-12-29
   aliases: [vRealize Network Insight, Aria Operations for Networks]
   related_tags: []
 
@@ -269,45 +380,63 @@
   icon: chip
   weight: 7
   description: 서버에 ESX를 설치해 가상 머신을 실행하고 vCenter로 관리하는 가상화 제품입니다.
-  overview: >-
-    VCF와 VVF의 바탕입니다. ESX가 서버마다 가상 머신을 실행하고, vCenter가 여러 서버를 클러스터로 묶어 관리합니다.
+  overview: |-
+    vSphere는 물리 서버 한 대를 여러 대의 가상 머신으로 나눠 쓰게 하는 제품입니다. 서버에 직접 설치하는 ESX와, 여러 ESX를 묶어 관리하는 vCenter 두 가지로 이루어집니다. VCF와 VVF의 바탕이 되는 제품입니다.
+
+    서버마다 업무 하나씩 올리면 남는 CPU와 메모리를 다른 업무가 쓰지 못하고, 서버가 고장 나면 그 업무도 멈춥니다. vSphere는 서버 여러 대를 클러스터로 묶어 자원을 나눠 쓰고, 서버가 멈추면 가상 머신을 다른 서버에서 다시 켭니다.
+
+    예전에는 vSphere Standard, Enterprise Plus 같은 이름으로 따로 팔았습니다. 지금 공식 비교표는 그런 제품에서 옮겨 갈 제품으로 VVF와 VCF를 안내합니다. 쿠버네티스를 쓰게 하는 Supervisor와 VKS는 vSphere 위에서 동작하는 별도 구성요소입니다.
+  uses:
+    - ["서버 수를 줄일 때", "업무마다 따로 쓰던 서버를 가상 머신으로 바꿔 적은 수의 서버에 모읍니다."]
+    - ["서버를 점검해야 할 때", "실행 중인 가상 머신을 다른 서버로 옮기고 업무를 멈추지 않은 채 점검합니다."]
+    - ["서버 고장에 대비할 때", "고장 난 서버의 가상 머신을 남은 서버에서 자동으로 다시 켭니다."]
+    - ["GPU를 나눠 쓸 때", "GPU 하나를 여러 가상 머신이 나눠 써서 AI와 그래픽 작업을 돌립니다."]
   features:
-    - [가상 머신 실행, "ESX가 물리 서버의 CPU, 메모리, GPU를 가상 머신에 나눠 줍니다."]
-    - [클러스터 관리, "vCenter가 여러 ESX를 묶어 배치, 이동, 재시작을 맡습니다."]
-    - [무중단 패치, "Live Patching은 가상 머신을 옮기지 않고 ESX를 패치합니다."]
+    - ["가상 머신 실행", "ESX가 물리 서버의 CPU, 메모리, GPU를 가상 머신에 나눠 줍니다."]
+    - ["클러스터 관리", "vCenter가 여러 ESX를 묶어 가상 머신의 배치, 이동, 권한을 관리합니다."]
+    - ["무중단 이동", "vMotion으로 실행 중인 가상 머신을 다른 서버로 옮깁니다. Storage vMotion은 디스크를 다른 저장소로 옮깁니다."]
+    - ["장애 대응", "HA는 가상 머신을 다른 서버에서 다시 켜므로 잠깐 멈춥니다. 멈추면 안 되는 가상 머신은 Fault Tolerance로 보호합니다."]
+    - ["무중단 패치", "Live Patch는 가상 머신을 옮기거나 서버를 다시 켜지 않고 ESX를 패치합니다. 모든 패치에 되는 것은 아니고, 안 되는 패치는 점검 모드로 바꿔 다시 켭니다. TPM이 있는 서버는 9.1부터 됩니다."]
+    - ["보안", "가상 머신 디스크를 암호화하고, Microsoft Entra ID나 Okta 같은 외부 로그인과 연결합니다."]
   sections:
     - id: esx
       name: ESX / ESXi
-      text: 물리 서버에 바로 설치하는 하이퍼바이저입니다. 9.0부터 공식 문서는 ESXi 대신 ESX라는 이름을 씁니다.
-      sources: [vcf-components]
+      text: 물리 서버에 바로 설치하는 하이퍼바이저입니다. 운영체제 없이 서버를 켜면 ESX가 올라오고, 그 위에서 가상 머신을 실행합니다. 9.0부터 공식 문서는 ESXi 대신 ESX라는 이름을 씁니다.
+      sources: [vsphere-overview, vcf-components]
     - id: vcenter
       name: vCenter Server
-      text: ESX와 클러스터를 관리하는 서버입니다. VCF에서는 도메인마다 하나씩 있습니다. 라이선스에는 Instance 하나가 들어 있고, 같은 버전으로 올릴 권한이 있는 vSphere만 관리할 수 있습니다.
-      sources: [vcf-taxonomy, vcf-spd]
+      text: ESX와 클러스터를 관리하는 서버입니다. 여러 서버의 자원을 묶고, 가상 머신을 만들고 옮기는 작업을 여기에서 합니다. VCF에서는 도메인마다 하나씩 있습니다. 라이선스에는 Instance 하나가 들어 있고, 같은 버전으로 올릴 권한이 있는 vSphere만 관리할 수 있습니다.
+      sources: [vsphere-overview, vcf-taxonomy, vcf-spd]
     - id: vmotion
       name: vMotion
-      text: 실행 중인 가상 머신을 끄지 않고 다른 ESX로 옮깁니다. Storage vMotion은 디스크를 옮깁니다.
-      sources: [compare]
+      text: 실행 중인 가상 머신을 끄지 않고 다른 ESX로 옮깁니다. Storage vMotion은 디스크를 옮깁니다. 옮길 서버의 CPU가 가상 머신이 쓰던 기능을 모두 지원해야 합니다. 동시에 옮기는 작업마다 전용 대역폭 250Mbps가 필요하고, 서버 사이 왕복 지연은 150ms까지 됩니다.
+      sources: [vsphere-vmotion-net, vsphere-cpu, compare]
     - id: ha-drs
       name: HA / DRS
-      text: HA는 서버가 멈추면 가상 머신을 다른 서버에서 다시 켭니다. DRS는 부하를 보고 가상 머신을 나눠 놓습니다. VCF 도메인의 클러스터는 둘 다 켜야 합니다.
-      sources: [compare, vcf-taxonomy]
+      text: HA는 서버가 멈추면 가상 머신을 다른 서버에서 다시 켭니다. 서버들이 네트워크와 데이터스토어로 서로 살아 있는지 확인해 고장을 판단합니다. DRS는 부하를 보고 가상 머신을 나눠 놓습니다. VCF 도메인의 클러스터는 둘 다 켜야 합니다.
+      sources: [vsphere-ha, compare, vcf-taxonomy]
+  how: |-
+    서버마다 ESX를 설치하고 vCenter에 등록해 클러스터로 묶습니다. 가상 머신을 만들면 DRS가 여유 있는 서버를 골라 올리고, 한 서버에 부하가 몰리면 vMotion으로 옮깁니다.
+
+    서버가 멈추면 HA가 그 위의 가상 머신을 다른 서버에서 켭니다. HA는 여러 서버가 같은 저장소를 볼 수 있어야 하므로 vSAN이나 외부 공유 스토리지를 함께 씁니다.
   architecture:
-    - [vCenter, "클러스터, 권한, 배치 관리"]
-    - [클러스터, "HA와 DRS로 묶인 ESX 여러 대"]
-    - [ESX, "가상 머신을 실행하는 서버"]
+    - ["vCenter", "클러스터, 권한, 배치 관리"]
+    - ["클러스터", "HA와 DRS로 묶인 ESX 여러 대"]
+    - ["ESX", "가상 머신을 실행하는 서버"]
   related_products:
-    - [vsan, "ESX에 달린 디스크를 공유 스토리지로 묶습니다."]
+    - [vsan, "ESX에 달린 디스크를 공유 스토리지로 묶습니다. 외부 스토리지가 있으면 vSAN 없이도 vSphere를 씁니다."]
     - [supervisor, "vSphere 클러스터에서 쿠버네티스를 쓰게 합니다."]
+    - [vvf, "vSphere를 중심으로 묶은 라이선스입니다."]
     - [hyperarmor, "ESX 호스트 자체를 공격에서 보호하는 별도 제품입니다."]
   license_status: included
   license_metric: VCF, VVF, VCF Edge 코어에 포함
-  license_text: 세 기본 라이선스에 모두 들어 있습니다.
+  license_text: 세 기본 라이선스에 모두 들어 있습니다. Fault Tolerance, DRS, vGPU 같은 기능도 세 라이선스에서 똑같이 씁니다. DPU 지원과 Confidential Computing은 VVF에 없습니다.
   restrictions:
     - VMware Tools는 vSphere에서 실행하는 가상 머신에만 쓸 수 있습니다.
+    - VCF와 VCF Edge에서 Host Profiles와 Auto Deploy는 쓸 수 있지만 VCF Operations의 Fleet 관리와 통합되지 않습니다.
   spd: vcf-spd
-  documentation: [compare, vcf-components]
-  verified_at: 2026-12-27
+  documentation: [vsphere-overview, vsphere-ha, vsphere-livepatch, compare, vcf-components]
+  verified_at: 2026-12-29
   aliases: [ESX, ESXi, vCenter]
   related_tags: [vSphere]
 
@@ -317,28 +446,49 @@
   icon: database
   weight: 8
   description: ESX 서버에 달린 디스크를 모아 공유 스토리지로 쓰게 하는 소프트웨어입니다.
-  overview: >-
-    별도 스토리지 장비 없이 서버의 디스크로 데이터스토어를 만듭니다. 데이터를 몇 벌 둘지는 정책으로 정합니다.
+  overview: |-
+    vSAN은 ESX 서버마다 달린 디스크를 모아 클러스터 전체가 함께 쓰는 저장소 하나로 만드는 소프트웨어입니다. ESX 안에서 동작하므로 가상 머신을 따로 설치하지 않습니다.
+
+    고장 난 서버의 가상 머신을 다른 서버에서 켜려면 여러 서버가 같은 저장소를 볼 수 있어야 합니다. 보통은 별도의 스토리지 장비를 두는데, vSAN을 쓰면 서버의 디스크만으로 이 조건을 갖춥니다. 용량이 모자라면 디스크나 서버를 더합니다.
+
+    라이선스 용량을 헷갈리기 쉽습니다. 가상 머신이 실제로 쓴 양이 아니라 vSAN에 넣은 디스크의 전체 크기로 셉니다. 데이터를 여러 벌 두는 만큼 실제로 담을 수 있는 양은 그보다 적습니다.
+  uses:
+    - ["스토리지 장비를 두지 않을 때", "서버에 달린 디스크만으로 공유 저장소를 만들어 HA와 DRS를 씁니다."]
+    - ["지점에 서버가 두 대뿐일 때", "2노드 클러스터를 만들고, 판정을 맡는 Witness를 다른 곳에 둡니다."]
+    - ["건물 두 곳에 나눠 둘 때", "Stretched Cluster로 두 장소에 데이터를 함께 두어 한 곳이 멈춰도 이어 갑니다."]
+    - ["저장 공간만 늘릴 때", "저장 전용 vSAN 클러스터를 만들고 다른 클러스터가 네트워크로 연결해 씁니다."]
+    - ["S3 저장소가 필요할 때", "VCF에서 S3 방식의 오브젝트 저장소를 만들어 로그나 AI 데이터를 둡니다."]
   features:
-    - [정책으로 보호, "가상 머신마다 복제 수와 RAID 방식을 정책으로 정합니다."]
-    - [ESA와 OSA, "새 구조인 ESA와 기존 구조인 OSA를 모두 지원합니다."]
-    - [스냅샷과 복제, "변경할 수 없는 로컬, 원격 스냅샷과 vSAN 간 복제를 지원합니다."]
-    - [파일과 오브젝트, "파일 서비스를 제공하고, VCF에서는 S3 호환 오브젝트 스토리지도 씁니다."]
+    - ["정책으로 보호", "서버가 몇 대까지 고장 나도 괜찮을지와 RAID 방식을 가상 머신마다 정합니다. 정책을 고르면 vSAN이 거기에 맞춰 데이터를 나눠 둡니다."]
+    - ["ESA와 OSA", "ESA는 NVMe 디스크를 한 층으로 쓰는 새 구조이고, OSA는 캐시용과 저장용 디스크를 나누는 기존 구조입니다. 둘 다 지원합니다."]
+    - ["용량 줄이기", "압축과 중복 제거를 합니다. RAID 5나 RAID 6을 쓰면 똑같은 데이터를 두 벌 두는 방식보다 공간이 덜 듭니다."]
+    - ["암호화", "디스크에 저장된 데이터와 서버 사이를 오가는 데이터를 암호화합니다."]
+    - ["스냅샷과 복제", "바꿀 수 없는 스냅샷을 만들고 다른 vSAN으로 복제합니다. 클러스터 안에 두는 로컬 스냅샷은 ESA에서만 되고, OSA는 원격 복제만 됩니다."]
+    - ["파일과 iSCSI", "파일 공유를 만들고, 클러스터 밖의 물리 서버에 iSCSI로 저장소를 내줍니다."]
+    - ["랙 단위 보호", "서버를 랙별로 묶어 두면 랙 하나가 통째로 멈춰도 데이터가 남게 배치합니다."]
+    - ["오브젝트 스토리지", "S3 방식의 저장소를 제공합니다. VCF와 VCF Edge에만 있고 VVF에는 없습니다."]
+  how: |-
+    클러스터에서 vSAN을 켜고 서버마다 쓸 디스크를 고르면 데이터스토어 하나가 생깁니다. 가상 머신을 만들 때 스토리지 정책을 고르면, vSAN이 그 정책에 맞춰 데이터를 여러 서버에 나눠 저장합니다.
+
+    서버나 디스크가 고장 나면 남은 데이터로 계속 서비스하고, 여유 서버와 공간이 있으면 모자란 만큼 다시 만듭니다. 서버 사이에 데이터가 계속 오가므로 네트워크 속도가 성능에 영향을 줍니다.
   architecture:
-    - [가상 머신, "디스크마다 스토리지 정책 적용"]
-    - [vSAN 데이터스토어, "클러스터 전체의 디스크를 한 저장소로 표시"]
-    - [ESX의 디스크, "서버마다 달린 NVMe, SSD"]
+    - ["가상 머신", "디스크마다 스토리지 정책 적용"]
+    - ["vSAN 데이터스토어", "클러스터 전체의 디스크를 한 저장소로 표시"]
+    - ["ESX의 디스크", "서버마다 달린 디스크. ESA는 NVMe만 쓰고, OSA는 SATA와 SAS도 씁니다."]
   related_products:
-    - [vsphere, "vSAN은 ESX 안에서 동작합니다."]
+    - [vsphere, "vSAN은 ESX 안에서 동작합니다. vCenter에서 관리합니다."]
+    - [vcf-disaster-recovery, "vSAN 스냅샷과 복제를 다른 사이트의 재해 복구에 씁니다."]
     - [live-recovery, "vSAN 사이버 복구 클러스터를 쓰려면 Live Recovery가 필요합니다."]
   license_status: included
   license_metric: "코어당 VCF 1TiB, VVF 0.25TiB, VCF Edge 1TiB 포함. 추가 용량은 TiB 단위 구독"
-  license_text: 들어 있는 용량을 넘기면 추가 용량을 삽니다. 추가 용량은 vSAN이 차지한 물리 디스크 전체를 기준으로 셉니다.
+  license_text: 들어 있는 용량을 넘기면 추가 용량을 삽니다. 용량은 가상 머신이 쓴 양이 아니라 vSAN이 차지한 물리 디스크 전체를 기준으로 셉니다. 예를 들어 VCF 500코어를 사면 500TiB가 들어 있고, 디스크를 모두 합쳐 700TiB를 넣으면 200TiB를 더 삽니다. Witness용 가상 머신에는 라이선스가 따로 필요 없습니다.
   restrictions:
     - 용량은 그 라이선스의 vSphere가 설치된 코어끼리만 합쳐 쓸 수 있습니다.
+    - VCF 자동화로 만드는 클러스터는 3노드부터입니다. 2노드는 직접 만들어야 하고 Witness가 필요합니다. 한 클러스터는 64노드까지입니다.
+    - 추가 용량은 VCF나 VVF 구독에 더해서 씁니다. 2023년 12월 13일 전에 산 이전 vSphere와 VCF에는 지원 계약이 끝날 때까지만 함께 쓸 수 있습니다.
     - 추가 용량의 SPD는 VCF와 VVF만 적고 있는데, 비교표는 VCF Edge에도 표시합니다. VCF Edge는 구매 전에 확인해야 합니다.
   spd: vsan-spd
-  documentation: [compare, vcf-spd, vvf-spd]
-  verified_at: 2026-12-27
+  documentation: [vsan-overview, vsan-raid, pnr-vsan, vsan-license, compare, vcf-spd, vvf-spd]
+  verified_at: 2026-12-29
   aliases: []
   related_tags: [vSAN]

@@ -2,7 +2,7 @@
 # products: 제품 id(data/products) / tags: 제품과 관계없이 이 주제에 넣을 태그 / items: 화면에 보여 줄 세부 항목
 # items 칸: [이름, 제품 id, 제품 안 항목 id(없으면 빈 칸)]
 # sets: 제품이 많은 주제를 다시 나눈 것. products와 items를 이 안에 적습니다. / addon: true면 첫 화면 맨 아래에 넓은 카드로 나옵니다.
-# sets의 text: 묶음 설명 / more: true면 첫 화면에 이름 대신 개수만 / past: true면 첫 화면에서 뺍니다.
+# sets의 text: 묶음 설명
 # old: 합쳐서 없어진 주제의 id. 옛 주소를 이 주제로 넘깁니다.
 # concepts: 특정 제품의 기능이 아닌 일반 기술 주제
 - id: vmware
@@ -13,7 +13,7 @@
     - id: vcf
       name: VMware Cloud Foundation
       icon: cloud
-      description: 가상화, 스토리지, 네트워크, 쿠버네티스, 운영 도구를 한데 묶은 라이선스
+      description: 회사 안에 클라우드를 통째로 만드는 제품입니다. 서버, 스토리지, 네트워크를 소프트웨어로 묶고 설치, 업데이트, 자원 신청까지 한 체계로 운영합니다.
       old: [virtualization-storage, kubernetes, networking, vcf-edge]
       sets:
         - name: 구조와 운영 도구
@@ -57,7 +57,7 @@
     - id: vvf
       name: VMware vSphere Foundation
       icon: server
-      description: vSphere를 중심으로 VCF보다 작게 구성한 라이선스
+      description: 서버 가상화가 중심인 제품입니다. 가상 머신과 쿠버네티스를 운영할 수 있고, VCF에 있는 네트워크 가상화와 자원 신청 포털은 빠져 있습니다.
       sets:
         - { name: 구성과 VCF와 다른 점, products: [vvf] }
         - { name: VVF에 들어 있는 제품, products: [vsphere, vsan, vks, supervisor, vcf-operations, vcf-disaster-recovery] }
@@ -65,7 +65,7 @@
     - id: tanzu
       name: Tanzu
       icon: collection
-      description: 앱 플랫폼, Tanzu Hub, 데이터 제품과 TAP 기록
+      description: 개발자가 만든 앱을 빌드해 배포하고 운영하는 플랫폼입니다. 데이터를 모아 분석하는 제품도 Tanzu 이름으로 나옵니다.
       products: [tanzu-platform, tanzu-hub, tanzu-application-platform, tanzu-data-intelligence, application-advisor, tanzu-build-service]
       items:
         - [Tanzu Platform, tanzu-platform, ""]
@@ -83,14 +83,14 @@
     - id: truesource
       name: TrueSource
       icon: badge-check
-      description: Spring, 데이터 엔진, 검증된 오픈소스의 기술 지원
+      description: 오픈소스를 기업에서 오래 쓰도록 돕는 제품입니다. Spring과 데이터베이스, 라이브러리의 검증된 배포본과 기술 지원을 제공합니다.
       products: [truesource-spring-enterprise, truesource-trusted-artifacts, truesource-data-services, data-services-manager, truesource-hub]
       tags: [TrueSource]
       compare: [tanzu-platform-truesource, hub]
     - id: add-on
       name: 추가 SKU
       icon: view-grid-add
-      description: VCF와 VVF에 들어 있지 않아 필요할 때만 더 사는 제품
+      description: VCF와 VVF만으로 부족할 때 골라서 더 사는 제품입니다. 고급 로드 밸런서, 방화벽, ESX 서버 보호, 랜섬웨어 복구처럼 기본 라이선스에 없는 것을 모았습니다.
       old: [security, recovery-compliance, private-ai, identity, operations]
       addon: true
       sets:
@@ -120,10 +120,8 @@
           products: [vsan]
         - name: 다른 Broadcom 제품
           text: VCF의 기능이 아니라 원래 따로 있던 제품입니다. Broadcom이 VCF 고객에게도 팔아서 공식 비교표에 함께 나옵니다.
-          more: true
           products: [agentminder, privileged-access-management, network-observability, automic-automation, valueops]
         - name: 이전 제품
-          past: true
           products: [advanced-cyber-compliance]
       compare: [nsx-lb-avi, nsx-vdefend, hyperarmor-vdefend-avi, vcf-dr-live-recovery, pais-paif]
 

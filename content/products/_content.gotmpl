@@ -1,4 +1,4 @@
-{{- /* data/products, data/comparisons.yaml로 제품 페이지와 비교 페이지를 만듭니다. 제품을 더할 때 이 파일은 고치지 않아도 됩니다. */ -}}
+{{- /* data/products, data/comparisons.yaml로 제품 페이지와 비교 페이지를 만듭니다. 제품을 더할 때 이 파일은 고치지 않아도 됩니다. publishDate를 지난 날짜로 둔 것은 확인일을 오늘로 적었을 때 시차 때문에 페이지가 빠지지 않게 하려는 것입니다. */ -}}
 {{- $families := slice
   (dict "id" "vmware" "title" "VMware" "text" "VCF와 VVF, 그리고 여기에 붙여 쓰는 네트워크, 보안, 복구, AI 제품입니다.")
   (dict "id" "tanzu" "title" "Tanzu" "text" "앱 플랫폼, 데이터 제품, Spring 업그레이드 도구입니다.")
@@ -10,18 +10,20 @@
 {{- end -}}
 {{- range $file, $list := hugo.Data.products -}}
   {{- range $list -}}
-    {{- $md := printf "## 개요\n\n%s\n\n## 주요 기능\n\n{{< product features >}}\n\n" .overview -}}
+    {{- $md := printf "## 어떤 제품인가요\n\n%s\n\n" .overview -}}
+    {{- if .uses }}{{ $md = printf "%s## 이럴 때 씁니다\n\n{{< product uses >}}\n\n" $md }}{{ end -}}
+    {{- $md = printf "%s## 주요 기능\n\n{{< product features >}}\n\n" $md -}}
     {{- with .sections -}}
       {{- $md = printf "%s## 세부 항목\n\n" $md -}}
       {{- range . }}{{ $md = printf "%s### %s {#%s}\n\n%s\n\n{{< product section %q >}}\n\n" $md .name .id .text .id }}{{ end -}}
     {{- end -}}
-    {{- if .architecture }}{{ $md = printf "%s## 구조와 동작 방식\n\n{{< product architecture >}}\n\n" $md }}{{ end -}}
+    {{- if .architecture }}{{ $md = printf "%s## 구조와 동작 방식\n\n%s\n\n{{< product architecture >}}\n\n" $md (.how | default "") }}{{ end -}}
     {{- if .related_products }}{{ $md = printf "%s## 다른 제품과의 관계\n\n{{< product related >}}\n\n" $md }}{{ end -}}
     {{- $md = printf "%s## 라이선스와 포함 범위\n\n%s\n\n{{< product license >}}\n\n" $md .license_text -}}
     {{- if or .restrictions .license_check }}{{ $md = printf "%s## 지원 조건과 제한 사항\n\n{{< product limits >}}\n" $md }}{{ end -}}
     {{- $title := .name -}}
     {{- $.AddPage (dict "kind" "page" "path" (printf "%s/%s" .family .id) "title" $title "linkTitle" (.short | default .name) "weight" .weight
-      "dates" (dict "lastmod" (time.AsTime .verified_at))
+      "dates" (dict "lastmod" (time.AsTime .verified_at) "publishDate" (time.AsTime "2026-01-01"))
       "description" .description "params" (dict "product" .id)
       "content" (dict "mediaType" "text/markdown" "value" $md)) -}}
   {{- end -}}

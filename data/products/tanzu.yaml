@@ -5,33 +5,52 @@
   icon: collection
   weight: 30
   description: 개발자가 앱을 올리면 빌드, 실행, 데이터베이스 연결까지 맡아 주는 애플리케이션 플랫폼입니다.
-  overview: >-
-    개발자는 명령 하나로 앱을 올리고, 플랫폼 팀은 실행 환경을 관리합니다.
-    앱에 붙일 데이터베이스와 메시지 큐도 이 안에서 만듭니다.
+  overview: |-
+    Tanzu Platform은 개발자가 만든 앱을 올리면 실행까지 맡아 주는 플랫폼입니다. 개발자가 소스가 있는 폴더에서 cf push 명령을 실행하면, 플랫폼이 실행에 필요한 것을 채워 컨테이너로 만들고 여러 서버에 나눠 띄웁니다.
+
+    이런 플랫폼이 없으면 앱마다 서버를 준비하고, 실행 환경을 설치하고, 데이터베이스 접속 정보를 옮겨 적어야 합니다. Tanzu Platform에서는 플랫폼 팀이 실행 환경과 서비스 목록을 미리 준비하고, 개발자는 앱에만 신경 씁니다.
+
+    이름이 비슷한 Tanzu Application Platform(TAP)과는 다른 제품입니다. 이 제품은 Tanzu Application Service, 그 전의 Pivotal Cloud Foundry를 이은 것입니다. 앱을 가상 머신 위에서 돌리는 방식이 기본이고, 11.0부터는 VKS 쿠버네티스 위에서도 같은 명령으로 돌립니다.
+  uses:
+    - ["앱을 자주 배포할 때", "개발자가 서버를 신청하지 않고 명령 하나로 앱을 올리고 바꿉니다."]
+    - ["앱에 데이터베이스가 필요할 때", "서비스 목록에서 골라 만들고 앱에 연결합니다. 접속 정보는 플랫폼이 앱에 넣어 줍니다."]
+    - ["접속이 몰리는 시간이 있을 때", "CPU 사용량이나 일정에 맞춰 앱 개수를 자동으로 늘리고 줄입니다."]
+    - ["사내에서 AI 앱을 만들 때", "사내 서버에서 도는 언어 모델을 서비스 목록에서 골라 앱에 연결합니다."]
+    - ["여러 팀이 한 플랫폼을 쓸 때", "조직과 공간(org, space)으로 나눠 팀마다 앱과 서비스를 따로 둡니다."]
+  how: |-
+    개발자가 cf push를 실행하면 소스가 플랫폼에 올라갑니다. 플랫폼은 빌드팩으로 언어와 라이브러리를 채워 실행할 수 있는 묶음을 만들고, 이것을 앱을 돌리는 가상 머신(Diego Cell)에 컨테이너로 띄웁니다. 컨테이너가 멈추면 정해 둔 개수를 맞추려고 다시 띄웁니다.
+
+    밖에서 들어온 요청은 로드 밸런서를 지나 Gorouter가 받아 해당 앱으로 보냅니다. 플랫폼 팀은 Tanzu Operations Manager로 구성요소를 설치하고 업데이트하며, 이렇게 만든 실행 환경 하나를 foundation이라고 부릅니다.
   features:
-    - [앱 올리기, "소스를 올리면 실행 환경을 만들어 앱을 띄웁니다."]
-    - [서비스 연결, "데이터베이스, 메시지 큐, Spring 서비스를 앱에 붙입니다."]
-    - [TKGi, "쿠버네티스 클러스터를 만드는 제품이 함께 들어 있습니다."]
+    - ["앱 올리기", "소스를 올리면 언어를 알아내 실행 환경을 만들고 앱을 띄웁니다. 컨테이너 이미지를 그대로 올릴 수도 있습니다."]
+    - ["자동 복구와 분산", "같은 앱을 여러 서버에 나눠 띄우고, 멈춘 앱은 다시 띄웁니다. 11.0부터는 서버를 늘린 뒤 앱을 다시 고르게 나눌 수 있습니다."]
+    - ["자동 확장", "App Autoscaler가 CPU 같은 지표나 일정에 맞춰 앱 개수를 늘리고 줄입니다."]
+    - ["데이터 서비스", "Postgres, MySQL, Valkey, RabbitMQ, Kafka 같은 서비스를 만들어 앱에 붙입니다. 가상 머신에 두는 방식과 쿠버네티스에 두는 방식이 있는 서비스도 있습니다."]
+    - ["Spring 서비스", "설정을 모아 두는 Config Server, 앱끼리 서로 찾게 하는 Service Registry, API Gateway를 서비스로 씁니다."]
+    - ["AI Services", "언어 모델을 사내 가상 머신에서 돌려 앱에 제공합니다. 시험할 때는 GPU 없이 CPU로도 돌릴 수 있지만 느립니다."]
+    - ["보안과 점검", "비밀번호와 인증서를 CredHub에 보관하고 바꿔 줍니다. 앱 파일의 악성코드 검사와 보안 기준 점검 기능도 있습니다."]
+    - ["VKS에서 앱 실행", "11.0에 새로 들어왔습니다. cf push는 그대로 쓰고, 앱을 돌릴 곳을 가상 머신과 VKS 가운데서 고릅니다."]
   architecture:
-    - [Tanzu Hub, "앱과 실행 환경을 보는 대표 화면"]
-    - [Elastic Application Runtime, "앱을 실행하는 환경(foundation)"]
-    - [Tanzu Operations Manager, "구성요소 설치와 업데이트"]
-    - [인프라, "vSphere 등"]
+    - ["Tanzu Hub", "앱과 실행 환경을 보고 관리하는 대표 화면"]
+    - ["Elastic Application Runtime", "앱을 실행하는 환경(foundation). 개발자는 cf CLI로 앱을 올립니다."]
+    - ["Tanzu Operations Manager", "실행 환경과 데이터 서비스를 타일 단위로 설치하고 업데이트합니다. 새 이름은 Foundation Core이고, 문서에는 두 이름이 함께 나옵니다."]
+    - ["인프라", "vSphere, AWS, Azure, GCP 같은 가상 머신을 만드는 곳"]
   related_products:
-    - [tanzu-hub, "대표 관리 화면입니다."]
-    - [tanzu-data-intelligence, "데이터 제품을 플랫폼 없이 따로 쓰려면 이 라이선스입니다."]
-    - [truesource-spring-enterprise, "Spring 앱의 지원만 필요하면 이 라이선스입니다."]
+    - [tanzu-hub, "이 플랫폼을 보고 관리하는 화면입니다."]
+    - [tanzu-data-intelligence, "데이터 제품을 플랫폼 없이 가상 머신이나 쿠버네티스에 직접 설치하는 라이선스입니다. 앱이 Tanzu Platform에서 돌면 플랫폼의 데이터 서비스를, 아니면 이쪽을 씁니다."]
+    - [truesource-spring-enterprise, "앱을 돌리는 환경은 그대로 두고 Spring의 패치와 기술 지원만 필요할 때 쓰는 라이선스입니다."]
+    - [tanzu-application-platform, "이름이 비슷한 이전 제품입니다. 쿠버네티스 위에서 빌드와 배포 과정을 이어 주던 제품이고 구조가 다릅니다."]
   license_status: separate
-  license_metric: Tanzu Platform 유닛(앱 또는 서비스 인스턴스 1개에 6유닛), 구독
-  license_text: 앱과 서비스 인스턴스를 합쳐 최소 100개를 할당해야 합니다.
-  license_check: VVF에서도 Advanced Service로 살 수 있는지(비교표와 기술 문서가 다름)
+  license_metric: "Tanzu Platform 유닛(앱 인스턴스 또는 서비스 인스턴스 1개에 6유닛), 구독"
+  license_text: "앱 개수가 아니라 띄운 앱 인스턴스와 만든 서비스 인스턴스의 수로 셉니다. 둘을 합쳐 최소 100개, 곧 600유닛을 할당해야 합니다. 라우터처럼 플랫폼을 돌리는 데 쓰는 구성요소는 세지 않습니다. 함께 들어 있는 TKGi는 1코어에 1유닛, AI용 데이터 기반은 1코어에 6유닛입니다."
+  license_check: "VVF에서도 Advanced Service로 살 수 있는지(비교표와 기술 문서가 다름)"
   restrictions:
-    - Core, Data, Image, Spring Services는 Tanzu Platform 위에서만 쓸 수 있습니다.
-    - 들어 있는 Greenplum과 GemFire는 AI용 데이터 기반으로만 쓸 수 있습니다.
-    - 사용량 데이터를 매달 말 이후 10일 안에 보내야 합니다.
+    - "Core, Data, Image, Spring Services는 Tanzu Platform 위에서만 쓸 수 있습니다."
+    - "들어 있는 Greenplum과 GemFire는 AI용 데이터 기반으로만 쓸 수 있습니다. 다른 용도로 쓰려면 라이선스를 따로 사야 합니다."
+    - "사용량 데이터를 매달 말 이후 10일 안에 보내야 합니다."
   spd: tp-spd
-  documentation: [tp-docs, vcf-advanced, compare]
-  verified_at: 2026-12-27
+  documentation: [tp-docs, tp-notes, tp-names, tp-heritage, tp-ear, tp-staging, tp-autoscaler, tp-ai, vcf-advanced, compare]
+  verified_at: 2026-12-29
   aliases: [Tanzu Application Service, Pivotal Cloud Foundry]
   related_tags: []
 
@@ -41,27 +60,50 @@
   icon: view-boards
   weight: 31
   description: 여러 실행 환경의 앱 상태와 알려진 취약점을 한 화면에서 보는 Tanzu Platform의 관리 화면입니다.
-  overview: >-
-    실행 중인 앱의 상태, 사용량, 취약점(CVE)과 Spring 버전을 모아 봅니다.
-    Tanzu에 배포하지 않은 앱도 라이브러리 목록을 보내면 취약점을 볼 수 있습니다.
+  overview: |-
+    Tanzu Hub는 Tanzu Platform의 대표 화면입니다. 여러 데이터센터에 나뉘어 있는 앱 실행 환경(foundation)을 한곳에 연결해, 앱이 잘 도는지, 어떤 취약점(CVE)이 있는지, 무엇을 업데이트해야 하는지를 봅니다.
+
+    Hub가 없으면 실행 환경마다 따로 들어가 상태를 봐야 하고, 취약점이 나왔을 때 어느 앱이 해당하는지 일일이 찾아야 합니다. 개발팀이 보는 첫 화면과 플랫폼 팀이 보는 첫 화면이 따로 있어 각자 맡은 정보가 먼저 나옵니다.
+
+    앱을 실행하는 제품은 아닙니다. 실행은 Tanzu Platform의 Elastic Application Runtime이 맡습니다. Hub 안의 "Data Intelligence" 메뉴도 따로 파는 Tanzu Data Intelligence와 이름만 같고 다른 것입니다.
+  uses:
+    - ["실행 환경이 여러 곳일 때", "모든 foundation의 상태를 한 화면에서 보고 지역별로 묶어 관리합니다."]
+    - ["새 취약점이 발표됐을 때", "어느 앱과 구성요소가 해당하는지, 어떤 버전으로 올리면 없어지는지 확인합니다."]
+    - ["플랫폼을 업데이트할 때", "목표를 고르면 올릴 버전, 지원 종료일, 예상 시간을 담은 계획을 만들어 줍니다."]
+    - ["Spring 지원 기간이 걱정될 때", "지원이 끝난 Spring 버전을 쓰는 앱을 찾아 줍니다."]
+    - ["장애 원인을 찾을 때", "경보에서 시작해 앱과 플랫폼의 지표, 로그를 오가며 문제 지점을 좁힙니다."]
+  how: |-
+    Hub를 설치한 뒤 관리할 foundation을 연결하면 Hub가 앱, 서비스, 지표, 로그 정보를 모읍니다. VCF도 연결해 함께 볼 수 있습니다. 취약점은 Tanzu가 제공하는 구성요소를 Broadcom이 분석한 결과를 받아 내 환경의 버전과 맞춰 보여 줍니다. Hub가 앱 안에 검사 프로그램을 넣지는 않습니다.
+
+    Tanzu에 배포하지 않은 앱도 라이브러리 목록을 보내면 Spring 지원 기간과 취약점을 볼 수 있습니다. 직접 작성한 업무 코드의 취약점은 찾지 않습니다.
   features:
-    - [앱 상태, "여러 foundation의 앱과 인스턴스를 함께 봅니다."]
-    - [취약점, "라이브러리 목록에서 알려진 취약점을 찾습니다."]
-    - [지표와 로그, "관측과 로그 관리 모듈이 있습니다. TrueSource Hub에는 없습니다."]
+    - ["실행 환경 관리", "foundation을 연결하거나 새로 만들고, 지역과 조직, 공간으로 나눠 관리합니다."]
+    - ["취약점 확인", "빌드팩, 컨테이너 이미지, Spring 라이브러리의 취약점을 앱별로 보여 줍니다. 플랫폼의 보안 장치를 감안한 실제 위험도도 함께 나옵니다."]
+    - ["업그레이드 계획", "연결한 환경의 실제 버전을 읽어 올릴 버전과 순서를 정합니다. 업그레이드로 없어지는 취약점 수도 나옵니다. 인터넷이 막힌 곳에서도 쓸 수 있습니다."]
+    - ["지표, 로그, 추적", "Tanzu Platform과 VCF의 지표, 이벤트, 로그를 모아 화면과 경보로 보여 줍니다. TrueSource Hub에는 없는 기능입니다."]
+    - ["Spring 관리", "Spring 앱의 상태를 보고, 지원이 끝난 라이브러리를 쓰는 앱을 찾습니다."]
+    - ["서비스 목록", "개발자가 데이터베이스, 이미지, AI 모델 같은 서비스를 찾아 만듭니다. 최대 20개를 한 묶음으로 배포합니다."]
+    - ["앱 이전 평가", "아직 Tanzu에 없는 앱들의 언어와 기술을 분석해, 옮길 때 걸리는 부분을 알려 줍니다."]
+    - ["AI 에이전트 만들기", "11.0부터 화면에서 모델과 도구를 골라 코드 없이 에이전트를 만듭니다. 에이전트가 거친 작업 단계와 모델 호출도 추적합니다."]
   architecture:
-    - [Tanzu Hub, "타일, OVA, 쿠버네티스 가운데 골라 설치"]
-    - [수집, "연결한 foundation과 저장소의 라이브러리 목록"]
+    - ["화면", "개발팀용, 플랫폼 팀용 첫 화면이 따로 있습니다."]
+    - ["Tanzu Hub", "설치 방법은 타일, OVA, 쿠버네티스 세 가지입니다. 쿠버네티스는 VKS와 AWS EKS를 지원합니다."]
+    - ["수집 대상", "연결한 foundation과 VCF, 저장소에서 보낸 라이브러리 목록"]
   related_products:
     - [truesource-hub, "Spring 관리에 필요한 모듈만 설치하는 버전입니다."]
-    - [tanzu-platform, "함께 쓰는 플랫폼입니다."]
-    - [application-advisor, "Hub에서 찾은 앱의 Spring 버전을 올릴 때 씁니다."]
+    - [tanzu-platform, "Hub로 관리하는 플랫폼입니다. Hub의 전체 기능을 쓰려면 이 라이선스 키가 필요합니다."]
+    - [application-advisor, "Hub에서 찾은 앱의 Spring 버전을 실제로 올려 주는 도구입니다."]
+    - [tanzu-data-intelligence, "Hub 안의 Data Intelligence 메뉴와는 다른, 따로 파는 데이터 제품 묶음입니다."]
   license_status: docs
-  license_metric: 라이선스 원문에 따로 적혀 있지 않음
-  license_text: Tanzu Platform의 구성요소로 제품 문서에 나옵니다. SPD에는 이름이 없습니다.
-  restrictions: []
+  license_metric: "라이선스 원문에 따로 적혀 있지 않음"
+  license_text: "Tanzu Platform의 구성요소로 제품 문서에 나옵니다. SPD에는 이름이 없습니다. 설치할 때 Tanzu Platform 라이선스 키를 넣어야 전체 기능이 열립니다."
+  restrictions:
+    - "OVA는 VCF 9.x, vSphere 8.x, NSX 4.x에서 검증했습니다."
+    - "쿠버네티스 설치는 VKS와 AWS EKS 클러스터만 지원합니다."
+    - "타일로 설치하려면 Foundation Core 3.3 이상이 먼저 있어야 합니다."
   spd: tp-spd
-  documentation: [tp-docs, hub-docs, tshub-docs]
-  verified_at: 2026-12-27
+  documentation: [hub-overview, hub-install, hub-docs, hub-monitoring, hub-vulnerability, hub-spring, tp-docs, tp-notes, tshub-docs]
+  verified_at: 2026-12-29
   aliases: []
   related_tags: [Tanzu Hub]
 
@@ -71,28 +113,45 @@
   family: tanzu
   icon: archive
   weight: 32
-  description: 쿠버네티스 위에서 소스 코드를 빌드, 검사, 배포까지 이어 주던 개발 플랫폼입니다.
-  overview: >-
-    소스를 올리면 공급망(Supply Chain)이 이미지를 만들고 취약점을 검사한 뒤 쿠버네티스에 배포합니다.
-    지금의 Tanzu Platform과는 다른 제품입니다. 이 블로그에는 설치와 사용 기록이 있습니다.
+  description: 쿠버네티스 위에서 소스 코드를 빌드, 검사, 배포까지 이어 주던 개발 플랫폼입니다. 지금은 새로 팔지 않습니다.
+  overview: |-
+    지금은 새로 살 수 없는 이전 제품입니다. 이 제품이 들어 있던 예전 Tanzu 상품은 2024년 5월 6일에 판매가 끝났습니다. 마지막 버전인 1.12에는 보안 패치가 계속 나오고 있고, 이 글을 쓴 때의 최신 패치는 2026년 12월 1일에 나온 1.12.9입니다.
+
+    개발자가 소스를 올리면 테스트, 이미지 만들기, 취약점 검사, 배포까지를 쿠버네티스 위에서 자동으로 이어 주던 제품입니다. 쿠버네티스를 잘 모르는 개발자도 앱을 올려 볼 수 있게 하는 것이 목적이었습니다.
+
+    지금 파는 Tanzu Platform과는 이름만 비슷하고 구조가 다릅니다. TAP은 이미 있는 쿠버네티스에 얹어 쓰고, Tanzu Platform은 cf push로 앱을 올리는 별도의 실행 환경을 갖고 있습니다. 이 블로그에는 TAP을 설치하고 써 본 기록이 있습니다.
+  uses:
+    - ["이미 쓰고 있을 때", "1.12의 최신 패치를 적용하고, 계약과 지원 기간을 Broadcom에 확인합니다."]
+    - ["다음 제품을 정할 때", "갱신할 때 새 Tanzu 상품으로 바꾸게 됩니다. 이미지 만들기만 필요하면 Tanzu Build Service로 옮기는 방법이 있습니다."]
+    - ["배포 과정을 통일하고 싶었을 때", "테스트, 검사, 배포 순서를 정해 두고 모든 앱이 같은 길을 지나게 했습니다."]
+    - ["개발자가 쿠버네티스를 모를 때", "미리 만든 틀에서 시작해 소스만 올리면 주소가 나왔습니다."]
+  how: |-
+    개발자가 Git 저장소 주소를 적은 작업 정의(workload)를 올리면 공급망이 소스를 받아 테스트하고, Tanzu Build Service로 이미지를 만들고, 취약점을 검사한 뒤 쿠버네티스에 배포합니다.
+
+    소스가 바뀌거나 바탕 이미지에 패치가 나오면 같은 과정을 다시 거쳐 새 이미지를 배포합니다. 구성요소는 묶음(profile)으로 나뉘어 있어 빌드용, 실행용 클러스터를 따로 둘 수 있습니다.
   features:
-    - [공급망, "소스에서 배포까지의 단계를 정해 두고 자동으로 실행합니다."]
-    - [개발자 포털, "앱 목록, 문서, API를 한곳에서 봅니다."]
-    - [IDE 연동, "VS Code에서 바로 올려 보고 디버깅합니다."]
+    - ["공급망", "소스에서 배포까지의 단계를 정해 두고 자동으로 실행합니다. 오픈소스 Cartographer를 바탕으로 만들었습니다."]
+    - ["이미지 만들기", "Tanzu Build Service가 Dockerfile 없이 소스를 이미지로 만듭니다."]
+    - ["취약점 검사", "빌드한 이미지에서 알려진 취약점을 찾습니다. 배포한 뒤에도 다시 검사할 수 있습니다. 기준에 걸린 이미지를 막으려면 공급망을 직접 고쳐야 합니다."]
+    - ["개발자 포털", "앱 목록, 문서, API를 한곳에서 봅니다. 오픈소스 Backstage로 만들었습니다."]
+    - ["시작 틀", "아키텍트가 만들어 둔 틀(Accelerator)을 골라 새 프로젝트를 시작합니다."]
+    - ["IDE 연동", "VS Code에서 바로 올려 보고, 고친 코드를 클러스터에서 확인합니다. VS Code 확장은 Java 앱을 지원합니다."]
   architecture:
-    - [개발자, "IDE와 Git"]
-    - [공급망, "테스트, 이미지 빌드, 취약점 검사"]
-    - [쿠버네티스, "앱 실행"]
+    - ["개발자", "IDE, 개발자 포털, Git"]
+    - ["공급망", "테스트, 이미지 빌드, 취약점 검사"]
+    - ["쿠버네티스", "앱 실행. 사내와 퍼블릭 클라우드의 표준 쿠버네티스에 설치합니다."]
   related_products:
     - [tanzu-platform, "지금 파는 플랫폼입니다. 앱을 실행하는 방식이 다릅니다."]
-    - [tanzu-build-service, "이미지를 만드는 부분을 맡았습니다."]
+    - [tanzu-build-service, "TAP에서 이미지를 만드는 부분입니다. 지금은 따로 설치하며, TAP에서 옮기는 도구가 있습니다."]
   license_status: legacy
-  license_metric: 이전 Tanzu SKU
-  license_text: 이 제품이 들어 있던 이전 Tanzu SKU는 판매가 끝났습니다. 제품 문서는 1.12까지 있습니다. 쓰고 있다면 지원 기간을 Broadcom에 확인해야 합니다.
-  restrictions: []
+  license_metric: "이전 Tanzu SKU"
+  license_text: "이 제품이 들어 있던 이전 Tanzu SKU는 2024년 5월 6일에 판매가 끝났습니다. 당시 안내에 따르면 이미 산 고객은 구독 기간 동안 지원을 받고, 갱신할 때 새 Tanzu 상품으로 바꿉니다. 제품 문서는 1.12까지 있습니다."
+  restrictions:
+    - "1.12 문서에는 지원 기간이 처음 나온 날(2024년 8월 28일)부터 1년이라고 적혀 있지만, 패치는 2026년 12월에도 나왔습니다. 정확한 지원 종료일은 Broadcom에 확인해야 합니다."
+    - "1.12.6부터 이전 검사 기능(Scan 1.0)이 빠졌습니다. 쓰고 있었다면 올리기 전에 Scan 2.0으로 옮겨야 합니다."
   spd: ""
-  documentation: [tap-docs, tanzu-eoa]
-  verified_at: 2026-12-27
+  documentation: [tap-docs, tap-overview, tap-notes, tap-notes-1129, tap-supply-chain, tap-scan, tap-portal, tanzu-eoa]
+  verified_at: 2026-12-29
   aliases: [TAP]
   related_tags: [TAP]
 
@@ -102,49 +161,66 @@
   icon: database
   weight: 33
   description: 대용량 분석, 캐시, 메시지 큐, 관계형 데이터베이스를 묶은 데이터 제품 라이선스입니다.
-  overview: >-
-    데이터 제품 아홉 가지를 한 라이선스로 나눠 씁니다. Tanzu Platform이 없어도 설치할 수 있습니다.
-    예전 이름은 Tanzu Data Suite입니다.
+  overview: |-
+    Tanzu Data Intelligence는 데이터 제품 아홉 가지를 하나로 묶은 라이선스입니다. 업무용 데이터베이스(Postgres, MySQL)부터 캐시(Valkey, GemFire), 메시지 전달(RabbitMQ), 대용량 분석(Greenplum)까지 들어 있습니다.
+
+    제품마다 라이선스를 따로 사면 처음에 정한 수량에 묶입니다. 여기서는 유닛을 한꺼번에 사 두고 필요한 제품에 나눠 쓰며, 구독 기간 중에 배분을 바꿀 수 있습니다.
+
+    한 번에 설치하는 제품 하나가 아닙니다. 필요한 제품만 골라 각각 설치합니다. Tanzu Platform이 없어도 되고, 가상 머신이나 쿠버네티스에 직접 설치합니다. 예전 이름은 Tanzu Data Suite입니다.
+  uses:
+    - ["데이터가 커서 분석이 느릴 때", "Greenplum이 여러 서버에 데이터를 나눠 놓고 동시에 계산합니다."]
+    - ["조회가 몰려 데이터베이스가 버거울 때", "자주 찾는 데이터를 GemFire나 Valkey의 메모리에 두고 답합니다."]
+    - ["시스템끼리 직접 묶고 싶지 않을 때", "RabbitMQ가 메시지를 받아 두었다가 상대 시스템에 전달합니다."]
+    - ["실시간 데이터를 계속 처리할 때", "Data Flow로 받기, 가공하기, 저장하기 단계를 이어 둡니다."]
+    - ["오픈소스 DB에 기술 지원이 필요할 때", "Postgres, MySQL, Valkey, RabbitMQ를 Broadcom 지원과 함께 씁니다."]
+  how: |-
+    업무 시스템이 만든 데이터는 Postgres나 MySQL에 저장되고, 시스템 사이의 전달은 RabbitMQ와 Data Flow가 맡습니다. 모인 데이터는 Greenplum이나 HDFS 저장소에 쌓아 분석하고, 빨리 답해야 하는 데이터는 GemFire나 Valkey에 둡니다. 모두 써야 하는 것은 아닙니다.
+
+    제품은 두 가지 모습으로 나옵니다. 서버에 직접 설치하는 것과 쿠버네티스에서 오퍼레이터로 관리하는 것입니다. 어느 쪽이 있는지는 제품마다 다르고, 어느 쪽을 써도 같은 라이선스로 셉니다.
   features:
-    - [관계형과 캐시, "Postgres, MySQL, Valkey를 씁니다."]
-    - [메시지 큐, "RabbitMQ를 씁니다."]
-    - [유닛으로 나눠 쓰기, "산 유닛을 제품마다 정해진 비율로 씁니다. Greenplum과 GemFire는 1코어에 5유닛입니다."]
+    - ["Postgres와 MySQL", "업무 데이터를 저장하는 관계형 데이터베이스입니다. 쿠버네티스용은 예약 백업과 자동 장애 전환을 지원합니다. MySQL은 쿠버네티스용만 있습니다."]
+    - ["Valkey", "메모리에서 동작하는 키-값 저장소입니다. 캐시와 로그인 세션에 씁니다."]
+    - ["RabbitMQ", "앱 사이에서 메시지를 전달합니다. 쿠버네티스, OVA, RPM, 컨테이너 이미지로 설치합니다."]
+    - ["AI에서 쓰기", "Greenplum과 GemFire는 벡터 검색이나 MCP 서버로 AI 앱과 연결할 수 있습니다."]
+    - ["Data Services Manager", "데이터베이스를 만들고 백업하고 패치하는 관리 도구가 함께 들어 있습니다."]
+    - ["유닛으로 나눠 쓰기", "산 유닛을 제품마다 정해진 비율로 씁니다. 배분은 구독 기간 중에 바꿀 수 있습니다."]
   sections:
     - id: greenplum
       name: Greenplum
-      text: 여러 서버를 하나의 데이터베이스처럼 묶어 대용량 데이터를 분석합니다.
-      sources: [tdi-docs, tdi-spd]
+      text: "PostgreSQL을 바탕으로 만든 대용량 분석용 데이터베이스입니다. 코디네이터가 SQL을 받아 여러 서버의 세그먼트에 일을 나눠 주고, 세그먼트가 각자 가진 데이터를 동시에 계산합니다. 사용자에게는 데이터베이스 하나로 보입니다. 1코어에 5유닛입니다."
+      sources: [tdi-docs, tdi-greenplum-arch, tdi-spd]
     - id: gemfire
       name: GemFire
-      text: 데이터를 여러 서버의 메모리에 나눠 두고 빠르게 읽고 씁니다.
-      sources: [tdi-docs, tdi-spd]
+      text: "데이터를 여러 서버의 메모리에 나눠 두고 빠르게 읽고 쓰는 제품입니다. 데이터를 서버마다 나누거나 똑같이 복사해 둘 수 있고, 복사본을 두면 서버 한 대가 멈춰도 이어서 씁니다. 멀리 떨어진 데이터센터로 변경 내용을 보내는 구성도 지원합니다. 1코어에 5유닛입니다."
+      sources: [tdi-docs, tdi-gemfire, tdi-spd]
     - id: data-flow
       name: Data Flow
-      text: 실시간 데이터를 받아 처리하고 보내는 흐름을 만듭니다. 2코어에 1유닛입니다.
-      sources: [tdi-docs, tdi-spd]
+      text: "데이터를 받고, 가공하고, 내보내는 단계를 이어 실시간 처리 흐름을 만듭니다. 쿠버네티스에 설치하고, 흐름에 넣는 앱은 Spring Boot 3.0 이상이어야 합니다. 제품 소개에는 Apache Kafka 기반이라고 나오지만, 쿠버네티스용 2.2 문서에 적힌 지원 메시지 브로커는 RabbitMQ입니다. 도입 전에 확인해야 합니다. 2코어에 1유닛입니다."
+      sources: [tdi-docs, tdi-data-flow, tdi-spd]
     - id: data-lake
       name: Data Lake
-      text: 형태가 다양한 데이터를 대량으로 쌓아 두는 저장소입니다. 3코어에 1유닛입니다.
-      sources: [tdi-docs, tdi-spd]
+      text: "형태가 다양한 데이터를 대량으로 쌓아 두는 HDFS 저장소입니다. Greenplum이 여기 있는 데이터를 자기 저장소로 옮기지 않고 바로 읽고 쓸 수 있습니다. 4.2부터는 제품 문서의 이름이 Tanzu Greenplum Installer로 바뀌었고, 라이선스 원문에는 아직 Data Lake로 나옵니다. 3코어에 1유닛입니다."
+      sources: [tdi-docs, tdi-data-lake, tdi-greenplum-installer, tdi-spd]
   architecture:
-    - [수집, "Data Flow, RabbitMQ"]
-    - [저장, "Data Lake, Postgres, MySQL"]
-    - [빠른 조회, "GemFire, Valkey"]
-    - [분석, "Greenplum"]
+    - ["수집", "Data Flow, RabbitMQ"]
+    - ["저장", "Data Lake, Postgres, MySQL"]
+    - ["빠른 조회", "GemFire, Valkey"]
+    - ["분석", "Greenplum"]
   related_products:
-    - [tanzu-platform, "앱 플랫폼입니다. 데이터 서비스는 플랫폼 안에서만 씁니다."]
-    - [truesource-data-services, "Postgres, MySQL, Valkey, RabbitMQ는 두 라이선스에 똑같이 있습니다."]
+    - [tanzu-platform, "앱 플랫폼입니다. 비슷한 데이터 서비스가 있지만 Tanzu Platform에서 도는 앱에만 붙여 씁니다. 앱이 다른 곳에서 돌면 Tanzu Data Intelligence를 고릅니다."]
+    - [truesource-data-services, "Postgres, MySQL, Valkey, RabbitMQ와 Data Services Manager는 두 라이선스에 똑같이 있습니다. 분석이나 GemFire가 필요하면 Tanzu Data Intelligence입니다."]
     - [data-services-manager, "데이터베이스를 만들고 관리하는 도구입니다."]
   license_status: separate
-  license_metric: 유닛(제품마다 코어 환산 비율이 다름), 구독
-  license_text: 어떤 제품에 유닛을 쓸지는 구독 기간 중에 바꿀 수 있습니다.
-  license_check: VVF에서도 Advanced Service로 살 수 있는지(비교표와 기술 문서가 다름)
+  license_metric: "유닛(제품마다 코어 환산 비율이 다름), 구독"
+  license_text: "Greenplum과 GemFire는 1코어에 5유닛, RabbitMQ는 1코어에 1유닛, Data Flow는 2코어에 1유닛입니다. 나머지 Data Lake, Postgres, MySQL, Valkey, Data Services Manager는 3코어에 1유닛입니다. 비율은 계약할 때 정해진 것이 구독 기간 내내 유지됩니다."
+  license_check: "VVF에서도 Advanced Service로 살 수 있는지(비교표와 기술 문서가 다름)"
   restrictions:
-    - 요청을 받으면 6개월마다 사용량 데이터를 내야 합니다.
-    - 재해 복구 시험용 장비는 1년에 10일까지만 라이선스 없이 쓸 수 있습니다.
+    - "요청을 받으면 6개월마다 사용량 데이터를 내야 합니다."
+    - "재해 복구 시험용 장비는 1년에 10일까지만 라이선스 없이 쓸 수 있습니다."
+    - "구독이 끝나거나 환경을 없앨 때 Greenplum, GemFire, Data Flow, Data Services Manager는 프로그램뿐 아니라 그 프로그램이 만든 데이터 파일까지 지워야 합니다. 필요한 데이터는 미리 옮겨야 합니다."
   spd: tdi-spd
-  documentation: [tdi-docs, compare]
-  verified_at: 2026-12-27
+  documentation: [tdi-docs, tdi-greenplum-arch, tdi-gemfire, tdi-postgres-ha, tdi-mysql, tdi-data-flow, tdi-data-lake, tdi-greenplum-installer, compare]
+  verified_at: 2026-12-29
   aliases: [Tanzu Data Suite]
   related_tags: []
 
@@ -155,28 +231,47 @@
   icon: trending-up
   weight: 34
   description: Git 저장소의 Spring 앱을 분석해 버전을 단계별로 올리는 코드 변경 요청을 만들어 줍니다.
-  overview: >-
-    의존성을 읽어 어떤 순서로 올려야 하는지 계획을 세우고, 소스와 설정을 고칩니다.
-    한 번에 최신으로 가지 않고 한 단계씩 올려 문제를 찾기 쉽게 합니다.
+  overview: |-
+    Application Advisor는 Spring으로 만든 Java 앱을 새 버전으로 올리는 일을 돕는 도구입니다. Git 저장소를 분석해 무엇을 어떤 순서로 올려야 하는지 정하고, 버전과 코드를 고친 변경 요청(Pull Request)을 만들어 줍니다.
+
+    Spring Boot 버전을 크게 올리면 사라진 API와 바뀐 설정을 앱마다 찾아 고쳐야 합니다. 회사 안 공통 라이브러리가 옛 버전에 묶여 있으면 순서도 문제가 됩니다. 이 도구는 한 번에 한 단계씩, 저장소 사이의 순서까지 맞춰 올립니다.
+
+    앱을 실행하거나 감시하는 제품은 아니고 명령줄 도구입니다. 만들어 준 변경은 사람이 검토하고 시험한 뒤 합쳐야 합니다.
+  uses:
+    - ["Spring Boot 2에서 3으로 올릴 때", "버전, 바뀐 API, 설정을 함께 고친 변경 요청을 만듭니다."]
+    - ["보안 패치만 빨리 적용할 때", "큰 버전은 그대로 두고 패치 버전만 올립니다."]
+    - ["올려야 할 저장소가 많을 때", "공통 라이브러리부터 순서를 정해 차례로 올립니다."]
+    - ["인터넷이 막힌 곳에서 쓸 때", "코드 변환 규칙이 도구 안에 들어 있어 외부 저장소에 접속하지 않아도 됩니다. Gradle 앱은 플러그인 저장소를 따로 설정해야 합니다."]
+  how: |-
+    먼저 저장소에서 의존성 목록과 빌드 도구 버전을 읽습니다. 이것으로 다음 단계에 함께 올려야 할 것을 묶어 계획을 세웁니다. 그다음 OpenRewrite라는 코드 변환 도구의 규칙으로 버전, 코드, 설정을 고치고 변경 요청을 올립니다.
+
+    한 번 돌리고 끝내는 것보다 CI에 넣어 두고 계속 돌리는 방식을 전제로 만들었습니다. CI가 사내 Maven 저장소에 접속해 소스를 빌드할 수 있어야 하고, 변경 요청을 올리려면 저장소에 쓸 수 있는 Git 토큰이 필요합니다.
   features:
-    - [업그레이드 계획, "지금 버전에서 목표 버전까지의 단계를 보여 줍니다."]
-    - [코드 수정, "바뀐 API와 설정을 고쳐 줍니다."]
-    - [CI 연동, "저장소에 변경 요청을 자동으로 올립니다."]
+    - ["업그레이드 계획", "지금 버전에서 목표 버전까지의 단계를 보여 줍니다. 1.7부터 회사에서 막고 싶은 버전을 정하면 그 앞에서 멈춥니다."]
+    - ["코드 수정", "버전 번호와 함께 바뀐 Java API와 설정도 고칩니다. Jakarta처럼 함께 바뀌는 외부 라이브러리도 다룹니다."]
+    - ["패치만 올리기", "작은 패치 버전만 골라 올리고 변경 요청까지 만듭니다."]
+    - ["순서 조정", "여러 저장소가 서로 의존할 때 충돌하지 않게 순서를 맞춥니다."]
+    - ["CI 연동", "GitHub, GitLab, Jenkins, Bitbucket에 넣는 방법이 문서에 있습니다."]
+    - ["Tanzu Hub, IDE 연동", "결과를 Hub로 보내 지원 기간과 취약점을 봅니다. IDE의 AI 도구에서는 MCP로 불러 씁니다."]
   architecture:
-    - [빌드 정보, "Maven, Gradle에서 의존성을 읽음"]
-    - [업그레이드 계획, "단계별로 올릴 버전 결정"]
-    - [코드 변경 요청, "Git 저장소에 제안"]
+    - ["명령줄 도구", "Spring Enterprise 고객은 advisor, Tanzu Platform 고객은 cf repo 명령을 씁니다."]
+    - ["빌드 정보", "Maven, Gradle에서 의존성을 읽습니다."]
+    - ["업그레이드 계획", "함께 올려야 할 버전을 묶어 단계를 정합니다."]
+    - ["코드 변경 요청", "고친 내용을 Git 저장소에 제안합니다."]
   related_products:
     - [truesource-spring-enterprise, "이 도구가 들어 있는 라이선스입니다."]
-    - [tanzu-platform, "이 플랫폼 고객은 cf repo 명령으로 씁니다."]
-    - [tanzu-hub, "올려야 할 앱을 찾는 화면입니다."]
+    - [tanzu-platform, "이 플랫폼 고객은 cf repo 명령으로 씁니다. 플랫폼 밖의 앱도 있으면 advisor와 함께 쓸 수 있습니다."]
+    - [tanzu-hub, "올려야 할 앱을 찾는 화면입니다. 실제로 고치는 일은 Application Advisor가 합니다."]
   license_status: included
-  license_metric: TrueSource Spring Enterprise에 포함, Tanzu Platform 고객은 cf repo로 사용
-  license_text: VCF에는 들어 있지 않습니다. 라이선스 원문에는 TrueSource Spring Enterprise에 들어 있다고 나옵니다. 제품 문서에 따르면 Tanzu Platform 고객은 Tanzu cf CLI의 cf repo 명령으로 같은 기능을 씁니다.
-  restrictions: []
+  license_metric: "TrueSource Spring Enterprise에 포함, Tanzu Platform 고객은 cf repo로 사용"
+  license_text: "VCF에는 들어 있지 않습니다. 라이선스 원문에는 TrueSource Spring Enterprise에 들어 있다고 나옵니다. 제품 문서에 따르면 Tanzu Platform 고객은 Tanzu cf CLI의 cf repo 명령으로 같은 기능을 씁니다."
+  restrictions:
+    - "Maven이나 Gradle로 빌드하는 Spring 앱만 됩니다. Gradle은 7 이상이어야 합니다."
+    - "Java 코드만 지원합니다. Kotlin 프로젝트에도 돌려 볼 수는 있지만 실험 단계이고 지원하지 않습니다."
+    - "Spring Boot 1.0부터 올릴 수 있지만 2.7 이상에서 시작할 때 가장 많은 부분을 고쳐 줍니다."
   spd: tsse-spd
-  documentation: [advisor-docs, tsse-docs]
-  verified_at: 2026-12-27
+  documentation: [advisor-overview, advisor-what, advisor-cli, advisor-notes, advisor-integrations, tsse-docs]
+  verified_at: 2026-12-29
   aliases: [Spring Application Advisor]
   related_tags: [Application Advisor]
 
@@ -186,24 +281,47 @@
   icon: cube
   weight: 35
   description: Dockerfile 없이 소스 코드에서 컨테이너 이미지를 만들고 다시 만들어 주는 서비스입니다.
-  overview: >-
-    소스를 읽어 필요한 실행 환경을 골라 이미지를 만듭니다.
-    바탕 이미지에 보안 패치가 나오면 앱 이미지도 다시 만듭니다.
+  overview: |-
+    Tanzu Build Service는 소스 코드를 넣으면 컨테이너 이미지를 만들어 주는 서비스입니다. 앱이 어떤 언어로 만들어졌는지 보고 필요한 실행 환경과 라이브러리를 골라 넣습니다. 개발자가 Dockerfile을 쓰지 않아도 됩니다.
+
+    Dockerfile을 앱마다 두면 바탕 이미지에 취약점이 나왔을 때 모든 앱의 파일을 고치고 다시 빌드해야 합니다. 이 서비스는 바탕 이미지와 빌드팩을 한곳에서 관리하고, 새 버전이 들어오면 관련된 앱 이미지를 스스로 다시 만듭니다.
+
+    이미지를 만들어 저장소에 올리는 데까지만 합니다. 배포는 Argo CD 같은 다른 도구가 맡아야 합니다. 예전에는 Tanzu Application Platform(TAP) 패키지로 설치했지만, 2026년 1월에 나온 2.0부터는 따로 설치합니다.
+  uses:
+    - ["앱마다 Dockerfile이 제각각일 때", "같은 빌드팩으로 모든 앱의 이미지를 같은 방식으로 만듭니다."]
+    - ["바탕 이미지에 취약점이 나왔을 때", "새 바탕 이미지를 받으면 관련된 앱 이미지를 다시 만듭니다."]
+    - ["소스가 바뀔 때마다 빌드할 때", "Git 저장소를 지켜보다가 새 커밋이 올라오면 이미지를 만듭니다."]
+    - ["TAP을 그만 쓰려고 할 때", "설치 도구로 TAP의 빌드 기능을 이쪽으로 옮깁니다."]
+  how: |-
+    쿠버네티스 클러스터에 설치하고, 앱마다 소스 위치와 이미지를 올릴 저장소를 적은 Image 자원을 만듭니다. 그러면 쿠버네티스 안에서 빌드가 돌고, 완성된 이미지가 저장소에 올라갑니다.
+
+    이후 소스, 빌드팩, 바탕 이미지 가운데 하나가 바뀌면 다시 빌드합니다. 새 빌드팩과 바탕 이미지를 자동으로 받으려면 자동 업데이트를 따로 설정해야 합니다. 설정하면 기본으로 24시간마다 새 버전을 확인합니다.
   features:
-    - [이미지 만들기, "Buildpack으로 소스를 이미지로 바꿉니다."]
-    - [다시 만들기, "바탕 이미지가 바뀌면 자동으로 다시 만듭니다."]
+    - ["이미지 만들기", "Java, Node.js, Python, .NET, Go 같은 언어의 소스를 빌드팩으로 이미지로 바꿉니다."]
+    - ["다시 만들기", "소스나 바탕 이미지, 빌드팩이 바뀌면 이미지를 다시 만듭니다."]
+    - ["바탕 이미지 자동 업데이트", "Broadcom이 내는 새 바탕 이미지와 빌드팩을 주기적으로 받아 옵니다."]
+    - ["빌드 구성 관리", "어떤 바탕 이미지와 빌드팩을 쓸지 정한 Builder를 만들어 여러 앱이 함께 씁니다."]
+    - ["오픈소스 기반", "Cloud Native Buildpacks와 kpack을 바탕으로 만들었습니다. kp 명령으로 다룹니다."]
+    - ["CI 연동", "기존 CI에서 불러 빌드 단계로 쓰는 방법이 문서에 있습니다."]
   architecture:
-    - [소스, "Git 저장소"]
-    - [빌드, "쿠버네티스에서 Buildpack 실행"]
-    - [이미지 저장소, "Harbor 같은 레지스트리"]
+    - ["소스", "Git 저장소, 압축 파일, 내 PC의 폴더"]
+    - ["빌드", "쿠버네티스에서 kpack이 빌드팩을 실행합니다."]
+    - ["이미지 저장소", "Harbor 같은 레지스트리에 결과를 올립니다."]
   related_products:
     - [truesource-spring-enterprise, "이 서비스가 들어 있는 라이선스입니다."]
+    - [tanzu-application-platform, "예전에 이 서비스를 함께 설치하던 제품입니다. 지금은 TAP 없이 설치합니다."]
+    - [tanzu-platform, "앱을 올리면 이미지 만들기부터 실행까지 플랫폼이 맡습니다. Tanzu Build Service는 이미지까지만 만듭니다."]
   license_status: included
-  license_metric: TrueSource Spring Enterprise에 포함
-  license_text: VCF에 들어 있는 것이 아니라 TrueSource Spring Enterprise 라이선스에 들어 있습니다. 만든 이미지를 실행하는 코어도 셉니다.
-  restrictions: []
+  license_metric: "TrueSource Spring Enterprise에 포함"
+  license_text: "VCF에 들어 있는 것이 아니라 TrueSource Spring Enterprise 라이선스에 들어 있습니다. 1코어가 1유닛이고, Spring 앱이나 이 서비스로 만든 이미지를 실행하는 코어를 셉니다."
+  restrictions:
+    - "2.1.3부터 쿠버네티스 1.34 이상이 필요합니다."
+    - "작업 노드마다 임시 저장 공간이 50GB 이상 있어야 합니다."
+    - "TAP 패키지로 설치한 것을 올리려면 새 설치 도구로 옮기는 작업을 먼저 해야 합니다."
+    - "2.1부터 등록하지 않은 SSH 서버는 믿지 않습니다. 사내 Git을 SSH로 쓰면 서버 키를 미리 등록해야 빌드가 됩니다."
+    - "빌드팩과 바탕 이미지는 기본으로 들어 있지 않습니다. 쓸 수 있는 라이선스가 있을 때 따로 받아 추가합니다."
   spd: tsse-spd
-  documentation: [tbs-move]
-  verified_at: 2026-12-27
+  documentation: [tbs-docs, tbs-notes, tbs-dependencies, tbs-images, tbs-install, tbs-move]
+  verified_at: 2026-12-29
   aliases: [TBS]
   related_tags: []

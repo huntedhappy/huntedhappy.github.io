@@ -5,40 +5,59 @@
   icon: globe-alt
   weight: 12
   description: 물리 네트워크 위에 가상 스위치, 라우터, 테넌트별 네트워크를 소프트웨어로 만드는 제품입니다.
-  overview: >-
-    VCF의 네트워크를 맡습니다. 물리 스위치 설정을 바꾸지 않고 가상 네트워크를 만들고, 외부망과는 Edge로 연결합니다.
-    방화벽은 vDefend, 본격적인 부하 분산은 Avi라는 별도 제품이 맡습니다.
+  overview: |-
+    NSX는 VCF의 네트워크를 맡는 제품입니다. 물리 스위치와 라우터는 그대로 두고, 그 위에 가상 네트워크를 소프트웨어로 만듭니다. 새 네트워크가 필요할 때 물리 장비 설정을 바꾸지 않아도 됩니다.
+
+    물리 장비만 쓰면 네트워크 하나를 더할 때마다 여러 스위치에 VLAN을 넣어야 하고, 가상 머신을 다른 랙이나 데이터센터로 옮기면 IP 주소가 문제가 됩니다. NSX는 가상 네트워크를 물리망과 떼어 놓아 가상 머신이 옮겨 가도 같은 네트워크를 씁니다.
+
+    NSX라는 이름으로 모든 네트워크 기능이 들어 있는 것은 아닙니다. 연결을 상태까지 추적하는 방화벽과 위협 방지는 vDefend, 일반 앱의 부하 분산은 Avi라는 별도 제품이 맡습니다. 예전 이름은 NSX-T입니다.
+  uses:
+    - ["네트워크를 빨리 만들 때", "물리 스위치 설정을 바꾸지 않고 서브넷과 라우터를 만듭니다."]
+    - ["조직마다 네트워크를 나눌 때", "Project와 VPC로 나눠 주면 각 조직이 자기 범위 안에서 직접 관리합니다."]
+    - ["가상 머신을 옮길 때", "랙이나 데이터센터가 바뀌어도 네트워크를 다시 짜지 않습니다. 재해 복구에도 씁니다."]
+    - ["물리 네트워크와 이을 때", "BGP 같은 방식으로 물리 라우터와 경로를 주고받거나 VLAN에 바로 연결합니다."]
+    - ["네트워크를 자동으로 만들 때", "VCF Automation, Terraform, Ansible로 만들고 지웁니다."]
+  how: |-
+    관리자가 NSX Manager에서 네트워크를 정의하면 각 ESX의 가상 스위치에 설정이 내려갑니다. 가상 머신끼리 주고받는 데이터는 ESX가 터널로 감싸 다른 ESX로 보내므로 물리 스위치는 그 안의 네트워크를 몰라도 됩니다. 서브넷 사이의 라우팅도 ESX 안에서 바로 처리합니다.
+
+    외부와 연결하는 방식은 두 가지입니다. 집중 방식은 NSX Edge라는 전용 노드를 거쳐 나가고 BGP를 쓸 수 있습니다. 분산 방식은 Edge 없이 ESX가 VLAN에 바로 연결됩니다. 분산 방식에서 NAT처럼 상태를 기억하는 서비스가 필요하면 VNA(Virtual Network Appliance)를 둡니다.
   features:
-    - [가상 네트워크, "ESX 사이를 터널로 이어 같은 네트워크처럼 씁니다."]
-    - [라우팅, "BGP, OSPF로 물리 라우터와 경로를 주고받습니다. NAT, VPN, VRF, EVPN도 지원합니다."]
-    - [테넌트 분리, "Project와 VPC로 조직마다 네트워크를 나눕니다."]
+    - ["가상 네트워크", "ESX 사이를 터널로 이어 떨어진 서버의 가상 머신도 같은 네트워크처럼 씁니다. 물리 VLAN과 이을 수도 있습니다."]
+    - ["라우팅", "BGP, OSPF로 물리 라우터와 경로를 주고받습니다. VRF를 쓰면 경로 표와 NAT를 테넌트마다 따로 둡니다. EVPN도 지원합니다."]
+    - ["테넌트 분리", "Project로 조직을 나누고 만들 수 있는 양을 제한합니다. 그 안에서 VPC로 다시 나눕니다."]
+    - ["Transit Gateway", "VPC끼리의 통신과 외부 연결을 맡습니다. 한 Project에 여러 개를 두어 인터넷과 사내망 경로를 나눌 수 있습니다."]
+    - ["NAT와 VPN", "사설 주소를 외부 주소로 바꾸고, 다른 사이트와 VPN으로 연결합니다."]
+    - ["네트워크 처리 덜어 내기", "지원하는 네트워크 카드나 DPU에 처리를 맡겨 ESX의 CPU를 아낍니다. 카드 종류에 따라 쓸 수 있는 방식이 다릅니다."]
   sections:
     - id: nsx-vpc
       name: NSX VPC
-      text: 조직이 직접 서브넷을 만들어 쓰는 독립된 네트워크입니다. 서브넷은 VPC 안에서만 쓰는 것, Transit Gateway 아래에서 VPC끼리 쓰는 것, 외부에 여는 것으로 나뉩니다. VPC끼리의 통신과 외부 연결은 Transit Gateway가 맡습니다.
+      text: 조직이 직접 서브넷을 만들어 쓰는 독립된 네트워크입니다. 서브넷은 VPC 안에서만 쓰는 것, Transit Gateway 아래에서 VPC끼리 쓰는 것, 외부에 여는 것으로 나뉩니다. 안쪽 서브넷에 있는 가상 머신도 External IP를 붙이면 밖에서 접속할 수 있습니다. VPC끼리의 통신과 외부 연결은 Transit Gateway가 맡고, VPC 하나는 Transit Gateway 하나에만 연결됩니다.
       sources: [vpc, tgw]
     - id: nsx-load-balancer
       name: NSX Load Balancer
-      text: NSX에 들어 있는 부하 분산 기능입니다. VCF 9.0부터는 VCF 관리 구성요소와 Supervisor의 L4 부하 분산에만 쓸 수 있습니다. 일반 앱의 부하 분산은 Avi 라이선스를 확보한 고객만 2027년 5월 30일까지 계속 쓸 수 있습니다.
+      text: NSX에 들어 있는 부하 분산 기능입니다. VCF 9.0부터는 VCF 관리 구성요소와 Supervisor의 L4 부하 분산에만 쓸 수 있습니다. 일반 앱의 부하 분산은 Avi 라이선스를 확보한 고객만 2027년 5월 30일까지 계속 쓸 수 있습니다. NSX 4.x를 쓰는 환경은 이 제한을 받지 않습니다.
       sources: [nsx-lb, nsx-lb-move, compare]
       license_status: limited
   architecture:
-    - [NSX Manager, "설정과 API를 맡는 제어부"]
-    - [ESX의 가상 스위치, "가상 머신 가까이에서 스위칭과 라우팅"]
-    - [Edge 또는 VNA, "외부망 연결, NAT, DHCP 같은 상태 저장 서비스"]
+    - ["NSX Manager", "네트워크를 정의하고 API를 받는 제어부. vCenter나 VCF Automation에서도 VPC를 관리합니다."]
+    - ["ESX의 가상 스위치", "가상 머신 가까이에서 스위칭과 라우팅을 처리합니다."]
+    - ["Edge 또는 VNA", "외부망 연결과 NAT처럼 상태를 기억하는 서비스를 맡습니다."]
+    - ["물리 네트워크", "ESX와 Edge를 이어 주는 스위치와 라우터."]
   related_products:
     - [vdefend, "NSX 네트워크 위에서 방화벽과 위협 방지를 맡는 별도 제품입니다."]
     - [avi, "앱 부하 분산과 WAF를 맡는 별도 제품입니다."]
-    - [vcf-operations-for-networks, "흐름과 경로를 분석합니다."]
+    - [vcf-operations-for-networks, "어떤 가상 머신끼리 통신하는지 흐름과 경로를 분석합니다. NSX는 네트워크를 만들고 이 제품은 들여다봅니다."]
   license_status: included
   license_metric: VCF, VCF Edge 코어에 포함
-  license_text: VVF에는 없습니다. 네트워크 기능만 들어 있고 분산 방화벽과 게이트웨이 방화벽은 vDefend로 따로 삽니다.
+  license_text: VVF에는 없습니다. 네트워크 기능이 들어 있고, 방화벽은 게이트웨이에서 상태를 추적하지 않는 규칙만 쓸 수 있습니다. 분산 방화벽과 상태를 추적하는 게이트웨이 방화벽은 vDefend로 따로 삽니다.
   restrictions:
     - NSX Load Balancer는 정해진 용도로만 쓸 수 있습니다.
+    - 9.0부터 vCenter 하나에는 NSX 하나만 연결할 수 있습니다. 여러 개를 쓰던 환경은 올리기 전에 구성을 바꿔야 합니다.
+    - OSPF는 기본 VRF에서만 쓸 수 있고 NAT와 함께 쓸 수 없습니다.
     - 미국 수출 규정에 따라 일부 국가와 정부 기관에서는 사용이 제한될 수 있습니다.
   spd: vcf-spd
-  documentation: [vpc, tgw, nsx-lb, nsx-lb-move, compare]
-  verified_at: 2026-12-27
+  documentation: [nsx-overview, vpc, tgw, nsx-ospf, nsx-entitlement, nsx-notes-90, nsx-lb, nsx-lb-move, compare]
+  verified_at: 2026-12-29
   aliases: [NSX-T]
   related_tags: [NSX]
 
@@ -49,43 +68,60 @@
   icon: switch-horizontal
   weight: 13
   description: 애플리케이션과 API 앞에서 트래픽을 나누고 웹 공격을 막는 소프트웨어 로드 밸런서입니다.
-  overview: >-
-    L4와 L7 부하 분산, 여러 지역에 나누는 GSLB, WAF, 쿠버네티스 인그레스를 한 제품에서 합니다.
-    예전 이름은 NSX Advanced Load Balancer입니다.
+  overview: |-
+    Avi Load Balancer는 사용자의 요청을 여러 서버에 나눠 보내는 로드 밸런서입니다. 전용 장비가 아니라 가상 머신으로 돌아가는 소프트웨어입니다. 웹 공격을 막는 WAF, 여러 데이터센터에 요청을 나누는 GSLB, 쿠버네티스 인그레스까지 한 제품에서 합니다.
+
+    장비로 된 로드 밸런서는 용량이 정해져 있어 미리 크게 사 두어야 합니다. Avi는 트래픽을 처리하는 가상 머신을 필요할 때 늘립니다. 요청마다 어느 구간에서 시간이 걸렸는지 기록하므로 느린 원인이 네트워크인지 서버인지도 가릴 수 있습니다.
+
+    예전 이름은 NSX Advanced Load Balancer입니다. NSX에 들어 있는 NSX Load Balancer와는 다른 제품입니다. NSX의 것은 VCF 9.0부터 용도가 제한되어, 공식 문서가 일반 앱에는 Avi를 권합니다.
+  uses:
+    - ["서버를 늘려 서비스할 때", "요청을 여러 서버에 나누고 응답하지 않는 서버는 뺍니다."]
+    - ["앱이 느린 원인을 찾을 때", "사용자, 네트워크, 서버 가운데 어디서 시간이 걸렸는지 나눠서 보여 줍니다."]
+    - ["데이터센터가 둘 이상일 때", "가까운 곳으로 보내거나, 한 곳이 멈추면 다른 곳으로 보냅니다."]
+    - ["웹 공격을 막아야 할 때", "서버에 닿기 전에 WAF가 요청 내용을 검사합니다."]
+    - ["쿠버네티스 앱을 열 때", "Ingress나 Gateway API로 적은 규칙을 읽어 로드 밸런서를 자동으로 만듭니다."]
+  how: |-
+    관리자가 Avi Controller에 서비스 주소와 뒤에 둘 서버를 등록하면, Controller가 Service Engine이라는 가상 머신을 만들어 설정을 내려보냅니다. 사용자의 요청은 Service Engine이 받아 서버로 나눠 보냅니다. Controller로는 사용자 트래픽이 지나가지 않습니다.
+
+    Service Engine은 처리한 기록을 Controller에 보내고, Controller는 이것으로 상태와 응답 시간을 보여 줍니다. Service Engine 하나가 멈추면 다른 것이 이어받습니다. 쿠버네티스에서는 AKO가 클러스터의 설정을 읽어 Controller에 대신 등록합니다.
   features:
-    - [부하 분산, "L4와 L7, 여러 데이터센터를 묶는 GSLB를 지원합니다."]
-    - [분석, "요청마다 지연 시간과 오류를 기록해 원인을 찾습니다."]
-    - [VCF 연동, "9.1에서는 VCF Operations로 설치하고 VCF Automation에서 조직별로 신청해 씁니다."]
+    - ["부하 분산", "주소와 포트로 나누는 L4와 웹 요청 내용까지 보는 L7을 모두 합니다."]
+    - ["여러 데이터센터 분산(GSLB)", "DNS 응답으로 사용자를 알맞은 데이터센터로 보냅니다. 상태를 확인해 멈춘 곳은 빼고, 재해 복구용 예비 사이트도 구성합니다."]
+    - ["분석", "요청마다 네트워크 지연, 서버 응답 시간, 전송 시간을 나눠 기록합니다. 서버 응답 시간과 전송 시간은 L7에서만 나옵니다."]
+    - ["장애 대비와 확장", "기본 방식은 여분의 Service Engine을 두어 하나가 멈추면 대신합니다. 부하가 늘면 서비스 하나를 여러 Service Engine에 나눌 수 있습니다."]
+    - ["보안", "WAF와 함께 서비스 거부 공격 방어, 봇 관리, 평판이 나쁜 IP 차단을 합니다."]
+    - ["VCF 연동", "9.1에서는 VCF Operations로 설치하고 인증서와 비밀번호를 관리합니다. 조직은 VCF Automation에서 직접 신청해 씁니다."]
   sections:
     - id: ako
       name: Avi Kubernetes Operator
-      text: 쿠버네티스의 Service, Ingress, Gateway 정보를 읽어 Avi에 설정으로 옮기는 구성요소입니다. 줄여서 AKO라고 부릅니다. VKS는 AKO를 자동으로 설치할 수 있습니다.
-      sources: [avi-vcf, ako-gateway]
+      text: 쿠버네티스의 Service, Ingress, Gateway 정보를 읽어 Avi에 설정으로 옮기는 구성요소입니다. 줄여서 AKO라고 부릅니다. 쿠버네티스 안에서 파드로 실행되고, 실제 트래픽은 클러스터 밖의 Service Engine이 처리합니다. VKS는 AKO를 자동으로 설치할 수 있습니다.
+      sources: [avi-vcf, ako-arch]
     - id: gateway-api
       name: Gateway API
-      text: Ingress의 뒤를 잇는 쿠버네티스 표준입니다. AKO 1.12.1부터 v1을 지원하며 GatewayClass, Gateway, HTTPRoute를 씁니다.
-      sources: [ako-gateway]
+      text: Ingress의 뒤를 잇는 쿠버네티스 표준입니다. AKO 1.12.1부터 v1을 지원하며 GatewayClass, Gateway, HTTPRoute를 씁니다. AKO 2.3.1부터는 TCPRoute와 UDPRoute도 지원하고, GRPCRoute와 TLSRoute는 아직 지원하지 않습니다. 기본으로 꺼져 있어 설정에서 켜야 하고, AKO를 두 개 띄우는 고가용성 구성과 함께 쓸 수 없습니다.
+      sources: [ako-gateway, ako-gateway-23]
     - id: waf
       name: WAF
-      text: 웹 요청 내용을 검사해 SQL 삽입 같은 공격을 막습니다. HTTPRoute마다 정책을 다르게 걸 수 있습니다.
-      sources: [avi-vcf, avi-design]
+      text: 웹 요청 내용을 검사해 SQL 삽입 같은 공격을 막습니다. HTTPRoute마다 정책을 다르게 걸 수 있습니다. 앱이 받는 값의 형식과 길이를 정해 두고 벗어나는 요청을 막는 방식도 씁니다. WAF 라이선스를 따로 사지 않지만 검사하는 만큼 Service Engine이 더 필요할 수 있습니다.
+      sources: [avi-vcf, avi-design, avi-faq]
   architecture:
-    - [Avi Controller, "설정, 분석, 수명 주기를 맡는 3노드 제어부"]
-    - [Service Engine, "실제 트래픽을 처리하는 가상 머신"]
-    - [서버와 파드, "트래픽을 받는 애플리케이션"]
+    - ["Avi Controller", "설정과 분석을 맡는 제어부. 3노드로 묶어 두고 사용자 트래픽은 지나가지 않습니다."]
+    - ["Service Engine", "실제 트래픽을 처리하는 가상 머신. Controller가 만들고 지웁니다."]
+    - ["서버와 파드", "트래픽을 받는 애플리케이션."]
   related_products:
     - [nsx, "NSX의 부하 분산 기능은 용도가 제한되어, 공식 문서가 Avi를 권합니다."]
     - [vdefend, "vDefend는 네트워크 안쪽의 이동을, Avi는 앱으로 들어오는 요청을 막습니다."]
-    - [vks, "인그레스와 Gateway API를 맡습니다."]
+    - [vks, "Avi가 VKS 클러스터의 로드 밸런서, 인그레스, Gateway API를 맡습니다."]
   license_status: separate
   license_metric: Service Unit(가상 환경에서는 1개가 1코어), 구독
-  license_text: VCF, VVF, VCF Edge에 붙여 살 수 있습니다. NSX Load Balancer에서 옮길 때는 대상 VCF 100코어마다 1 Service Unit을 확보해야 합니다.
+  license_text: VCF, VVF, VCF Edge에 붙여 살 수 있습니다. Service Engine이 쓰는 코어 수만큼 세고 Controller는 세지 않습니다. GSLB와 WAF도 같은 라이선스에 들어 있습니다. NSX Load Balancer에서 옮길 때는 대상 VCF 100코어마다 1 Service Unit을 확보해야 합니다.
   restrictions:
     - 물리 서버를 통째로 쓰면 1 Service Unit이 4코어를 맡고, 프로세서당 최소 5개가 필요합니다.
-    - 대역폭을 25Mbps, 200Mbps로 제한하면 더 적은 수로 셉니다.
-    - 사용 보고서를 180일마다 내야 합니다.
+    - 대역폭을 25Mbps로 제한한 Service Engine은 5대에 2 Service Unit, 200Mbps로 제한하면 10대에 7 Service Unit으로 셉니다.
+    - 32.1.1 이상 버전은 사용 보고서를 180일마다 내야 합니다. 내지 않으면 기능이 제한되거나 막히고 기술 지원과 업데이트도 멈춥니다.
+    - Supervisor와 함께 쓰려면 Supervisor를 켜기 전에 Avi를 먼저 설치해야 합니다.
   spd: avi-spd
-  documentation: [avi-vcf, avi-design, ako-gateway, nsx-lb-move, compare]
-  verified_at: 2026-12-27
+  documentation: [avi-vcf, avi-design, avi-license, avi-gslb, avi-timing, avi-ha, ako-arch, ako-gateway-23, nsx-lb-move, compare]
+  verified_at: 2026-12-29
   aliases: [NSX Advanced Load Balancer, NSX ALB]
   related_tags: [Avi]

@@ -5,35 +5,53 @@
   icon: template
   weight: 9
   description: vSphere 클러스터에 쿠버네티스 제어부를 올려 가상 머신과 쿠버네티스를 같은 API로 만들게 하는 기능입니다.
-  overview: >-
-    Supervisor를 켜면 vSphere 클러스터가 쿠버네티스 API를 받습니다.
-    vSphere Namespace로 자원 한도와 권한을 나누고, 그 안에서 가상 머신, vSphere Pod, VKS 클러스터를 만듭니다.
+  overview: |-
+    vSphere Supervisor는 가상 머신을 돌리던 vSphere 클러스터가 쿠버네티스 명령도 받게 하는 기능입니다. 켜 두면 개발팀이 가상 머신, 컨테이너, 쿠버네티스 클러스터를 YAML로 직접 만들 수 있습니다. 관리자는 팀마다 쓸 수 있는 자원과 권한을 정해 둡니다.
+
+    가상 머신 안에 쿠버네티스를 따로 설치해 쓰면 vSphere 관리자는 그 안을 볼 수 없고, 쿠버네티스 관리자는 아래쪽 서버 상황을 알 수 없습니다. Supervisor를 쓰면 vSphere 관리자가 vSphere Client에서 가상 머신과 쿠버네티스 클러스터의 위치와 자원 사용량을 함께 봅니다.
+
+    따로 설치하는 제품이 아니라 vSphere 클러스터에서 켜는 기능입니다. 예전에는 vSphere with Tanzu라고 불렀습니다. Supervisor는 바탕이고, 앱을 올릴 쿠버네티스 클러스터를 만드는 일은 그 위의 VKS가 맡습니다.
+  uses:
+    - ["개발팀이 직접 만들게 할 때", "관리자가 한도를 정한 공간을 주면 개발팀이 그 안에서 가상 머신과 클러스터를 만듭니다."]
+    - ["VKS 클러스터를 쓰려 할 때", "VKS는 Supervisor 위에서 실행되므로 먼저 켜 두어야 합니다."]
+    - ["가상 머신도 YAML로 다룰 때", "VM Service로 가상 머신을 쿠버네티스 자원처럼 만들고 관리합니다."]
+    - ["팀별 자원을 나눌 때", "CPU, 메모리, 스토리지 한도와 사용자 권한을 vSphere Namespace마다 다르게 줍니다."]
+  how: |-
+    vSphere 클러스터에서 Supervisor를 켜면 제어용 가상 머신이 한 대 또는 세 대 만들어집니다. 멈추지 않게 하려면 세 대를 권합니다. ESX에는 Spherelet이라는 프로그램이 들어가 ESX가 쿠버네티스의 작업 노드 역할을 합니다.
+
+    관리자가 vSphere Namespace를 만들어 한도와 권한을 정하면, 사용자는 그 안에 원하는 상태를 YAML로 적어 보냅니다. 제어부가 그 내용대로 가상 머신이나 클러스터를 만듭니다. 네트워크는 NSX의 VPC나 vSphere 분산 스위치 가운데 고르고, 공식 문서는 VCF 9.1에서 새로 구성할 때 VPC를 권합니다.
   features:
-    - [vSphere Namespace, "팀마다 CPU, 메모리, 스토리지 한도와 권한을 정하는 단위입니다."]
-    - [VM Service, "가상 머신을 쿠버네티스 방식의 YAML로 만듭니다."]
-    - [vSphere Zone, "클러스터 세 개에 걸쳐 배포해 한 곳이 멈춰도 버티게 합니다."]
+    - ["vSphere Namespace", "팀마다 자원과 권한을 나누는 공간입니다. 처음 만들면 한도가 없으므로 CPU, 메모리, 스토리지, 만들 수 있는 개수를 직접 정해야 합니다."]
+    - ["VM Service", "가상 머신을 쿠버네티스 방식의 YAML로 만듭니다. CPU와 메모리 크기는 미리 정해 둔 VM Class에서 고릅니다. 스냅샷을 찍거나 기존 가상 머신을 가져올 수도 있습니다."]
+    - ["vSphere Pod", "컨테이너를 쿠버네티스 클러스터 없이 ESX에서 바로 실행합니다. 가상 머신처럼 서로 나뉜 환경에서 돌아갑니다."]
+    - ["vSphere Zone", "vSphere 클러스터를 장애 구역으로 나눕니다. 제어부를 세 구역에 나눠 두면 클러스터 하나가 멈춰도 버팁니다."]
+    - ["네트워크 선택", "NSX의 VPC나 vSphere 분산 스위치를 씁니다. 분산 스위치에는 Foundation Load Balancer나 Avi를 함께 둡니다."]
+    - ["VCF Automation 연동", "NSX VPC로 구성하면 사용자가 VCF Automation 포털에서 가상 머신과 클러스터를 신청합니다."]
   sections:
     - id: supervisor-services
       name: Supervisor Services
-      text: Supervisor 위에 설치해 여러 네임스페이스가 함께 쓰는 서비스입니다. Harbor, Contour, Argo CD, Secret Store, Private AI Services 등이 있고 VKS도 이 방식으로 설치됩니다. Argo CD와 Secret Store는 VVF에 없습니다.
-      sources: [vks-using, compare]
+      text: Supervisor 위에 설치해 여러 네임스페이스가 함께 쓰는 서비스입니다. Harbor, Contour, Argo CD, Secret Store, Private AI Services 등이 있고 VKS도 이 방식으로 설치됩니다. 관리자가 한 번 설치하면 개발팀은 이미지 저장소나 비밀 값 저장소를 따로 만들지 않고 가져다 씁니다. Argo CD와 Secret Store는 VVF에 없습니다.
+      sources: [vks-using, supervisor-svc-admin, compare]
   architecture:
-    - [사용자, "kubectl, VCF CLI, VCF Automation"]
-    - [Supervisor 제어부, "vSphere 클러스터에 올라가는 제어용 가상 머신"]
-    - [vSphere Namespace, "가상 머신, vSphere Pod, VKS 클러스터"]
-    - [ESX 클러스터, "실제로 실행되는 곳"]
+    - ["사용자", "kubectl, VCF CLI, VCF Automation으로 요청합니다."]
+    - ["Supervisor 제어부", "vSphere 클러스터에 올라가는 제어용 가상 머신. 요청을 받아 원하는 상태로 맞춥니다."]
+    - ["vSphere Namespace", "한도와 권한이 정해진 공간. 가상 머신, vSphere Pod, VKS 클러스터가 들어갑니다."]
+    - ["ESX 클러스터", "실제로 실행되는 곳. 공유 스토리지가 필요합니다."]
   related_products:
-    - [vks, "Supervisor 위에서 쿠버네티스 클러스터를 만드는 서비스입니다."]
-    - [nsx, "VPC 네트워크를 쓰려면 NSX가 필요합니다. NSX 없이 구성할 수도 있습니다."]
-    - [avi, "Supervisor와 VKS의 로드 밸런서로 쓸 수 있습니다."]
+    - [vks, "Supervisor 위에서 쿠버네티스 클러스터를 만드는 서비스입니다. Supervisor는 바탕이고 VKS는 그 위의 서비스입니다."]
+    - [nsx, "VPC 네트워크를 쓰려면 NSX가 필요합니다. NSX 없이 분산 스위치로 구성할 수도 있습니다."]
+    - [avi, "Supervisor와 VKS의 로드 밸런서로 쓸 수 있습니다. 따로 사는 제품입니다."]
+    - [vcf-automation, "사용자가 신청하는 포털입니다. Supervisor가 그 요청을 받아 실제로 만듭니다."]
   license_status: included
   license_metric: VCF, VVF, VCF Edge 코어에 포함
   license_text: 세 기본 라이선스에 모두 들어 있습니다. 네트워크 서비스와 스토리지 서비스는 VVF에서 VM Service와 VKS 용도로만 쓸 수 있습니다.
   restrictions:
-    - 세 구역에 나눠 배포하려면 vSphere Zone이 정확히 세 개 있어야 합니다.
+    - 제어부를 여러 구역에 나눠 배포하려면 vSphere Zone이 정확히 세 개 있어야 합니다.
+    - VCF 9.1부터 vSphere Client에서는 예전 방식인 NSX 세그먼트 네트워크로 새로 배포할 수 없습니다. API로는 할 수 있습니다.
+    - NSX와 함께 Avi를 쓰려면 Avi를 NSX에 먼저 등록하고 Supervisor를 켜야 합니다. 그러지 않으면 NSX Load Balancer로 구성됩니다.
   spd: vcf-spd
-  documentation: [supervisor, vks-components, compare]
-  verified_at: 2026-12-27
+  documentation: [supervisor, supervisor-arch, supervisor-network, supervisor-namespace, vks-components, compare]
+  verified_at: 2026-12-29
   aliases: [vSphere with Tanzu]
   related_tags: []
 
@@ -44,41 +62,60 @@
   icon: cube-transparent
   weight: 10
   description: Supervisor 위에서 쿠버네티스 클러스터를 만들고 업그레이드하는 서비스입니다.
-  overview: >-
-    CNCF 인증을 받은 쿠버네티스 클러스터를 YAML로 만들고 버전을 올립니다.
-    예전 이름은 TKG Service(TKGS)입니다. vSphere 9부터는 Supervisor Service로 설치되어 vCenter와 따로 업데이트합니다.
+  overview: |-
+    vSphere Kubernetes Service(VKS)는 vSphere 위에 쿠버네티스 클러스터를 만들어 주는 서비스입니다. 필요한 버전과 노드 수를 적어 내면 가상 머신을 만들고 쿠버네티스를 설치해 바로 쓸 수 있는 클러스터로 내줍니다. 만들어진 클러스터는 CNCF 표준 인증 기준을 따릅니다.
+
+    쿠버네티스를 직접 설치하면 노드 추가, 버전 올리기, 고장 난 노드 바꾸기를 사람이 챙겨야 합니다. VKS는 적어 둔 상태와 실제 상태를 계속 비교해 스스로 맞춥니다. 스토리지와 로드 밸런서도 vSphere 것을 이어서 씁니다.
+
+    예전 이름은 TKG Service(TKGS)입니다. 이름이 비슷한 TKG는 관리 클러스터를 따로 두는 다른 제품입니다. vSphere 9부터는 Supervisor Service로 설치되어 vCenter와 따로 업데이트합니다.
+  uses:
+    - ["팀마다 클러스터가 필요할 때", "같은 정의를 고쳐 쓰면 되므로 개발용, 운영용 클러스터를 같은 모양으로 만듭니다."]
+    - ["쿠버네티스 버전을 올릴 때", "정의의 버전을 바꾸면 VKS가 노드를 새 버전으로 바꿉니다."]
+    - ["사용량이 들쭉날쭉할 때", "Cluster Autoscaler를 설치하면 작업 노드 수를 자동으로 늘리고 줄입니다."]
+    - ["클러스터가 많아졌을 때", "VCF에서는 VCF Automation에서 여러 클러스터의 목록과 정책, 추가 기능을 함께 관리합니다."]
+    - ["인터넷이 안 되는 곳에서 쓸 때", "설치 파일을 내려받아 사내 저장소에 올린 뒤 설치하고 업데이트합니다."]
+  how: |-
+    사용자가 vSphere Namespace에 클러스터 정의를 보내면 Supervisor에서 실행 중인 VKS가 받습니다. VKS는 vSphere Kubernetes release(VKr)라는 준비된 이미지로 제어부와 작업 노드 가상 머신을 만들고 하나의 클러스터로 묶습니다.
+
+    앱이 저장 공간을 요청하면 클러스터가 Supervisor에 전달하고, Supervisor가 vSphere 스토리지에 디스크를 만듭니다. 파드끼리의 통신은 Antrea가 기본이고 Calico를 고를 수도 있습니다.
   features:
-    - [클러스터 만들기, "노드 수, 크기, 쿠버네티스 버전을 적어 두면 VKS가 그대로 맞춥니다."]
-    - [따로 업데이트, "vCenter를 올리지 않아도 VKS만 새 버전으로 올릴 수 있습니다."]
-    - [여러 클러스터 관리, "VCF에서는 VCF Automation으로 목록, 정책, 백업을 함께 관리합니다."]
+    - ["클러스터 만들기", "노드 수, 크기, 쿠버네티스 버전을 적어 두면 VKS가 그대로 맞춥니다. 나중에 정의를 고치면 클러스터도 따라 바뀝니다."]
+    - ["따로 업데이트", "vCenter와 Supervisor를 올리지 않아도 VKS만 새 버전으로 올릴 수 있습니다. 지금 Supervisor 버전이 지원 범위 안에 있어야 합니다."]
+    - ["준비된 쿠버네티스 이미지", "Broadcom이 서명하고 지원하는 VKr을 씁니다. vCenter의 콘텐츠 라이브러리를 구독하면 새 버전을 자동으로 받습니다."]
+    - ["자동 확장", "Cluster Autoscaler가 작업량에 맞춰 작업 노드를 늘리고 줄입니다. 따로 설치하는 추가 기능입니다."]
+    - ["로그인", "vCenter 계정이나 사내 인증 시스템(OIDC)으로 클러스터에 들어갑니다."]
+    - ["여러 클러스터 관리", "VCF에서는 VCF Automation으로 보안, 이미지 저장소, 사용량 정책을 여러 클러스터에 한꺼번에 적용하고 백업과 복원도 합니다. VVF에는 없습니다."]
   sections:
     - id: vks-addons
       name: VKS Add-ons
-      text: 인그레스, 인증서, 모니터링처럼 클러스터에 더해 쓰는 패키지입니다. 지원 범위는 Product, Partner, Ecosystem, Community 등급마다 다르므로 쓰기 전에 등급을 확인해야 합니다. VKS 3.7부터 이 이름이 Core와 Standard 구분을 대신합니다.
-      sources: [vcf-spd, vks-notes]
+      text: 인증서, 로그 수집, 자동 확장, 인그레스처럼 클러스터에 더해 쓰는 패키지입니다. 지원 범위는 네 등급으로 나뉩니다. Product는 Broadcom이 설치부터 실행 중 문제까지 맡고, Partner는 실행 중 문제를 협력사가 맡습니다. Ecosystem은 패키지와 업데이트까지만 맡고 오픈소스 자체의 버그는 맡지 않습니다. Community는 공식 지원이 없습니다. VKS 3.7부터 이 이름이 Core와 Standard 구분을 대신합니다.
+      sources: [vcf-spd, vks-notes, vks-addons-tier]
     - id: cluster-api
       name: Cluster API
-      text: 쿠버네티스 클러스터를 쿠버네티스 방식으로 만드는 오픈소스 표준입니다. VKS는 클러스터 정의를 받아 가상 머신을 만들고 상태를 맞춥니다.
-      sources: [vks-components]
+      text: 쿠버네티스 클러스터를 쿠버네티스 방식으로 만드는 오픈소스 표준입니다. 클러스터의 모양을 YAML로 적으면 컨트롤러가 실제 클러스터를 그 모양으로 유지합니다. VKS는 이 표준을 바탕으로 가상 머신을 만들고 상태를 맞춥니다. VKS 3.7부터는 예전 방식인 TanzuKubernetesCluster(TKC) API로 만든 클러스터를 지원하지 않습니다.
+      sources: [vks-components, vks-notes]
   architecture:
-    - [클러스터 정의, "버전, 노드 수, 스토리지를 적은 YAML"]
-    - [VKS, "Supervisor에서 실행되며 클러스터를 만들고 맞추는 서비스"]
-    - [워크로드 클러스터, "제어부와 작업 노드 가상 머신"]
-    - [vSphere, "네트워크, 스토리지, 가상 머신"]
+    - ["클러스터 정의", "버전, 노드 수, 스토리지를 적은 YAML. kubectl이나 VCF Automation으로 보냅니다."]
+    - ["VKS", "Supervisor에서 실행되며 클러스터를 만들고 상태를 맞추는 서비스."]
+    - ["워크로드 클러스터", "제어부와 작업 노드 가상 머신. 앱이 올라가는 곳입니다."]
+    - ["vSphere", "가상 머신, 네트워크, 스토리지를 내주는 바탕."]
   related_products:
-    - [supervisor, "VKS가 실행되는 바탕입니다."]
-    - [avi, "인그레스와 Gateway API를 맡길 수 있습니다."]
+    - [supervisor, "VKS가 실행되는 바탕입니다. Supervisor를 먼저 켜야 합니다."]
+    - [avi, "로드 밸런서, 인그레스, Gateway API를 맡길 수 있습니다. 따로 사는 제품입니다."]
     - [tkg, "이전 방식입니다. 새로 만들 때는 VKS를 씁니다."]
+    - [vcf-automation, "사용자가 클러스터를 신청하고, 여러 클러스터를 함께 관리하는 화면입니다."]
   license_status: included
   license_metric: VCF, VVF, VCF Edge 코어에 포함
   license_text: VCF와 VVF 양쪽에 모두 들어 있습니다. 여러 클러스터를 한곳에서 관리하는 기능은 VCF와 VCF Edge에만 있습니다.
   restrictions:
-    - VKS 구성요소의 지원 기간은 VCF보다 짧습니다.
+    - 쿠버네티스 버전(VKr)마다 지원 기간이 따로 있고 VCF보다 짧습니다.
+    - VKS 3.7은 VKr 1.32를 지원하지 않습니다. 올리기 전에 모든 클러스터를 1.33 이상으로 올려야 합니다.
+    - VKS 3.7.0과 3.7.1에서 Supervisor를 9.1로 올리면 여분의 노드가 한꺼번에 생길 수 있어, VKS를 3.7.2 이상으로 먼저 올려야 합니다.
     - Add-on의 지원 범위는 등급에 따라 다릅니다.
     - Core Supervisor Service라서 지우거나 이전 버전으로 되돌릴 수 없습니다.
   spd: vcf-spd
-  documentation: [vks-components, vks-using, vks-notes, compare]
-  verified_at: 2026-12-27
+  documentation: [vks-components, vks-using, vks-notes, vks-network, vks-autoscale, vks-multicluster, vks-addons-tier, vks-lifecycle, compare]
+  verified_at: 2026-12-29
   aliases: [VKS, TKG Service, TKGS]
   related_tags: []
 
@@ -89,26 +126,42 @@
   icon: archive
   weight: 11
   description: VKS 이전에 쓰던 쿠버네티스 제품입니다. 관리 클러스터를 따로 두는 TKG는 2.5.4가 마지막 버전입니다.
-  overview: >-
-    TKG는 관리 클러스터가 워크로드 클러스터를 만드는 방식이고, TKGi는 Tanzu Operations Manager로 설치하는 방식입니다.
-    이름이 비슷하지만 서로 다른 제품입니다. TKGi는 지금 Tanzu Platform 라이선스에 들어 있습니다.
+  overview: |-
+    Tanzu Kubernetes Grid(TKG)는 쿠버네티스 클러스터를 만들고 관리하던 제품입니다. 관리 클러스터라는 쿠버네티스를 먼저 하나 세우고, 이 클러스터가 앱을 올릴 워크로드 클러스터를 만듭니다. 기업용으로는 2.5.4가 마지막 버전입니다.
+
+    공식 문서는 쓰고 있는 TKG를 vSphere Supervisor와 VKS로 옮기라고 안내합니다. 새로 구성한다면 TKG 대신 VKS를 보면 됩니다. 이 페이지는 이미 쓰고 있는 환경을 이해하고 옮길 준비를 하기 위한 것입니다.
+
+    이름이 비슷한 제품이 셋이라 헷갈리기 쉽습니다. TKG는 관리 클러스터를 따로 두는 방식입니다. TKG Service(TKGS)는 지금의 VKS입니다. TKGi는 BOSH와 Tanzu Operations Manager로 설치하는 별도 제품이고, 지금 Tanzu Platform 라이선스에 들어 있습니다.
+  uses:
+    - ["쓰고 있는 TKG를 옮길 때", "지금 구조를 확인하고 VKS로 옮길 계획을 세웁니다."]
+    - ["예전 구성 글을 볼 때", "이 사이트의 TKG 글은 관리 클러스터 방식으로 쓴 기록입니다."]
+    - ["제품 이름이 헷갈릴 때", "TKG, TKGS, TKGi가 각각 무엇이고 지금 어떤 제품으로 이어지는지 봅니다."]
+    - ["TKGi를 계속 쓸 때", "Tanzu Platform 라이선스에 들어 있고, 문서가 1.26까지 나와 있습니다."]
+  how: |-
+    TKG는 관리자가 Tanzu CLI로 관리 클러스터에 접속해 명령을 내립니다. 관리 클러스터 안의 Cluster API가 요청대로 가상 머신을 만들고 워크로드 클러스터를 세웁니다. 인그레스나 모니터링 같은 패키지도 Tanzu CLI로 설치합니다.
+
+    TKGi는 방식이 다릅니다. 관리자가 TKGi CLI로 요청하면 TKGi 제어부가 BOSH에 시켜 쿠버네티스 클러스터를 만들고, 고장 난 가상 머신도 BOSH가 되살립니다.
   features:
-    - [TKG, "Tanzu CLI와 관리 클러스터로 쿠버네티스 클러스터를 만듭니다."]
-    - [TKGi, "정식 이름은 Tanzu Kubernetes Grid integrated입니다. 1코어에 Tanzu Platform 1유닛을 씁니다."]
+    - ["TKG 클러스터 만들기", "관리 클러스터가 Cluster API로 워크로드 클러스터를 만들고 크기와 버전을 바꿉니다."]
+    - ["TKG 패키지 설치", "인그레스, 인증서, 모니터링 같은 추가 기능을 Tanzu CLI로 설치합니다."]
+    - ["TKGi", "정식 이름은 Tanzu Kubernetes Grid Integrated Edition입니다. BOSH가 상태 확인, 자동 복구, 순차 업그레이드를 맡습니다."]
+    - ["TKGi 라이선스", "1코어에 Tanzu Platform 1유닛을 씁니다."]
   architecture:
-    - [Tanzu CLI, "명령을 내리는 곳"]
-    - [관리 클러스터, "Cluster API로 다른 클러스터를 만드는 클러스터"]
-    - [워크로드 클러스터, "앱이 올라가는 클러스터"]
+    - ["Tanzu CLI", "명령을 내리는 곳. kubectl도 함께 씁니다."]
+    - ["관리 클러스터", "Cluster API로 다른 클러스터를 만드는 전용 클러스터. 앱은 여기에 올리지 않습니다."]
+    - ["워크로드 클러스터", "앱이 올라가는 클러스터."]
   related_products:
-    - [vks, "공식 문서가 안내하는 이전 대상입니다."]
+    - [vks, "공식 문서가 안내하는 이전 대상입니다. 관리 클러스터 대신 vSphere에 들어 있는 Supervisor를 씁니다."]
+    - [supervisor, "TKG의 관리 클러스터가 하던 일을 맡는 vSphere 기능입니다."]
     - [tanzu-platform, "TKGi가 들어 있는 라이선스입니다."]
   license_status: legacy
   license_metric: TKG는 더 나오지 않음, TKGi는 Tanzu Platform 유닛
-  license_text: 새로 구성할 때는 VKS를 봅니다. 쓰고 있는 TKG는 지원 종료일을 Broadcom 지원 포털에서 확인해야 합니다.
+  license_text: 새로 구성할 때는 VKS를 봅니다. 쓰고 있는 TKG는 지원 종료일을 Broadcom 지원 포털에서 확인해야 합니다. 지원이 끝난 뒤에도 만들어 둔 클러스터는 계속 돌아가지만 오래 지나면 보장하지 않습니다.
   restrictions:
     - TKG 2.5.4가 관리 클러스터 방식의 마지막 기업용 버전입니다.
+    - VKS의 쿠버네티스 지원 종료일은 TKG에 적용되지 않습니다. TKG는 TKG 버전이 지원하는 쿠버네티스 버전을 따릅니다.
   spd: tp-spd
-  documentation: [tkg-docs, tanzu-eoa]
-  verified_at: 2026-12-27
+  documentation: [tkg-docs, tkg-notes, tkg-eol, tkgi-about, tkgi-arch, vks-lifecycle, tanzu-eoa]
+  verified_at: 2026-12-29
   aliases: [TKG, TKGi]
   related_tags: [TKG]

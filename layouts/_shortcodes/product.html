@@ -3,6 +3,8 @@
 {{- $what := .Get 0 -}}
 {{- if eq $what "features" -}}
 <dl class="facts">{{ range $p.features }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl>
+{{- else if eq $what "uses" -}}
+<dl class="uses">{{ range $p.uses }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl>
 {{- else if eq $what "section" -}}
 {{- $id := .Get 1 }}{{ range where $p.sections "id" $id }}{{ with .license_status }}<p class="sec-st">{{ partial "status.html" . }}</p>{{ end }}{{ with .sources }}<p class="sec-src">출처: {{ range $i, $s := . }}{{ if $i }}, {{ end }}{{ $x := index hugo.Data.sources $s }}<a href="{{ $x.url }}" target="_blank" rel="noopener">{{ $x.title }}</a>{{ end }}</p>{{ end }}{{ end }}
 {{- else if eq $what "architecture" -}}
