@@ -57,7 +57,7 @@
   license_status: sku
   license_metric: 코어 수(프로세서당 최소 16코어), 구독
   license_text: "주문서에 적힌 VCF SKU가 이 서비스를 포함할 때만 들어 있습니다. 포함하지 않는 SKU라면 VCF에 추가로 삽니다. 단독 SPD는 코어를 GPU가 있는 서버의 물리 코어로 정의합니다. 프로세서 하나가 16코어보다 적어도 16코어로 셉니다."
-  license_check: "VCF Edge에서 쓸 수 있는지(비교표에는 있지만 SPD는 VCF만 적음), Private AI Foundation with NVIDIA 라이선스가 따로 필요한지(기술 문서는 필요하다고 적었지만 2026년 12월 SPD는 단독 추가 제품으로 적음)"
+  license_check: "VCF Edge에서 쓸 수 있는지(비교표에는 있지만 SPD는 VCF만 적음), Private AI Foundation with NVIDIA 라이선스가 따로 필요한지(비교표와 기술 문서는 필요하다고 적었지만 2026년 12월 SPD는 단독 추가 제품으로 적음)"
   restrictions:
     - "VCF에만 붙여 쓸 수 있습니다. 클라우드 서비스에는 설치할 수 없습니다."
     - "함께 주는 Data Services Manager는 PostgreSQL을 만들고 관리하는 데만 쓸 수 있습니다."
