@@ -6,7 +6,7 @@ start("ha-drs", {
     const HOST = ["ha", "hb", "hc"], WIRE = ["na", "nb", "nc"], DISK = ["da", "db", "dc"], STORE = 3
     // 케이블을 피해 이름표를 옆으로 옮긴 거리
     const side = (i) => (K.wide ? [0, -0.42, 0.12] : [-0.1, -0.24, 0.05])[i]
-    const name = (k, vm, i) => (K.wide ? K.above(k, vm, -8, { c1: -0.034 * K.W, b2: 4 }[vm] || 0) : K.onLid(k, vm, i, -17))
+    const name = (k, vm, i) => (K.wide ? K.above(k, vm, -8, { c1: -0.034 * K.W, b2: 4 }[vm] || 0) : K.onLid(k, vm, i, K.W < 320 ? -20 : -17, K.W < 320 ? { b1: -3, b2: 0, c1: 2, c2: 5 }[vm] || 0 : 0))
     const layout = () => {
       HOST.forEach((k, i) => K.below(k, i, 4, side(i)))
       K.title("hb", K.W < 420 ? "ESX 2" : "ESX 2 (대표)") // 좁으면 케이블 사이에 들어가지 않습니다. 대표라는 설명은 첫 단계 글에 있습니다.

@@ -45,9 +45,10 @@ start("live-recovery", {
 
       // 노트북: 시점마다 데이터가 바뀐 정도
       K.screen(({ say, bar, block }) => {
-        say("스냅샷 시점", 0.07, 0.17, "", 700)
+        const low = K.W < 320 // 글자를 더 줄일 수 없는 작은 화면에서는 두 줄을 벌립니다.
+        say("스냅샷 시점", 0.07, low ? 0.12 : 0.17, "", 700)
         const s = t < HIT + 1.6 ? ["쌓는 중", "mute"] : t < FIRST ? ["이상 징후", "hot"] : t < BAD ? ["검사 중", "blue"] : t < SECOND ? ["감염 발견", "hot"] : t < GOOD ? ["다시 검사", "blue"] : t < LIVE ? ["깨끗함", "green"] : ["복구 끝", "green"]
-        say(s[0], 0.07, 0.36, s[1], 700)
+        say(s[0], 0.07, low ? 0.37 : 0.36, s[1], 700)
         TAKE.forEach((at, i) => {
           const u = 0.14 + i * 0.18, a = ramp(t, at + 1, at + 1.4), h = [0.1, 0.14, 0.12, 0.3, 0.38][i]
           if (pick === i + 1) block(u - 0.075, 0.48, u + 0.075, 0.97, "#1d3a57")

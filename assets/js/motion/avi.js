@@ -9,7 +9,8 @@ start("avi", {
       const out = K.wide ? 0.9 : 0.65
       K.below("e1", 0, 5, -out); K.below("e2", 1, 5, out)
       for (const n of [1, 2, 3]) K.above("s" + n, "s" + n, -5)
-      const c = K.top(4); K.put("ct", K.project([0, c.y, c.front - 0.45]), -10)
+      // 작은 휴대폰에서는 양옆 케이블 사이가 좁아 이름을 장비의 검은 앞면에 놓습니다. 글자 색은 custom.css에 있습니다.
+      const c = K.top(4), low = K.W < 320; K.put("ct", K.project([0, c.y, low ? c.front : c.front - 0.45]), low ? 7 : -10)
     }
     // k번째 요청이 갈 곳. 같은 k는 항상 같은 길로 갑니다.
     const route = (k) => {
