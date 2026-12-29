@@ -23,16 +23,16 @@ const LAY = {
     tall: { ...TALL, sx: 2.12, sw: 3.5, sd: 4.6, bays: 14, vm: [2.5, 1.35, 2.5], vy: 2.0, st: -6.4, stw: 3.7, lap: 6.0, ls: 0.98 },
   },
   "ha-drs": {
-    wide: { ...WIDE, look: [0, 0.75, -0.3], fov: (WIDE.fov || 24) * 1.03, sx: 4.75, sw: 3.95, sd: 4.8, bays: 17, vm: [1.6, 1.1, 2.7], off: 0.95, vy: 1.95, st: -6.2, stw: 4.2, sz: 6.35, szw: 3.0 },
-    tall: { ...TALL, ar: 0.86, look: [0, 0.8, -0.05], fov: 24.4, sx: 2.72, sw: 2.5, sd: 4.4, bays: 10, vm: [1.06, 1.25, 2.4], off: 0.6, vy: 2.0, st: -6.2, stw: 3.2, sz: 6.3, szw: 2.3 },
+    wide: { ...WIDE, ar: 1.78, cam: [0, 17, 21], look: [0, 0.6, -1.95], fov: 31.4, sx: 4.75, sw: 3.95, sd: 4.8, bays: 17, vm: [1.6, 1.1, 2.7], off: 0.95, vy: 1.95, st: -12.2, stw: 4.2, sz: 6.35, szw: 3.0 },
+    tall: { ...TALL, ar: 0.78, cam: [0, 19.5, 23], look: [0, 0.6, -1.9], fov: 27.6, sx: 2.72, sw: 2.5, sd: 4.4, bays: 10, vm: [1.06, 1.25, 2.4], off: 0.6, vy: 2.0, st: -11.6, stw: 3.2, sz: 6.3, szw: 2.3 },
   },
   "distributed-firewall": {
     wide: { ...WIDE, sx: 4.35, sw: 4.7, sd: 5.2, bays: 20, vm: [1.75, 1.1, 2.3], off: 1.12, vy: 1.95, vz: -0.55, gate: 1.05, st: -5.9, stw: 3.4, lap: 5.7 },
     tall: { ...TALL, sx: 2.12, sw: 3.6, sd: 4.8, bays: 14, vm: [1.4, 1.2, 2.1], off: 0.84, vy: 2.0, vz: -0.55, gate: 0.95, st: -6.0, stw: 2.8, lap: 6.0, ls: 0.98 },
   },
   avi: {
-    wide: { ...WIDE, cam: [0, 15.2, 21], look: [0, 0.35, -0.55], fov: 29.5, sx: 4.6, sw: 4.0, sd: 3.9, sez: 1.3, bays: 17, vm: [2.7, 1.1, 2.5], vy: 1.9, cw: 2.5, cd: 2.3, swz: -2.7, sww: 2.4, ax: 4.9, az: -6.9, aw: 3.7, ad: 3.0, abays: 16, avm: [2.2, 0.95, 1.9], lap: 6.4 },
-    tall: { ...TALL, ar: 0.76, cam: [0, 19, 22.5], look: [0, 0.45, -0.35], fov: 29, sx: 2.62, sw: 2.5, sd: 3.7, sez: 1.4, bays: 10, vm: [1.85, 1.2, 2.2], vy: 1.9, cw: 1.75, cd: 2.0, swz: -2.8, sww: 1.8, ax: 2.75, az: -7.1, aw: 2.45, ad: 3.0, abays: 10, avm: [1.6, 1.0, 1.8], lap: 6.6 },
+    wide: { ...WIDE, cam: [0, 15.2, 21], look: [0, 0.35, -0.75], fov: 31.5, sx: 4.6, sw: 4.0, sd: 3.9, sez: 1.3, bays: 17, vm: [2.7, 1.1, 2.5], vy: 1.9, cw: 2.5, cd: 2.3, swz: -3.3, sww: 2.4, ax: 4.9, az: -7.9, aw: 3.7, ad: 3.0, abays: 16, avm: [2.2, 0.95, 1.9], lap: 7.2 },
+    tall: { ...TALL, ar: 0.76, cam: [0, 19, 22.5], look: [0, 0.45, -0.55], fov: 30.6, sx: 2.62, sw: 2.5, sd: 3.7, sez: 1.4, bays: 10, vm: [1.85, 1.2, 2.2], vy: 1.9, cw: 1.75, cd: 2.0, swz: -3.4, sww: 1.8, ax: 2.75, az: -8.0, aw: 2.45, ad: 3.0, abays: 10, avm: [1.6, 1.0, 1.8], lap: 7.4 },
   },
   "live-recovery": {
     wide: { ...WIDE, look: [0, 0.98, -0.1], sx: 4.7, sw: 4.2, sd: 4.8, bays: 18, vm: [2.8, 1.2, 2.8], vy: 1.95, room: [4.95, 3.65, 5.8], st: -6.0, stx: -0.75, stw: 4.3, snap: [0.66, 1.15, 0.84], lap: 5.9 },

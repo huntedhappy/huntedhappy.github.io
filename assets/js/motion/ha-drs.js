@@ -8,7 +8,7 @@ start("ha-drs", {
       HOST.forEach((k, i) => K.below(k, i, 4, K.wide ? 0 : -0.1))
       K.above("v2", "b1"); K.above("v3", "c1")
       const s = K.top(STORE), [, , z, w] = K.G.ports
-      K.put("st", K.project([0, s.y, s.back]), K.wide && K.W < 800 ? -24 : -6, true)
+      K.put("st", K.project([0, s.y, s.back]), -6, true)
       if (K.wide) K.put("net", K.project([w / 2 + 1.55, 0.2, z]), -8); else K.put("net", K.project([0, 0.45, z]), -9)
     }
     // 부하(%): 설명을 돕는 예시 값입니다.
