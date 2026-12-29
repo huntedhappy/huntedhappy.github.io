@@ -258,3 +258,19 @@
     draw()
   }
 })()
+
+// 카드 목록의 한 줄 개수. 카드가 적으면 넓게, 많으면 좁게 놓고, 마지막 줄에 한두 장만 남는 배치를 피합니다.
+{
+  const MIN = { gcards: 272, pcards: 296, tcards: 340, clist: 288 }
+  const fit = (list) => {
+    const n = [...list.children].filter((li) => !li.hidden).length, w = list.clientWidth, panel = list.closest(".ex-panel"); if (!n || !w) return
+    const min = panel ? 240 : MIN[Object.keys(MIN).find((k) => list.classList.contains(k))], max = Math.max(1, Math.floor((w + 12) / (min + 12)))
+    let best = Math.min(n, max), score = 9
+    // 칸 안에서 높이를 채우는 목록은 여섯 장을 3개씩 두 줄처럼 고르게 나눕니다.
+    if (panel && n > 2) best = Math.min(max, Math.ceil(n / 2))
+    else if (n > max) for (let c = max; c >= Math.max(1, Math.ceil(max * 0.6)); c--) { const s = c / (n % c || c); if (s < score - 0.01) { score = s; best = c } }
+    list.style.setProperty("--c", best)
+  }
+  const lists = document.querySelectorAll(".gcards,.pcards,.tcards,.clist"), size = new ResizeObserver((all) => all.forEach((e) => fit(e.target)))
+  for (const list of lists) { fit(list); size.observe(list); new MutationObserver(() => fit(list)).observe(list, { subtree: true, childList: true, attributeFilter: ["hidden"] }) }
+}

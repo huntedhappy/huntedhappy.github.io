@@ -14,8 +14,11 @@
         <p class="ex-sub"><span>{{ .description }}</span><a href="{{ printf "topics/%s/" .id | relURL }}">{{ .name }} 전체 보기</a></p>
         {{- $big := where .groups "addon" true }}
         <ul class="{{ if $big }}mcards{{ else }}gcards{{ end }}">
-          {{- range .groups }}{{ if not .addon }}{{ $n := len (partial "group-info.html" (dict "cat" $c.id "group" .)) }}{{ $p := partial "data/group-products.html" . }}
-          <li><a class="gcard" href="{{ printf "topics/%s/%s/" $c.id .id | relURL }}">{{ partial "topic-pic.html" . }}<span class="b"><span class="t">{{ .name }}</span><span class="d">{{ .description }}</span></span><span class="n">{{ if $n }}글 {{ $n }}{{ else if $p }}제품 {{ len $p }}{{ end }}</span></a></li>
+          {{- range .groups }}{{ if not .addon }}{{ $g := partial "group-info.html" (dict "cat" $c.id "group" .) }}{{ $n := len $g }}{{ $p := partial "data/group-products.html" . }}
+          <li>{{ if $big }}<a class="gcard" href="{{ printf "topics/%s/%s/" $c.id .id | relURL }}">{{ partial "topic-pic.html" . }}<span class="b"><span class="t">{{ .name }}</span><span class="d">{{ .description }}</span></span><span class="n">{{ if $n }}글 {{ $n }}{{ else if $p }}제품 {{ len $p }}{{ end }}</span></a>
+          {{- else }}<div class="gcard xc">{{ partial "topic-pic.html" . }}<span class="b"><a class="t" href="{{ printf "topics/%s/%s/" $c.id .id | relURL }}">{{ .name }}</a><span class="d">{{ .description }}</span></span><span class="n">{{ if $n }}글 {{ $n }}{{ else if $p }}제품 {{ len $p }}{{ end }}</span>
+            {{- /* 상자가 커지는 넓은 화면에서만 보입니다. 글이 없으면 제품을 보여 줍니다. */ -}}
+            <ul class="pk">{{ if $n }}{{ range first 3 $g }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}{{ else if .concepts }}{{ $u := printf "topics/%s/%s/" $c.id .id | relURL }}{{ range first 3 .concepts }}<li><a href="{{ $u }}">{{ index . 0 }}</a></li>{{ end }}{{ else if .items }}{{ range first 3 .items }}{{ $i := . }}{{ with index $all (index . 1) }}<li><a href="{{ .url }}{{ with index $i 2 }}#{{ . }}{{ end }}">{{ index $i 0 }}</a></li>{{ end }}{{ end }}{{ else }}{{ range first 3 $p }}{{ with index $all . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}{{ end }}{{ end }}</ul></div>{{ end }}</li>
           {{- end }}{{ end }}
         </ul>
         {{- range $big }}

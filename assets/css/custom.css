@@ -169,11 +169,14 @@ html:not(.dark) .content pre :is(.c,.c1,.ch,.cm,.cs,.cp){color:#57616b}
 .tcards{display:grid;gap:.85rem;grid-template-columns:minmax(0,1fr);margin-top:1.5rem!important}.tcards>li{padding:1.1rem;border:1px solid var(--rule);border-radius:.75rem}.tcards h2{font-size:1.15rem}.tcards h2 a{display:flex;align-items:center;gap:.75rem}.tcards h2 a:hover{color:var(--acc)}.tcards p{margin-top:.5rem;color:var(--mut)}.tcards .n a{display:inline-flex;align-items:center;min-height:44px;color:var(--acc);font-weight:600}
 .its{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem!important}
 .tsec .gcards{margin-top:.85rem}.tsec h2 a:hover{color:var(--acc)}.sib h2{font-size:1.15rem}
-/* 카드 목록: 마지막 줄에 빈 칸이 남지 않게 첫 칸이나 마지막 칸을 넓힙니다 */
-@media(min-width:700px) and (max-width:1239px){:is(.gcards,.pcards,.tcards){grid-template-columns:repeat(2,minmax(0,1fr))}:is(.gcards,.pcards,.tcards)>li:first-child:nth-last-child(odd){grid-column:1/-1}}
-@media(min-width:1240px){:is(.gcards,.pcards,.tcards){grid-template-columns:repeat(6,minmax(0,1fr))}:is(.gcards,.pcards,.tcards)>li{grid-column:span 2}:is(.gcards,.pcards,.tcards)>li:first-child:nth-last-child(3n+1){grid-column:1/-1}:is(.gcards,.pcards,.tcards)>li:first-child:nth-last-child(3n+2),:is(.gcards,.pcards,.tcards)>li:first-child:nth-last-child(3n+2)+li{grid-column:span 3}}
-@media(min-width:1240px){:is(.gcards,.pcards,.tcards):has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}:is(.gcards,.pcards,.tcards):has(>li:nth-child(4):last-child)>li{grid-column:auto!important}}
-@media(min-width:700px){.clist>li:last-child:nth-child(odd){grid-column:1/-1}}
+/* 카드 목록: 한 줄 개수(--c)는 assets/js/site.js가 목록의 폭과 카드 수로 정합니다. 남는 칸은 마지막 줄 카드가 나눠 가집니다. */
+@media(min-width:600px){:is(.gcards,.pcards,.tcards,.clist){--g:.75rem;display:flex;flex-wrap:wrap;gap:var(--g)}:is(.gcards,.pcards,.tcards,.clist)>li{flex:1 1 calc((100% - (var(--c,2) - 1)*var(--g))/var(--c,2) - .5px);min-width:0}}
+/* 주제 칸: 옆 주제 단추 높이만큼 상자를 키우고, 커진 자리에 최근 글을 보입니다 */
+.xc{position:relative}.xc a.t{color:inherit;text-decoration:none}.xc a.t::after{content:"";position:absolute;inset:0;border-radius:inherit}.pk{display:none}
+@media(min-width:900px) and (max-width:1239px){.ex .mcards{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px){.ex-panel,.ex-panel.on{display:flex;flex-direction:column}.ex-panel>.gcards{flex:1;align-items:stretch;margin-top:.25rem}.ex-panel>.mcards:not(.addon){flex:1}
+.xc{flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:.3rem .9rem;padding:1.1rem 1.2rem}.xc .t{font-size:1.1rem}.xc .d{font-size:.95rem}.xc .n{align-self:flex-start;margin-top:.15rem}
+.xc .pk{display:block;width:100%;margin-top:.55rem;padding-top:.45rem;border-top:1px solid var(--rule)}.pk li{min-width:0}.pk a{position:relative;z-index:1;display:block;padding:.28rem 0;overflow:hidden;color:var(--mut);font-size:.925rem;line-height:1.5;text-overflow:ellipsis;white-space:nowrap}.pk a:hover{color:var(--acc)}}
 .content .clist li,.content .vcards li,.content .prows li{margin:0}@media(max-width:559px){.srcs .k{width:100%}}
 @media(min-width:768px) and (max-width:899px){.hextra-nav-container a:has(>img){white-space:nowrap}.hextra-nav-container kbd{display:none}.hextra-nav-container .hextra-search-wrapper input{width:7.5rem}}
 /* 아래 메뉴 */
