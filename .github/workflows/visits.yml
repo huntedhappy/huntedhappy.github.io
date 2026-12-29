@@ -27,21 +27,21 @@ jobs:
           API: https://huntedhappy.goatcounter.com/api/v0/stats/total
         run: |
           set -euo pipefail
-          # 기록이 하나도 없으면 GoatCounter가 404 "not found"로 답하므로 0으로 봅니다.
-          count() {
+          # GoatCounter가 가끔 0이나 "not found"로 잘못 답합니다. 오늘과 누적을 한 응답에서 읽고, 누적이 앞 회차보다 줄었으면 다시 묻습니다.
+          # 끝내 맞지 않으면 실패로 끝내 앞 회차의 값을 그대로 둡니다.
+          before=$(curl -sS "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/stats/visits.json" | jq '.total // 0' || echo 0)
+          for try in 1 2 3 4; do
+            day=$(TZ=Asia/Seoul date +%F)
             code=$(curl -sS --retry 3 --get "$API" -o body.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-              --data-urlencode "start=$1" --data-urlencode "end=$2")
-            if [ "$code" = 404 ] && jq -e '.error == "not found"' body.json >/dev/null; then echo 0; return; fi
-            if [ "$code" != 200 ]; then echo "GoatCounter 응답 $code" >&2; return 1; fi
-            jq -e '.total | numbers' body.json
-          }
-          day=$(TZ=Asia/Seoul date +%F)
-          start=$(date -u -d "$day 00:00 +0900" +%FT%TZ)
-          end=$(date -u -d '1 hour' +%FT%H:00:00Z)
-          today=$(count "$start" "$end")
-          sleep 1
-          total=$(count 2026-12-26T15:00:00Z "$end")
-          jq -n --arg date "$day" --arg at "$(date -u +%FT%TZ)" --argjson today "$today" --argjson total "$total" '{date: $date, at: $at, today: $today, total: $total}' | tee visits.json
+              --data-urlencode "start=2026-12-26T15:00:00Z" --data-urlencode "end=$(date -u -d '1 hour' +%FT%H:00:00Z)")
+            if [ "$code" = 200 ] && jq -e --argjson before "${before:-0}" '(.total | numbers) >= $before and ([.stats[].daily] | add) == .total' body.json >/dev/null; then
+              jq --arg day "$day" --arg at "$(date -u +%FT%TZ)" '{date: $day, at: $at, today: ([.stats[] | select(.day == $day) | .daily] | add // 0), total: .total}' body.json | tee visits.json
+              exit 0
+            fi
+            echo "${try}번째: 응답 ${code}, 누적 $(jq -c '.total // .error' body.json || true), 앞 회차 ${before}" >&2
+            sleep 20
+          done
+          exit 1
       - name: stats 가지에 올리기
         env:
           GH_TOKEN: ${{ github.token }}
