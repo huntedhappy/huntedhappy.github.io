@@ -265,3 +265,14 @@ html:not(.dark) .mo-i.tall.light,.dark .mo-i.tall.dark{display:block}@container 
 .content .mo .mo-c{margin-top:.6rem;line-height:1.7}.mo.on .mo-c{display:grid}.mo.on .mo-c li{grid-area:1/1;visibility:hidden}.mo.on .mo-c li.now{visibility:visible}
 @container (max-width:559px){.mo-b{gap:.7rem}.mo-b ol{gap:.3rem}.mo-b li button{font-size:.8125rem}.content .mo .mo-l{font-size:.8125rem}.mo-l small{font-size:.75rem}[data-motion=vmotion] .mo-l[data-k=net],.mo-l[data-k=st] small{display:none}[data-motion=ha-drs] .mo-l:is([data-k=v2],[data-k=v3]) small{visibility:hidden}[data-motion=avi] .mo-l:is([data-k=e1],[data-k=e2]){width:5.2rem;white-space:normal}}
 @container (max-width:300px){.content .mo .mo-l{font-size:.6875rem}.mo-l small{font-size:.6875rem}}
+
+/* 3D 구조 그림: layouts/_partials/picture.html, assets/js/structure.js. 글자 크기와 이름표 폭은 scripts/scene-structure.html의 fontOf, boxAt과 같아야 합니다. */
+.st-s{position:relative;container-type:inline-size;overflow:hidden;margin:0 auto;border-radius:.9rem;background:var(--mbg)}.st-s.tall{max-width:540px}.st-s.wide{display:none}@container (min-width:560px){.s3:not(.late) .st-s.wide{display:block}.s3:not(.late) .st-s.tall{display:none}}@container (min-width:700px){.st-s.wide{display:block}.st-s.tall{display:none}}
+.content .st-s img,.st-s img{display:block;width:100%;height:auto;margin:0!important;border-radius:0}html:not(.dark) .st-s img.dark,.dark .st-s img.light{display:none}
+.st-s canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.content .st-s p,.st-s p{--f:clamp(12px,36cqw*var(--u),14.5px);--h:#e6ebf1;position:absolute;margin:0;overflow-wrap:normal;width:max-content;font-size:var(--f);font-weight:500;line-height:1.3;text-align:center;word-break:keep-all;color:#17222d;transform:translateX(-50%)}.dark .content .st-s p,.dark .st-s p{--h:#0a1018;color:#eef4fa}
+.content .st-s .st-zones{font-size:calc(var(--f) + 1.5px);font-weight:700}.content .st-s .st-zones.in{font-size:calc(var(--f) + .5px)}.st-s small{display:block;font-size:calc(var(--f) - .5px);font-weight:400}.st-s .in small{display:inline;margin-left:8px}
+.content .st-s .st-links,.dark .content .st-s .st-links{font-weight:700;color:var(--mc);margin-top:5px}.content .st-s :is(.st-links,.st-zones:not(.in)){text-shadow:0 0 2px var(--h),0 0 2px var(--h),0 0 4px var(--h),0 0 4px var(--h),0 0 6px var(--h)}
+.content .st-s p.l{text-align:left;transform:none}.content .st-s p.e{text-align:right;transform:translateX(-100%)}.content .st-s p.u{transform:translate(-50%,-100%)}.content .st-s p.r{text-align:right;transform:translate(-100%,-50%)}.content .st-s p.s{text-align:left;transform:translateY(-50%)}
+.content .st-s .st-links.st-links.u{margin-top:-5px}.content .st-s .st-links.st-links:is(.r,.s){margin-top:0}.content .st-s .st-links.r{margin-left:-12px}.content .st-s .st-links.s{margin-left:12px}
+@container (max-width:329px){.content .st-s p,.st-s p{--f:11px}}

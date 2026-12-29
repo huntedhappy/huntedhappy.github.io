@@ -3,8 +3,9 @@
 # icon: 제품 카드와 제목 옆에 나오는 아이콘 / alt: 그림을 한 문장으로 설명한 글(그림 아래에 나옵니다)
 # rows: 위에서 아래로 한 줄씩. 줄이 글자면 위아래를 잇는 화살표, 목록이면 왼쪽에서 오른쪽으로 놓습니다.
 #   목록 안의 글자는 옆으로 잇는 화살표입니다. 앞에 <>를 붙이면 양쪽, ^를 붙이면 위쪽 화살표입니다.
-#   위아래 화살표는 가운데 칸을 가리킵니다. 오른쪽 끝 칸을 가리키려면 >를 더 붙입니다(>실행, ^>전달).
+#   위아래 화살표는 가운데 칸을 가리킵니다. 오른쪽 끝 칸을 가리키려면 >를, 그 줄의 파란 칸 모두와 이으려면 *를 더 붙입니다(>실행, ^>전달, "*관리").
 #   rev: 넓은 화면에서는 오른쪽에서 왼쪽으로, 좁은 화면에서는 위에서 아래로 놓는 줄. 화살표는 앞 칸을 가리킵니다.
+#   rows를 고친 그림은 node scripts/scene-structure.mjs로 3D 사진을 새로 찍습니다. 찍기 전까지는 평면 그림으로 나옵니다.
 # motion: 움직이는 그림의 장면 이름. rows 대신 labels(이름표: 자리 이름, 이름, 설명)와 steps(단계: 이름, 설명)를 적습니다.
 #   장비 사진은 scripts/scene-*.html로 만들고, 움직임은 assets/js/motion/<장면>.js에 있습니다.
 #   칸: t 이름, s 짧은 설명, me 이 제품이면 true(파란 칸), i [아이콘, 이름] 목록, in 안에 넣을 칸 목록
@@ -50,7 +51,7 @@ vvf:
   rows:
     - - { t: 운영과 라이선스, me: true, i: [[operations, VCF Operations for VVF], [license, 라이선스 서버]] }
       - { t: 제어, me: true, i: [[vcenter, vCenter]] }
-    - 관리
+    - "*관리"
     - - { t: 실행, me: true, i: [[vm, 가상 머신], [vks, VKS(필요하면)], [servers, ESX 클러스터], [vsan, vSAN]] }
 vcfe:
   icon: vcf
@@ -105,11 +106,11 @@ vsphere:
   alt: vCenter가 ESX 여러 대를 클러스터로 묶고, 가상 머신은 켜 둔 채 서버 사이를 옮겨 다닙니다.
   rows:
     - - { t: vCenter, s: "클러스터, 권한, 배치 관리", me: true, i: [[vcenter, 관리 서버]] }
-    - 관리
+    - "*관리"
     - - { t: ESX 1, me: true, i: [[vm, 가상 머신], [server, 서버]] }
       - <>vMotion
       - { t: ESX 2, me: true, i: [[vm, 가상 머신], [server, 서버]] }
-    - 함께 씀
+    - "*함께 씀"
     - - { t: 공유 스토리지, s: vSAN이나 외부 스토리지, i: [[datastore, 데이터스토어]] }
 vsphere/vmotion:
   alt: 켜 둔 가상 머신의 메모리와 CPU 상태를 ESX 1에서 ESX 2로 옮기고, 디스크는 공유 스토리지에 그대로 둡니다.
@@ -212,13 +213,13 @@ nsx:
   alt: NSX Manager가 정한 네트워크를 각 ESX의 가상 스위치가 처리합니다. 물리 스위치는 그 안의 네트워크를 몰라도 됩니다.
   rows:
     - - { t: NSX Manager, s: 네트워크를 정의하는 곳, me: true, i: [[nsx-manager, 제어부]] }
-    - 설정 전달
+    - "*설정 전달"
     - - { t: ESX 1, me: true, i: [[vm, 가상 머신], [virtual-switch, 가상 스위치]] }
       - <>터널
       - { t: ESX 2, me: true, i: [[vm, 가상 머신], [virtual-switch, 가상 스위치]] }
       - <>외부 통신
       - { t: Edge 또는 VNA, s: "외부 연결, NAT", me: true, i: [[nsx-gateway, 게이트웨이]] }
-    - 연결
+    - "*연결"
     - - { t: 물리 네트워크, i: [[switch, 스위치], [router, 라우터], [internet, 외부망]] }
 nsx/nsx-vpc:
   alt: VPC끼리의 통신과 외부 연결은 Transit Gateway가 맡습니다. VPC 하나는 Transit Gateway 하나에만 연결됩니다.
@@ -279,7 +280,7 @@ vdefend:
   alt: 구역 경계는 Gateway Firewall이, 가상 머신 사이는 ESX 안의 Distributed Firewall이 검사합니다.
   rows:
     - - { t: NSX Manager, i: [[nsx-manager, 그룹과 규칙]] }
-    - 규칙 전달
+    - "*규칙 전달"
     - - { t: 외부망, i: [[internet, 밖에서 온 통신]] }
       - 검사
       - { t: Gateway Firewall, s: 구역 경계와 외부망 앞, me: true, i: [[nsx-gateway, NSX Edge]] }

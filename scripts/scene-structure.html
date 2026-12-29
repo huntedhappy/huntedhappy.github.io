@@ -1,0 +1,396 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>구조 그림의 3D 사진 만들기</title>
+<!--
+  data/pictures.yaml의 rows를 읽어 3D 장면으로 조립하고 사진을 찍는 파일입니다. 사이트에는 올라가지 않습니다.
+  scripts/scene-structure.mjs로 열어야 합니다. 쓰는 방법은 그 파일 위쪽에 있습니다.
+-->
+<link rel="stylesheet" href="pretendard.css">
+<style>body{margin:16px;background:#777;font:16px/1.5 Pretendard,"Malgun Gothic",sans-serif}canvas{display:block;max-width:100%;height:auto}</style>
+<p id="msg">준비 중</p><div id="view"></div>
+%IMPORTMAP%
+<script type="module">
+import * as T from "three"
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
+import { WebGLPathTracer, GradientEquirectTexture } from "three-gpu-pathtracer"
+
+const { pics: PICS, icons: ICON } = await (await fetch("data.json")).json()
+// 이름표 폭을 사이트와 같은 글꼴로 잽니다.
+for (const w of [400, 500, 700]) await document.fonts.load(`${w} 14px "Pretendard Variable"`, JSON.stringify(PICS))
+const M = (c, m, r, x = {}) => new T.MeshPhysicalMaterial({ color: c, metalness: m, roughness: r, ...x })
+const tex = {}
+for (const k in ICON) {
+  const i = new Image(); i.src = ICON[k]; await i.decode()
+  const c = document.createElement("canvas"); c.width = c.height = 512
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 512, 512)
+  const q = Math.min(430 / i.width, 430 / i.height); g.drawImage(i, 256 - (i.width * q) / 2, 256 - (i.height * q) / 2, i.width * q, i.height * q)
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; tex[k] = t
+}
+
+// ── 칸 크기 ──
+// 실제 장비 모양으로 놓는 것과 그 너비. 나머지는 아이콘을 새긴 블록입니다.
+const HW = { server: 3.0, servers: 3.0, datastore: 2.7, switch: 2.6 }, P = 2.45
+const sum = (l, f) => l.reduce((a, v, i) => a + f(v, i), 0), last = (l) => l[l.length - 1]
+const long = (t) => [...t].reduce((n, c) => n + (c > "가" ? 1.6 : 1), 0)
+const pitch = ([k, n]) => Math.max(HW[k] ? HW[k] + 0.4 : P, Math.min(3.6, P + (long(n) - 7) * 0.25), Math.min(3.4, 0.45 + 0.29 * Math.max(...n.split(" ").map(long))))
+const stacked = (z) => /^ESX/.test(z.t) && z.i?.length === 2 && z.i.some((i) => i[0] === "server") && z.i.some((i) => i[0] === "vm")
+const chunks = (list, max) => {
+  if (sum(list, pitch) <= max) return [list]
+  const n = Math.min(list.length, Math.ceil(sum(list, pitch) / max)), k = Math.ceil(list.length / n), o = []
+  for (let i = 0; i < list.length; i += k) o.push(list.slice(i, i + k))
+  return o
+}
+const widthOf = (z, max, tall) => (z.in ? (tall ? Math.max(...z.in.map((v) => widthOf(v, max, tall))) : sum(z.in, (v) => widthOf(v, max, tall)) + 0.4 * (z.in.length - 1)) + 0.8 : stacked(z) ? 4.4 : Math.max(...chunks(z.i, max).map((l) => sum(l, pitch))) + (z.i.length > 1 ? 0.9 : 1.2))
+
+// ── 칸과 연결 ──
+// <>는 양쪽, ^는 위쪽, >는 오른쪽 끝 칸, *는 그 줄의 파란 칸 모두와 잇는 선
+const read = (q) => { const [, a, t] = q.match(/^([<>^*]*)(.*)$/); return { t, both: a.includes("<>"), up: a.includes("^"), right: a.replace("<>", "").includes(">"), all: a.includes("*") } }
+const graph = (src, tall) => {
+  const bands = [], links = []; let wait = null
+  const join = (a, b, q) => {
+    const mine = (r) => (r.some((z) => z.me) ? r.filter((z) => z.me) : r), mid = (r) => r[Math.floor((r.length - 1) / 2)], pick = (r) => (q.right ? [r.back ? r[0] : last(r)] : q.all && r.length > 1 ? mine(r) : [mid(r)])
+    links.push({ ...q, from: pick(a), to: pick(b) })
+  }
+  for (let r of src) {
+    if (typeof r === "string") { wait = read(r); continue }
+    const rev = !Array.isArray(r); if (rev) r = tall ? r.rev : [...r.rev].reverse()
+    const row = []; let q = null, prev = null
+    // 화살표 뒤에 칸이 여럿 이어지면 아래 줄로 내려 갈라지게 놓습니다.
+    const tail = r.findIndex((v) => typeof v === "string"), group = tail > 0 && r.slice(tail + 1).length > 1 && r.slice(tail + 1).every((v) => typeof v !== "string")
+    if (group) {
+      const a = r.slice(0, tail), b = r.slice(tail + 1); bands.push(a, b); links.push({ ...read(r[tail]), all: true, from: [last(a)], to: b }); wait = null; continue
+    }
+    for (const v of r) {
+      if (typeof v === "string") { q = read(v); if (rev && tall) q.up = true; continue }
+      row.push(v); if (q) links.push({ ...q, from: [prev], to: [v], flat: true }); q = null; prev = v
+    }
+    row.back = rev && tall; if (wait) join(last(bands), row, wait); wait = null
+    bands.push(row)
+  }
+  return { bands, links }
+}
+const arrange = (src, tall) => {
+  const { bands, links } = graph(src, tall), linked = (a, b) => links.find((l) => l.flat && l.from[0] === a && l.to[0] === b)
+  const gap = (a, b) => (linked(a, b) ? (tall ? 1.9 : Math.max(2.8, 2.3 + long(linked(a, b).t) * 0.21)) : 0.7)
+  const wide = (r, m) => sum(r, (z) => widthOf(z, m, tall)) + sum(r.slice(1), (z, i) => gap(r[i], z))
+  const out = []
+  for (const r of bands) {
+    if (tall) { const m = 7.8; if (wide(r, m) <= 11.5 && (r.length === 1 || r.every(stacked) || wide(r, m) <= 9)) out.push({ r, m }); else for (const z of r) out.push({ r: [z], m }); continue }
+    const m = [99, 10, 7.8, 5.4].find((m) => wide(r, m) <= 29)
+    if (m) out.push({ r, m }); else { const h = Math.ceil(r.length / 2); for (const s of [r.slice(0, h), r.slice(h)]) out.push({ r: s, m: [99, 10, 7.8, 5.4].find((m) => wide(s, m) <= 29) || 5.4 }) }
+  }
+  return { bands: out, links, gap }
+}
+
+// ── 글자 자리 ──
+const ruler = document.createElement("canvas").getContext("2d")
+const fontOf = (W, u) => (W < 330 ? 11 : Math.max(12, Math.min(14.5, 0.36 * u * W)))
+const wrap = (t, px, w, max) => {
+  ruler.font = `${w} ${px}px "Pretendard Variable", "Malgun Gothic", sans-serif`
+  const lines = []; let cur = ""
+  for (const s of t.split(" ")) { const n = cur ? cur + " " + s : s; if (cur && ruler.measureText(n).width * 1.05 > max) { lines.push(cur); cur = s } else cur = n }
+  lines.push(cur); return [Math.max(...lines.map((l) => ruler.measureText(l).width * 1.05)), lines.length]
+}
+const NARROW = [257, 267, 281, 343, 540], BROAD = [577, 640, 721, 1010]
+
+const build = (name, theme, layout = "wide", more = 0) => {
+  const tall = layout === "tall", dark = theme === "dark", on = true, S = new T.Scene(), A = { vm: [], unit: [], lines: [], box: [] }
+  const { bands, links, gap } = arrange(PICS[name].rows, tall)
+  const D = 4.9, SH = -0.65, ID = 4.4, STRIP = tall ? 3.3 : 1.05, CR = 5.8, RG = (tall ? 3.3 : 3.1) + more
+  let Y = 0
+%MATS%
+  if (dark) rubber.color.set("#6b7682")
+  add(new T.PlaneGeometry(400, 400), M(dark ? "#12171d" : "#dfe5eb", 0, dark ? 0.38 : 0.5), 0, 0, 0).rotation.x = -Math.PI / 2
+%PARTS%
+  // 가상 머신: 유리판 네 장과 그 위의 구슬
+  const pane = M(dark ? "#d5e6ff" : "#e4efff", 0, 0.03, { transmission: 1, ior: 1.42, thickness: 0.06 }), bead = new T.SphereGeometry(0.066, 14, 10)
+  const pearl = M(dark ? "#4d9dff" : "#1f6fe0", 0, 0.18, { clearcoat: 1, emissive: dark ? "#2f86ff" : "#1a5fd0", emissiveIntensity: dark ? 2.2 : 0.35 })
+  const vm = (x, y, z, w, h, d) => {
+    A.vm.push([x, y + h / 2, z, w, h, d]); A.box.push([x, y + h / 2, z, w, h, d])
+    for (let i = 0; i < 4; i++) {
+      add(new RoundedBoxGeometry(w, 0.06, d, 4, 0.029), pane, x, y + (h * i) / 3, z)
+      for (let a = 0; a < 7; a++) for (let b = 0; b < 4; b++) add(bead, pearl, x + (a / 6 - 0.5) * w * 0.84, y + (h * i) / 3 + 0.095, z + (b / 3 - 0.5) * d * 0.8)
+    }
+  }
+  const cable = (pts, o) => {
+    const c = new T.CatmullRomCurve3(pts.map((p) => new T.Vector3(...p)), false, "catmullrom", 0.5)
+    add(new T.TubeGeometry(c, 120, 0.055, 10), rubber, 0, 0, 0).userData.tube = true
+    const l = { ...o, pts: c.getSpacedPoints(40).map((p) => p.add(new T.Vector3(0, 0.06, 0))) }; A.lines.push(l); return l
+  }
+  // 선 끝의 커넥터
+  const plug = (x, z, side) => {
+    const g = new T.Group(); g.position.set(x, 0.29, z); if (side) g.rotation.y = Math.PI / 2; S.add(g)
+    add(box(0.42, 0.22, 0.4, 0.05), steel, 0, 0, 0, g); add(box(0.34, 0.14, 0.42, 0.03), black, 0, 0, 0, g)
+    add(new T.CylinderGeometry(0.095, 0.095, 0.24, 20), rubber, 0, 0, 0, g).rotation.x = Math.PI / 2
+    add(new T.CylinderGeometry(0.028, 0.028, 0.02, 14), blue, 0.12, 0.115, 0, g)
+    ;(A.plug ||= []).push([x, 0.29, z, 0.42, 0.22, 0.42])
+  }
+  const rr = (w, h, r) => {
+    const s = new T.Shape(), a = w / 2, b = h / 2
+    s.absarc(a - r, -b + r, r, -Math.PI / 2, 0); s.absarc(a - r, b - r, r, 0, Math.PI / 2); s.absarc(-a + r, b - r, r, Math.PI / 2, Math.PI); s.absarc(-a + r, -b + r, r, Math.PI, Math.PI * 1.5)
+    return s
+  }
+  const slab = (w, d, h, r) => new T.ExtrudeGeometry(rr(w - 0.08, d - 0.08, r), { depth: h - 0.08, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 4, curveSegments: 16 })
+  const coat = { clearcoat: 0.6, clearcoatRoughness: 0.15 }, ceramic = M("#ffffff", 0, 0.32, coat)
+  const inner = M(dark ? "#1c3552" : "#e3edfa", 0, 0.62), mine = M(dark ? "#28507f" : "#8fb8ec", 0, 0.62), other = M(dark ? "#2a323b" : "#c9d1d9", 0, 0.62)
+  const tile = (k, x, z) => {
+    const g = new T.Group(), s = 1.92; g.position.set(x, 0.17 + Y, z); g.rotation.x = -0.3; S.add(g)
+    add(slab(s, s, 0.3, 0.4), ceramic, 0, s / 2 + 0.04, -0.15, g)
+    add(new T.PlaneGeometry(1.36, 1.36), M("#fff", 0, 0.32, { map: tex[k], ...coat }), 0, s / 2 + 0.04, 0.114, g)
+    A.box.push([x, 1.1 + Y, z - 0.3, s, 1.85, 0.7])
+  }
+
+  // ── 놓기 ──
+  const L = { items: [], zones: [], links: [] }, at = new Map(), laid = []
+  const innerDeep = (v, m) => ID + (chunks(v.i, m).length - 1) * CR
+  const deep = (z, m) => (z.in ? (tall ? sum(z.in, (v) => innerDeep(v, m) + STRIP) : Math.max(...z.in.map((v) => innerDeep(v, m))) + STRIP) + 0.35 : stacked(z) ? D : D + CR * (chunks(z.i, m).length - 1))
+  const twin = Math.max(...bands.map((b) => b.r.length))
+  const high = sum(bands, ({ r, m }) => Math.max(...r.map((z) => deep(z, m))) + RG) * 0.62 + 2
+  let z0 = 0
+  bands.forEach(({ r, m }, bi) => {
+    let extra = 0
+    if (!tall && r.length > 1 && r.length === twin) { const w = sum(r, (z) => widthOf(z, m, tall)) + sum(r.slice(1), (z, i) => gap(r[i], z)); extra = Math.max(0, Math.min(3.9, (1.85 * high - w) / (r.length - 1))) }
+    const wide = sum(r, (z) => widthOf(z, m, tall)) + sum(r.slice(1), (z, i) => gap(r[i], z) + extra), dep = Math.max(...r.map((z) => deep(z, m))), row = []
+    let x = -wide / 2; z0 += dep / 2
+    r.forEach((z, i) => { const w = widthOf(z, m, tall); if (i) x += gap(r[i - 1], z) + extra; const o = { z, m, x: x + w / 2, w, cz: z0, d: deep(z, m), bi }; row.push(o); at.set(z, o); x += w })
+    laid.push(row); z0 += dep / 2 + RG + (r.some((z) => z.s) && (tall || r.length > 1) ? (tall ? 1.3 : 0.7) : 0)
+  })
+  const full = Math.max(...laid.map((o) => last(o).x + last(o).w / 2 - o[0].x + o[0].w / 2))
+  const put = (list, m, x, zc) => { const ls = chunks(list, m), room = Math.max(...ls.map((l) => sum(l, pitch))) + 0.3; ls.forEach((l, li) => {
+    const cz = zc + SH + (li - (ls.length - 1) / 2) * CR; let c = x - sum(l, pitch) / 2
+    for (const [k, n] of l) {
+      const hw = HW[k], iw = pitch([k, n]), cx = c + iw / 2; c += iw
+      if (k === "datastore") { unit({ x: cx, y: Y, z: cz - 0.4, w: hw, h: 1.1, d: 1.9, bays: 4, rows: 3 }); A.box.push([cx, 0.8 + Y, cz - 0.35, hw, 1.1, 2]) }
+      else if (k === "switch") { ports(cz - 0.35, hw, 0.5, 1.6, cx); A.box.push([cx, 0.45 + Y, cz - 0.35, hw, 0.5, 1.7]) }
+      else if (hw) { unit({ x: cx, y: Y, z: cz - 0.4, w: hw, h: 0.8, d: 2.0, bays: 13 }); A.box.push([cx, 0.65 + Y, cz - 0.35, hw, 0.8, 2.1]) }
+      else if (k === "vm") vm(cx, 0.36 + Y, cz - 0.45, 1.75, 1.45, 1.5)
+      else tile(k, cx, cz - 0.12)
+      L.items.push({ t: n, wu: Math.max(iw, room / l.length), p: [cx, 0.2 + Y, cz + 0.82] })
+    }
+  }) }
+  for (const o of laid.flat()) {
+    const { z, x, w, cz, d, m } = o
+    add(slab(w, d, 0.17, 0.35), z.me ? mine : other, x, 0.04, cz).rotation.x = -Math.PI / 2
+    if (stacked(z)) {
+      const c = cz + SH
+      unit({ x, z: c - 0.45, w: 3.7, h: 0.8, d: 2.1, bays: 15 }); A.box.push([x, 0.65, c - 0.4, 3.7, 0.8, 2.2]); vm(x, 1.5, c - 0.5, 2.4, 1.05, 1.5)
+      for (const [k, n] of z.i) L.items.push(k === "vm" ? { t: n, wu: 3, m: "u", p: [x, 2.78, c - 1.25] } : { t: n, wu: 3, p: [x, 0.2, c + 0.85] })
+    } else if (z.in) {
+      let ix = x - w / 2 + 0.4, iz = cz - d / 2 + 0.3
+      for (const v of z.in) {
+        const id = tall ? innerDeep(v, m) : d - 0.35 - STRIP, iw = tall ? w - 0.8 : widthOf(v, m, tall), icx = tall ? x : ix + iw / 2, icz = iz + id / 2
+        ix += iw + 0.4; if (tall) iz += id + STRIP
+        add(slab(iw, id, 0.13, 0.28), z.me ? inner : other, icx, 0.21, icz).rotation.x = -Math.PI / 2
+        L.zones.push({ t: v.t, s: v.s, in: 1, wu: iw - 0.2, p: [icx - iw / 2 + 0.12, 0.2, icz + id / 2 + 0.1], m: "l" })
+        Y = 0.17; put(v.i, m, icx, icz - 0.08); Y = 0
+      }
+    } else put(z.i, m, x, cz)
+  }
+
+  // ── 잇기 ──
+  const slots = (o, back) => {
+    const e = [o.x - o.w / 2 + 0.3, o.x + o.w / 2 - 0.3]; if (stacked(o.z)) return e
+    if (o.z.in) { let x = o.x - o.w / 2 + 0.4; return tall ? e : [e[0], ...o.z.in.slice(1).map((v, i) => (x += widthOf(o.z.in[i], o.m, tall) + 0.4) - 0.2), e[1]] }
+    const c = chunks(o.z.i, o.m), l = back ? c[0] : last(c); let x = o.x - sum(l, pitch) / 2; return [e[0], ...l.slice(1).map((v, i) => (x += pitch(l[i]))), e[1]]
+  }
+  const near = (o, x, back) => slots(o, back).reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) - 0.05 ? b : a)), fan = (o, i, n, back) => { const s = slots(o, back); return i === 0 ? s[0] : i === n - 1 ? last(s) : near(o, o.x, back) }
+  const edge = tall ? full / 2 + 0.45 : 0; let trunk = false
+  for (const l of links) {
+    const o = { both: l.both, back: l.up }, made = []
+    if (l.flat && at.get(l.from[0]).bi === at.get(l.to[0]).bi) {
+      const a = at.get(l.from[0]), b = at.get(l.to[0]), x1 = a.x + a.w / 2, x2 = b.x - b.w / 2, z = a.cz + 0.3
+      plug(x1 - 0.22, z, 1); plug(x2 + 0.22, z, 1)
+      made.push(cable([[x1 - 0.2, 0.29, z], [x1 + 0.12, 0.27, z], [x1 + 0.55, 0.07, z + 0.05], [(x1 + x2) / 2, 0.07, z + 0.22], [x2 - 0.55, 0.07, z + 0.05], [x2 - 0.12, 0.27, z], [x2 + 0.2, 0.29, z]], o))
+      L.links.push({ ...l, made, flat: true }); continue
+    }
+    let pairs = l.from.length > 1 || l.to.length > 1 ? (l.from.length > 1 ? l.from.map((z) => [z, l.to[0]]) : l.to.map((z) => [l.from[0], z])) : [[l.from[0], l.to[0]]]
+    if (tall && laid.some((r) => r.length === 1) && pairs.length > 2) { // 좁은 화면에서 세로로 풀린 줄은 가장 가까운 칸 하나와 잇습니다.
+      const far = ([a, b]) => at.get(b).bi - at.get(a).bi, near = Math.min(...pairs.map(far)); pairs = pairs.filter((p) => far(p) === near)
+    }
+    pairs.forEach(([za, zb], i) => {
+      const a = at.get(za), b = at.get(zb), z1 = a.cz + a.d / 2, z2 = b.cz - b.d / 2
+      if (b.bi - a.bi > 1) { // 사이에 다른 칸이 있으면 오른쪽으로 돌아갑니다.
+        const x1 = a.x + a.w / 2, x2 = b.x + b.w / 2; trunk = true
+        plug(x1 - 0.22, a.cz + 0.3, 1); plug(x2 - 0.22, b.cz + 0.3, 1)
+        made.push(cable([[x1 - 0.2, 0.29, a.cz + 0.3], [x1 + 0.1, 0.27, a.cz + 0.3], [Math.min(edge, x1 + 0.4), 0.07, a.cz + 0.45], [edge, 0.07, a.cz + 1.5], [edge, 0.07, (a.cz + b.cz) / 2], [edge, 0.07, b.cz - 1.1], [Math.min(edge, x2 + 0.4), 0.07, b.cz + 0.15], [x2 + 0.1, 0.27, b.cz + 0.3], [x2 - 0.2, 0.29, b.cz + 0.3]], { ...o, side: a.bi === 0 || laid[a.bi].length === 1 ? (l.from[0] === za && l.to.length === 1 && a.bi + 1 !== b.bi ? 1 : 0) : 0 }))
+        return
+      }
+      const alone = laid[a.bi].length === 1, below = laid[b.bi].length === 1
+      let x1 = alone ? a.x : a.x + a.w * (a.w < 3.5 ? 0.3 : 0.26), x2 = b.x
+      if (l.right && !tall) { x1 = a.x + a.w * (a.w < 3.5 ? 0.3 : 0.22); x2 = below ? Math.min(x1, b.x + b.w * 0.35) : b.x }
+      if (pairs.length > 1 && l.from.length > 1) { x1 = near(a, a.x + (b.x - a.x || 1) * 0.3); x2 = fan(b, i, pairs.length, true) }
+      else if (pairs.length > 1) { x1 = fan(a, i, pairs.length); x2 = near(b, b.x + (a.x - b.x) * 0.3, true) }
+      else { x1 = near(a, alone ? a.x + (b.x - a.x) * 0.2 : x1 + 0.6); x2 = near(b, below ? b.x + (x1 - b.x) * 0.3 : b.x, true) }
+      ;(a.out ||= []).push(x1)
+      plug(x1, z1 - 0.08); plug(x2, z2 + 0.16)
+      const R = z2 - z1
+      made.push(cable([[x1, 0.29, z1 - 0.15], [x1, 0.27, z1 + 0.1], [x1, 0.07, z1 + 0.5], [x1 + (x2 - x1) * 0.25, 0.07, z1 + R * 0.42], [x1 + (x2 - x1) * 0.8, 0.07, z1 + R * 0.7], [x2, 0.07, z2 - 0.5], [x2, 0.27, z2 - 0.1], [x2, 0.29, z2 + 0.2]], o))
+    })
+    L.links.push({ ...l, made, flat: false })
+  }
+
+  // ── 빛 ──
+  const front = Math.max(...last(laid).map((o) => o.cz + o.d / 2)), zc = front / 2
+  const area = (c, i, w, h, p) => { const l = new T.RectAreaLight(c, i, w, h); l.position.set(...p); l.lookAt(0, 0, zc); S.add(l) }
+  if (dark) { area("#dfeaff", 5.5, 24, 9, [0, 15, zc - 11]); area("#cfe0ff", 3.6, 7, 14, [-18, 9, zc + 6]); area("#ffffff", 3.2, 18, 8, [6, 16, zc + 14]) }
+  else { area("#ffffff", 3.7, 24, 10, [0, 16, zc - 10]); area("#fff1de", 2.1, 8, 14, [-19, 10, zc + 7]); area("#ffffff", 1.2, 16, 8, [10, 16, zc + 13]) }
+  // 세로로 긴 장면은 앞쪽이 어두워지므로 앞에 조명을 더 둡니다.
+  if (dark) for (let z = zc + 18; z < front + 9; z += 13) { const l = new T.RectAreaLight("#f2f6ff", 3, 16, 8); l.position.set(5, 15, z); l.lookAt(0, 0, z - 13); S.add(l) }
+  const env = new GradientEquirectTexture()
+  env.topColor.set(dark ? "#2a3440" : "#ffffff"); env.bottomColor.set(dark ? "#07090c" : "#cfd6dd"); env.exponent = 1.6; env.update()
+  S.environment = env; S.environmentIntensity = dark ? 0.9 : 0.64; S.background = new T.Color(dark ? "#12171d" : "#eef1f4")
+
+  // ── 카메라 ── 바라보는 방향은 모든 그림이 같고, 거리와 비율만 장면에 맞춥니다.
+  const pts = []
+  for (const o of laid.flat()) for (const s of [-1, 1]) {
+    const foot = o.bi === laid.length - 1 && !(laid[o.bi].length === 1 && o.w < full * 0.5)
+    pts.push([o.x + (s * o.w) / 2, 0, o.cz + o.d / 2 + (foot ? (tall ? 1.6 : 1.1) + (o.z.s ? 0.9 : 0) : 0.5)], [o.x + (s * o.w) / 2, stacked(o.z) ? 3.3 : 1.95, o.cz - o.d / 2])
+  }
+  if (trunk) pts.push([edge + 0.3, 0, last(laid)[0].cz], [-edge - 0.3, 0, zc])
+  if (!tall) for (const r of laid) if (r.length > 1) { const o = last(r); pts.push([o.x - o.w / 2 + Math.min(o.w + 2.4, long(o.z.t) * 0.27 + 0.4), 0, o.cz + o.d / 2 + 0.5]) }
+  const cam = new T.PerspectiveCamera(18, 2, 0.1, 500), dir = new T.Vector3(0, 0.62, 0.785), look = new T.Vector3(0, 0.3, zc), tan = Math.tan(Math.PI / 20); let dist = 60, ar = 2
+  for (let n = 0; n < 90; n++) {
+    cam.aspect = ar; cam.position.copy(look).addScaledVector(dir, dist); cam.lookAt(look); cam.updateMatrixWorld(true); cam.updateProjectionMatrix()
+    const q = pts.map((p) => new T.Vector3(...p).project(cam)), xs = q.map((v) => v.x), ys = q.map((v) => v.y)
+    const wx = (Math.max(...xs.map(Math.abs)) * 2) / (tall ? 1.88 : 1.86), hy = (Math.max(...ys) - Math.min(...ys)) / (tall ? 1.9 : 1.84)
+    look.z -= ((Math.max(...ys) + Math.min(...ys)) / 2) * dist * tan * 1.1
+    const need = Math.max(tall ? 0.3 : 1.75, Math.min(tall ? 1.3 : 3.4, (ar * wx) / hy))
+    dist *= 1 + (Math.max(hy, (wx * ar) / need) - 1) * 0.6; ar += (need - ar) * 0.6
+  }
+  cam.aspect = ar; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); S.updateMatrixWorld(true)
+  const pr = (p) => { const v = (p.isVector3 ? p.clone() : new T.Vector3(...p)).project(cam); return [(v.x + 1) / 2, (1 - v.y) / 2] }
+  const u = pr([0.5, 0, zc])[0] - pr([-0.5, 0, zc])[0]
+
+  // ── 이름표 자리 고르기 ── 여러 화면 폭에서 겹침이 가장 적은 자리를 씁니다.
+  const flat = ([x, y, z, w, h, d]) => { const q = [-1, 1].flatMap((a) => [-1, 1].flatMap((b) => [-1, 1].map((c) => pr([x + (a * w) / 2, y + (b * h) / 2, z + (c * d) / 2])))), X = q.map((v) => v[0]), Z = q.map((v) => v[1]); return [Math.min(...X), Math.min(...Z), Math.max(...X), Math.max(...Z)] }
+  const things = A.box.map(flat), plugs = (A.plug || []).map(flat), wires = A.lines.flatMap((l) => l.pts.map(pr)), slabs = laid.flat().map((o) => flat([o.x, 0.1, o.cz, o.w, 0.2, o.d]))
+  const SIZE = tall ? NARROW : BROAD, done = SIZE.map(() => [])
+  const boxAt = (lab, W) => {
+    const H = W / ar, f = fontOf(W, u), max = lab.max * W, [tw, tn] = wrap(lab.t, f + (lab.kind === "zone" ? (lab.in ? 0.5 : 1.5) : 0), lab.kind === "item" ? 500 : 700, max), [sw, sn] = lab.s ? wrap(lab.s, f - 0.5, 400, max) : [0, 0]
+    const line = f * 1.3, w = lab.in && lab.s ? Math.min(max, tw + sw + 8) : Math.max(tw, sw), h = lab.in && lab.s ? line * (tw + sw + 8 > max ? 2 : 1) : line * (tn + sn), [x, y] = [lab.at[0] * W, lab.at[1] * H], m = lab.m || "c"
+    const x0 = m === "l" ? x : m === "e" ? x - w : m === "r" ? x - w - 12 * !!lab.link : m === "s" ? x + 12 * !!lab.link : x - w / 2, y0 = m === "u" ? y - h - 5 * !!lab.link : m === "r" || m === "s" ? y - h / 2 : y + 5 * !!(lab.link && m === "c")
+    return [x0 / W, y0 / H, (x0 + w) / W, (y0 + h) / H]
+  }
+  const over = (a, b, px = 0, py = 0) => Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > px && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > py
+  const cost = (lab) => sum(SIZE.map((W, i) => {
+    const b = boxAt(lab, W), sx = 2 / W, sy = (2 / W) * ar; let c = 0
+    if (b[0] < 4 / W || b[2] > 1 - 4 / W || b[1] < 0 || b[3] > 1 - 3 / (W / ar)) c += 60
+    for (const d of done[i]) if (over(b, d, -sx, -sy / 2)) c += 50
+    for (const d of things) if (over(b, d, sx, sy)) c += 25
+    for (const d of plugs) if (over(b, d, sx, sy)) c += 8
+    c += Math.min(24, 5 * wires.filter((q) => q[0] > b[0] && q[0] < b[2] && q[1] > b[1] && q[1] < b[3]).length)
+    if (lab.kind !== "item" && !lab.in) for (const d of slabs) if (over(b, d, sx * 2, sy * 2)) c += 6
+    return c
+  }), (v) => v)
+  const settle = (lab, cands) => {
+    let best = null
+    for (const [i, c] of cands.entries()) { const l = { ...lab, ...c }, v = cost(l) + i * 0.4; if (!best || v < best.v) best = { l, v } }
+    SIZE.forEach((W, i) => done[i].push(boxAt(best.l, W))); return best
+  }
+  let bad = 0; const why = [], n4 = (v) => +v.toFixed(4)
+  const keep = ({ l, v }) => { if (v >= 5) { bad += v; why.push(`${l.t || "(화살표)"} ${Math.round(v)}`) } return { t: l.t, ...(l.s ? { s: l.s } : {}), ...(l.in ? { in: 1 } : {}), m: l.m || "c", w: n4(Math.min(1, l.max)), p: l.at.map(n4) } }
+  const span = (p, w) => pr([p[0] + w, p[1], p[2]])[0] - pr(p)[0]
+  const items = L.items.map((o) => keep(settle({ kind: "item", t: o.t, m: o.m, max: span(o.p, o.wu) * 0.96 }, [[0, 0.96], [0, 1.1], [-0.15, 0.96], [0.15, 0.96]].map(([d, w]) => ({ at: pr([o.p[0] + d, o.p[1], o.p[2]]), max: span(o.p, o.wu) * w })))))
+  const zones = L.zones.map((o) => keep(settle({ kind: "zone", t: o.t, s: o.s, in: 1, m: "l", max: span(o.p, o.wu) }, [{ at: pr(o.p) }])))
+  for (const o of laid.flat()) {
+    const row = laid[o.bi], i = row.indexOf(o), l = o.x - o.w / 2, r = o.x + o.w / 2, zf = o.cz + o.d / 2, zs = Math.max(o.cz - 0.6, o.cz - o.d / 2 + 0.8), next = row[i + 1] ? row[i + 1].x - row[i + 1].w / 2 : null
+    const low = (z, m = "l") => ({ m, at: pr([m === "l" ? l + 0.12 : r - 0.12, 0, zf + z]), max: span([l, 0, zf + z], (next === null ? Math.max(o.w, tall ? full * 0.5 : o.w + 2) : next - l - 0.3) * (m === "l" ? 1 : 0.8)) }), half = (z) => ({ ...low(z), max: span([l, 0, zf + z], Math.max(o.w * 0.48, 2.4)) })
+    const side = [zs, o.cz, o.cz + 0.8].flatMap((z) => { const a = pr([l - 0.3, 0.1, z]), b = pr([r + 0.3, 0.1, z]); return [{ m: "r", at: a, max: a[0] - 0.02 }, { m: "s", at: b, max: 0.98 - b[0] }] }).filter((c) => c.max > 0.16)
+    const below = [low(0.3), half(0.3), low(0.55), half(0.55), low(0.3, "e"), low(0.9), half(0.9), ...(o.out || []).flatMap((x) => [0.3, 0.55].flatMap((z) => { const a = pr([x - 0.4, 0, zf + z]), b = pr([x + 0.4, 0, zf + z]); return [{ m: "e", at: a, max: a[0] - 0.01 }, { m: "l", at: b, max: 0.98 - b[0] }] }).filter((c) => c.max > 0.14))]
+    zones.push(keep(settle({ kind: "zone", t: o.z.t, s: o.z.s }, row.length === 1 && o.w < full * 0.62 ? [...side, ...below] : row.length === 1 ? [...below, ...side] : below)))
+  }
+  // 화살표는 화면에서 보이는 방향대로 붙입니다.
+  const arrow = (l) => (l.flat && at.get(l.from[0]).bi === at.get(l.to[0]).bi ? (l.both ? "↔" : l.up ? "←" : "→") : l.both ? "↕" : l.up ? "↑" : "↓")
+  const tags = L.links.map((l) => {
+    const c = []
+    if (l.flat) for (const t of [0.5, 0.42, 0.58]) { const p = l.made[0].pts[Math.round(t * 40)], q = pr([p.x, 0.36, p.z - 0.25]); c.push({ m: "u", at: q }, { m: "c", at: pr([p.x, 0, p.z + 0.4]) }, { m: "u", at: pr([p.x, 0.9, p.z - 0.4]) }) }
+    else {
+      const order = [...l.made].reverse()
+      if (l.made.length === 2) for (const t of [0.5, 0.35, 0.65, 0.25]) { const a = pr(l.made[0].pts[Math.round(t * 40)]), b = pr(l.made[1].pts[Math.round(t * 40)]); c.push({ m: "c", at: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }) }
+      for (const m of order) for (const t of [0.42, 0.5, 0.34, 0.6, 0.26, 0.7, 0.8]) { const q = pr(m.pts[Math.round(t * 40)]); c.push({ m: "s", at: q }, { m: "r", at: q }) }
+      for (const m of order) for (const t of [0.5, 0.4, 0.6]) { const p = m.pts[Math.round(t * 40)]; c.push({ m: "u", at: pr([p.x, 0.3, p.z - 0.4]) }, { m: "c", at: pr([p.x, 0, p.z + 0.5]) }, { m: "s", at: pr([p.x + 0.5, 0, p.z + 0.6]) }, { m: "r", at: pr([p.x - 0.5, 0.2, p.z - 0.6]) }) }
+    }
+    return keep(settle({ kind: "link", link: 1, t: (l.t + " " + arrow(l)).trim(), max: 1 }, c))
+  })
+
+  // 본문이 700px보다 좁을 때 글자끼리 겹치면 그 폭에서는 세로 배치를 씁니다.
+  const late = !tall && [0, 1].some((i) => { const f = SIZE[i], cut = (b) => { const d = (b[2] - b[0]) * 0.01; return [b[0] + d, b[1] + (2 * ar) / f, b[2] - d, b[3] - (2 * ar) / f] }, q = done[i].map(cut); return q.some((a, n) => a[2] > 1 || q.slice(n + 1).some((b) => over(a, b))) })
+
+  // 선이 장비에 가려지는 곳은 빛을 그리지 않습니다.
+  const solid = []; S.traverse((o) => { if (o.isMesh && !o.userData.tube && !o.material.transmission && o.geometry !== bead) solid.push(o) })
+  const seen = (v) => { const d = v.clone().sub(cam.position), len = d.length(); return new T.Raycaster(cam.position, d.normalize(), 0.1, len - 0.12).intersectObjects(solid, false).length ? 0 : 1 }
+  const lines = () => A.lines.map((l) => ({ d: l.both ? 2 : l.back ? -1 : 1, p: l.pts.map((v) => [...pr(v).map(n4), seen(v)]) }))
+  const vms = () => A.vm.map(([x, y, z, w, h, d], vi) => { const o = []; for (let l = 0; l < 4; l++) for (let a = 0; a < 7; a++) for (let b = 0; b < 4; b++) if ((l * 28 + a * 4 + b + vi) % 5 === 0) o.push(pr([x + (a / 6 - 0.5) * w * 0.84, y - h / 2 + (h * l) / 3 + 0.095, z + (b / 3 - 0.5) * d * 0.8]).map(n4)); return o })
+  return { S, cam, ar, bad, why, geo: () => ({ ar: n4(ar), u: n4(u), ...(late ? { late: 1 } : {}), items, zones, links: tags, lines: lines(), vms: vms() }), extent: full }
+}
+// 겹치는 이름표가 있으면 줄 사이를 넓혀 다시 놓아 봅니다.
+const best = {}
+const make = (name, theme, layout) => {
+  const k = name + layout
+  if (!(k in best)) { let low = Infinity; for (const m of [0, 0.7, 1.4, 2.1]) { const b = build(name, "light", layout, m); if (b.bad < low - 4) { low = b.bad; best[k] = m } if (b.bad < 5) break } }
+  return build(name, theme, layout, best[k])
+}
+
+window.names = Object.keys(PICS)
+window.geo = (n, l) => { const b = make(n, "light", l); return { ...b.geo(), why: b.why, extent: b.extent } }
+// 사진을 찍기 전에 배치만 빨리 보는 그림입니다.
+let quick
+window.preview = async (name, layout, W, theme = "light") => {
+  const { S, cam, ar, geo } = make(name, theme, layout), H = Math.round(W / ar), o = geo(), f = fontOf(W, o.u); quick ||= new T.WebGLRenderer({ preserveDrawingBuffer: true, antialias: true })
+  quick.setSize(W, H); quick.toneMapping = T.NeutralToneMapping; S.add(new T.HemisphereLight("#fff", "#aab", 2.2)); quick.render(S, cam)
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"); g.drawImage(quick.domElement, 0, 0)
+  const say = (l, px, w, color, max) => { g.fillStyle = color; g.textBaseline = "top"; const parts = l.s && l.in ? [[l.t + "  " + l.s, px, w]] : [[l.t, px, w], ...(l.s ? [[l.s, f - 0.5, 400]] : [])], ls = []; for (const [t, p, ww] of parts) { g.font = `${ww} ${p}px "Pretendard Variable", "Malgun Gothic", sans-serif`; let cur = ""; for (const s of t.split(" ")) { const n = cur ? cur + " " + s : s; if (cur && g.measureText(n).width > max) { ls.push([cur, p, ww]); cur = s } else cur = n } ls.push([cur, p, ww]) } const h = f * 1.3, x = l.p[0] * W + (l.m === "s" && color === "#1668d6" ? 12 : l.m === "r" && color === "#1668d6" ? -12 : 0), y = l.p[1] * H - (l.m === "u" ? h * ls.length : "rs".includes(l.m) ? (h * ls.length) / 2 : 0); g.textAlign = l.m === "l" || l.m === "s" ? "left" : l.m === "e" || l.m === "r" ? "right" : "center"; ls.forEach(([t, p, ww], i) => { g.font = `${ww} ${p}px "Pretendard Variable", "Malgun Gothic", sans-serif`; g.fillText(t, x, y + i * h) }) }
+  for (const l of o.items) say(l, f, 500, "#17222d", l.w * W); for (const l of o.zones) say(l, f + 1.5, 700, "#17222d", l.w * W); for (const l of o.links) say(l, f, 700, "#1668d6", 999)
+  S.traverse((m) => { if (m.isMesh) m.geometry.dispose() }); return c
+}
+window.sheet = async (list, layout, W, cols, scale = 1) => {
+  const g = 14, cs = []; for (const n of list) { cs.push([n, await window.preview(n, layout, W)]); await new Promise((r) => setTimeout(r)) }
+  const y = Array(cols).fill(g), pos = cs.map(([, c]) => { const k = y.indexOf(Math.min(...y)), p = [g + k * (W + g), y[k]]; y[k] += c.height + 26 + g; return p }), o = document.createElement("canvas"); o.width = (cols * (W + g) + g) * scale; o.height = Math.max(...y) * scale
+  const x = o.getContext("2d"); x.scale(scale, scale); x.fillStyle = "#fff"; x.fillRect(0, 0, 9999, 9999); cs.forEach(([n, c], i) => { x.fillStyle = "#b00"; x.font = "bold 16px sans-serif"; x.fillText(n, pos[i][0], pos[i][1] + 16); x.drawImage(c, pos[i][0], pos[i][1] + 22) }); return o.toDataURL("image/jpeg", 0.85).split(",")[1]
+}
+// 이미 찍은 사진은 두고 이름표 자리만 다시 고릅니다. 선의 자리가 사진과 다르면 null을 돌려줍니다.
+window.relabel = (name, layout, old) => {
+  for (const m of [0, 0.7, 1.4, 2.1]) { const b = build(name, "light", layout, m), g = b.geo(); if (g.ar === old.ar && JSON.stringify(g.lines) === JSON.stringify(old.lines)) return { ...g, why: b.why } }
+  return null
+}
+window.prog = {}
+window.render = async (name, theme, layout, W, samples) => {
+  window.prog = { name, theme, layout }
+  const { S, cam, ar } = make(name, theme, layout), H = Math.round(W / ar), r = new T.WebGLRenderer({ preserveDrawingBuffer: true })
+  r.setPixelRatio(1); r.setSize(W, H); r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = theme === "dark" ? 1.15 : 1
+  document.getElementById("view").replaceChildren(r.domElement)
+  const pt = new WebGLPathTracer(r)
+  Object.assign(pt, { bounces: 8, transmissiveBounces: 12, filterGlossyFactor: 0.35, renderScale: 1, minSamples: 1, fadeDuration: 0, dynamicLowRes: false, rasterizeScene: false, renderDelay: 0 })
+  pt.tiles.set(3, 3); pt.setScene(S, cam)
+  const gl = r.getContext(), px = new Uint8Array(4), ch = new MessageChannel(), next = () => new Promise((f) => { ch.port1.onmessage = f; ch.port2.postMessage(0) })
+  while (pt.samples < samples) { pt.renderSample(); window.prog.s = pt.samples; gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); await next() }
+  const c = document.createElement("canvas"); c.width = W; c.height = H
+  const g = c.getContext("2d"); g.filter = "blur(0.4px)"; g.drawImage(r.domElement, 0, 0)
+  const blob = await new Promise((f) => c.toBlob(f, "image/webp", 0.88))
+  r.dispose(); r.forceContextLoss(); S.traverse((o) => { if (o.isMesh) o.geometry.dispose() })
+  return blob
+}
+const file = (n) => n.replace("/", "--")
+// 저장 서버가 잠깐 끊겨도 찍은 사진을 버리지 않습니다.
+const post = async (url, body) => { for (;;) { try { if ((await fetch(url, { method: "POST", body })).ok) return } catch {} await new Promise((r) => setTimeout(r, 3000)) } }
+// 그림 여러 개의 좌표와 사진을 만들어 저장합니다. samples를 낮추면 빨리 나오지만 거칩니다.
+window.all = async (list, samples = 360, themes = ["light", "dark"]) => {
+  const t0 = Date.now(); window.job = { done: 0, total: list.length * 2 * themes.length }
+  try {
+    for (const n of list) {
+      const g = { key: PICS[n].key }
+      for (const l of ["wide", "tall"]) {
+        const { why, extent, ...o } = window.geo(n, l); g[l] = o
+        for (const th of themes) {
+          document.getElementById("msg").textContent = `${n} ${l} ${th} (${window.job.done + 1}/${window.job.total})`
+          const b = await window.render(n, th, l, l === "wide" ? 1800 : 860, samples)
+          await post(`save?f=${file(n)}-${l}-${th}.webp`, b); window.job.done++
+        }
+      }
+      await post(`geo?n=${encodeURIComponent(n)}`, JSON.stringify(g))
+    }
+    window.job.end = Math.round((Date.now() - t0) / 1000); document.getElementById("msg").textContent = `끝. ${window.job.end}초`
+  } catch (e) { window.job.err = String(e.stack); document.getElementById("msg").textContent = "실패: " + e }
+}
+window.ready = true
+document.getElementById("msg").textContent = `그림 ${window.names.length}개. 바뀐 것: ${window.names.filter((n) => PICS[n].old).join(", ") || "없음"}`
+if (new URLSearchParams(location.search).has("go")) window.all(window.names.filter((n) => PICS[n].old))
+</script></html>

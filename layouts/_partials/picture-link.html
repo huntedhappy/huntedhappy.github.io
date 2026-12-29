@@ -1,4 +1,4 @@
-{{- /* 화살표. <>는 양쪽, ^는 위쪽, >는 오른쪽 끝 칸 */ -}}
-{{- $c := "" }}{{ $t := . }}{{ if hasPrefix $t "<>" }}{{ $c = " both" }}{{ $t = strings.TrimPrefix "<>" $t }}{{ else if hasPrefix $t "^" }}{{ $c = " up" }}{{ $t = strings.TrimPrefix "^" $t }}{{ end -}}
+{{- /* 화살표. <>는 양쪽, ^는 위쪽, >는 오른쪽 끝 칸, *는 그 줄의 파란 칸 모두(3D 그림에서만 씁니다) */ -}}
+{{- $c := "" }}{{ $t := replace . "*" "" }}{{ if hasPrefix $t "<>" }}{{ $c = " both" }}{{ $t = strings.TrimPrefix "<>" $t }}{{ else if hasPrefix $t "^" }}{{ $c = " up" }}{{ $t = strings.TrimPrefix "^" $t }}{{ end -}}
 {{- if hasPrefix $t ">" }}{{ $c = printf "%s end" $c }}{{ $t = strings.TrimPrefix ">" $t }}{{ end -}}
 <div class="fl{{ $c }}"><span>{{ $t }}</span></div>

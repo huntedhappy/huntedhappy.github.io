@@ -6,7 +6,7 @@
 - 제품 정보: `data/products/*.yaml`에 제품을 더하면 `/products/`에 페이지가 생깁니다. `data/categories.yaml`의 `vmware` 묶음에도 id를 넣어야 하고, 빠지면 빌드가 멈춥니다.
 - 라이선스 구성: `data/entitlements.yaml`(VCF, VVF, VCF Edge 포함 여부), `data/license_status.yaml`(표시 종류), `data/comparisons.yaml`(비교표), `data/sources.yaml`(출처 주소). 내용을 다시 확인하면 제품의 `verified_at`도 고칩니다.
 - 글과 제품 잇기: 글 맨 위에 `products: [vks, nsx]`처럼 적거나, 제품의 `related_tags`에 태그를 넣습니다.
-- 제품 그림: `data/pictures.yaml`에 제품 id로 적으면 제품 페이지 맨 위에 구조 그림이 나옵니다. 쓰는 법은 파일 맨 위에 있습니다. `icon`은 제품 카드 아이콘이라 꼭 적습니다.
+- 제품 그림: `data/pictures.yaml`에 제품 id로 적으면 제품 페이지 맨 위에 구조 그림이 나옵니다. 쓰는 법은 파일 맨 위에 있습니다. 적은 뒤 `node scripts/scene-structure.mjs`를 실행하고 안내된 주소를 열면 3D 사진을 찍습니다. `icon`은 제품 카드 아이콘이라 꼭 적습니다.
 - 아이콘: `data/pics.yaml`에 이름과 출처가 있습니다. 색이 있는 공식 로고는 `assets/pics/logo`, 한 색 선 그림은 `assets/pics/line`에 넣습니다. 제품과 기술에는 그 공식 아이콘만 쓰고, 로고의 모양과 색은 바꾸지 않습니다.
 - 주제 카드 아이콘: `data/categories.yaml`의 `pic`
 - 글 목록 그림: 글의 `cover`를 줄여서 씁니다. 줄였을 때 알아보기 어려우면 글 맨 위에 `pic: gitlab`처럼 아이콘 이름을 적습니다.

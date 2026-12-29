@@ -1,6 +1,21 @@
-{{- /* 구조 그림. data/pictures.yaml의 id를 받습니다. motion이 있으면 움직이는 그림을 냅니다. 그림이 없으면 아무것도 내지 않습니다. */ -}}
+{{- /* 구조 그림. data/pictures.yaml의 id를 받습니다. motion이 있으면 움직이는 그림을, 3D 사진이 있으면 3D 그림을 냅니다.
+사진을 찍은 뒤에 rows가 바뀌었으면(key가 다르면) 평면 그림을 냅니다. 사진은 scripts/scene-structure.mjs로 만듭니다. 그림이 없으면 아무것도 내지 않습니다. */ -}}
+{{- $id := . -}}
 {{- with index hugo.Data.pictures . -}}
-{{- if .motion }}{{ partial "motion.html" . }}{{ else -}}
+{{- $g := index hugo.Data.structure $id -}}
+{{- if .motion }}{{ partial "motion.html" . }}{{ else if and $g (eq $g.key (.rows | jsonify | md5)) -}}
+<figure class="fig s3{{ if $g.wide.late }} late{{ end }}"><div role="img" aria-label="{{ .alt }}">
+  {{- range $l := slice "wide" "tall" }}{{ $s := index $g $l }}
+  <div class="st-s {{ $l }}" style="--u:{{ $s.u }}">
+  {{- range $t := slice "light" "dark" }}{{ with resources.Get (printf "pics/structure/%s-%s-%s.webp" (replace $id "/" "--") $l $t) }}{{ with fingerprint . }}
+    <img class="{{ $t }}" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy" decoding="async">{{ end }}{{ else }}{{ errorf "구조 그림 사진이 없습니다: %s %s %s" $id $l $t }}{{ end }}{{ end }}
+    <canvas data-geo="{{ dict "lines" $s.lines "vms" $s.vms "u" $s.u | jsonify }}"></canvas>
+    {{- range $k := slice "items" "zones" "links" }}{{ range index $s $k }}
+    <p class="st-{{ $k }} {{ .m }}{{ if .in }} in{{ end }}" style="left:{{ mul (index .p 0) 100 }}%;top:{{ mul (index .p 1) 100 }}%;max-width:{{ mul .w 100 }}%">{{ .t }}{{ with .s }}<small>{{ . }}</small>{{ end }}</p>{{ end }}{{ end }}
+  </div>{{ end }}
+</div><figcaption>{{ .alt }}</figcaption></figure>
+{{- with resources.Get "js/structure.js" | minify | fingerprint }}<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+{{- else -}}
 <figure class="fig"><div class="fg">
   {{- range .rows }}{{ if or (reflect.IsSlice .) (reflect.IsMap .) }}{{ $rev := reflect.IsMap . }}{{ $row := . }}{{ if $rev }}{{ $row = .rev }}{{ end }}{{ $z := 0 }}{{ range $row }}{{ if reflect.IsMap . }}{{ $z = add $z 1 }}{{ end }}{{ end -}}
   <div class="fr n{{ $z }}{{ if $rev }} rev{{ end }}">{{ range $row }}{{ if reflect.IsMap . }}{{ partial "picture-zone.html" . }}{{ else }}{{ partial "picture-link.html" . }}{{ end }}{{ end }}</div>
