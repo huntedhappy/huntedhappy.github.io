@@ -121,7 +121,7 @@
     - 32.1.1 이상 버전은 사용 보고서를 180일마다 내야 합니다. 내지 않으면 기능이 제한되거나 막히고 기술 지원과 업데이트도 멈춥니다.
     - Supervisor와 함께 쓰려면 Supervisor를 켜기 전에 Avi를 먼저 설치해야 합니다.
   spd: avi-spd
-  documentation: [avi-vcf, avi-design, avi-license, avi-gslb, avi-timing, avi-ha, ako-arch, ako-gateway-23, nsx-lb-move, compare]
+  documentation: [avi-vcf, avi-design, avi-license, avi-gslb, avi-timing, avi-ha, avi-algo, avi-health, ako-arch, ako-gateway-23, nsx-lb-move, compare]
   verified_at: 2026-12-29
   aliases: [NSX Advanced Load Balancer, NSX ALB]
   related_tags: [Avi]

@@ -1,0 +1,17 @@
+{{- /* 움직이는 그림. data/pictures.yaml에서 motion(장면 이름), labels(이름표), steps(단계)를 받습니다.
+장비 사진은 scripts/scene-*.html로 만든 assets/pics/motion, 화면 좌표는 data/scenes.json, 움직임은 assets/js/motion/<장면>.js입니다. */ -}}
+{{- $m := .motion -}}
+<figure class="fig mo" data-motion="{{ $m }}">
+<div class="mo-s" role="img" aria-label="{{ .alt }}" data-geo="{{ index hugo.Data.scenes $m | jsonify }}">
+  {{- range $l := slice "wide" "tall" }}{{ range $t := slice "light" "dark" }}{{ range $o := slice "off" "on" "down" }}
+  {{- with resources.Get (printf "pics/motion/%s-%s-%s-%s.webp" $m $l $t $o) }}{{ with fingerprint . }}
+  <img class="mo-i {{ $l }} {{ $t }} {{ $o }}" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy" decoding="async">{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
+  <canvas></canvas>
+  {{- range .labels }}
+  <p class="mo-l" data-k="{{ index . 0 }}">{{ index . 1 }}{{ with index . 2 }}<small>{{ . }}</small>{{ end }}</p>{{ end }}
+</div>
+<div class="mo-b"><button type="button" class="mo-p" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/><path class="i-pause" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/><path class="i-again" d="M12 5a7 7 0 1 1-6.6 4.7l1.9.7A5 5 0 1 0 12 7v3L7.2 6 12 2z"/></svg></button>
+<ol style="--n:{{ len .steps }}">{{ range $i, $s := .steps }}<li><button type="button" data-step="{{ $i }}"><span>{{ index $s 0 }}</span></button></li>{{ end }}</ol></div>
+<ol class="mo-c">{{ range .steps }}<li>{{ index . 1 }}</li>{{ end }}</ol>
+</figure>
+{{- with slice (resources.Get "js/motion/core.js") (resources.Get (printf "js/motion/%s.js" $m)) | resources.Concat (printf "js/motion-%s.js" $m) | minify | fingerprint }}<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end -}}

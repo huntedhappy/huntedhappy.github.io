@@ -410,11 +410,11 @@
     - id: vmotion
       name: vMotion
       text: 실행 중인 가상 머신을 끄지 않고 다른 ESX로 옮깁니다. Storage vMotion은 디스크를 옮깁니다. 옮길 서버의 CPU가 가상 머신이 쓰던 기능을 모두 지원해야 합니다. 동시에 옮기는 작업마다 전용 대역폭 250Mbps가 필요하고, 서버 사이 왕복 지연은 150ms까지 됩니다.
-      sources: [vsphere-vmotion-net, vsphere-cpu, compare]
+      sources: [vsphere-vmotion-net, vsphere-vmotion-proc, vsphere-vmotion-stun, vsphere-cpu, compare]
     - id: ha-drs
       name: HA / DRS
       text: HA는 서버가 멈추면 가상 머신을 다른 서버에서 다시 켭니다. 서버들이 네트워크와 데이터스토어로 서로 살아 있는지 확인해 고장을 판단합니다. DRS는 부하를 보고 가상 머신을 나눠 놓습니다. VCF 도메인의 클러스터는 둘 다 켜야 합니다.
-      sources: [vsphere-ha, compare, vcf-taxonomy]
+      sources: [vsphere-ha, vsphere-ha-fail, compare, vcf-taxonomy]
   how: |-
     서버마다 ESX를 설치하고 vCenter에 등록해 클러스터로 묶습니다. 가상 머신을 만들면 DRS가 여유 있는 서버를 골라 올리고, 한 서버에 부하가 몰리면 vMotion으로 옮깁니다.
 

@@ -1,0 +1,256 @@
+<!doctype html><meta charset=utf8><title>움직이는 그림의 장비 사진 만들기</title>
+<!--
+  움직이는 그림(assets/js/motion)에 쓰는 장비 사진을 만드는 파일입니다. 사이트에는 올라가지 않습니다.
+  브라우저로 연 뒤 개발자 도구에서
+    await render("ha-drs", "wide", "light", "on", 1800, 700)   사진 한 장(prog.done에 base64 webp)
+    anchors("ha-drs", "wide")                                  data/scenes.json에 넣을 좌표
+  장면마다 장비 자리는 LAY, 놓는 방법은 SCENES에 있습니다.
+-->
+<style>body{margin:0;background:#777}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/":"https://cdn.jsdelivr.net/npm/three@0.170.0/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.8/src/index.js","three-gpu-pathtracer":"https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/src/index.js","xatlas-web":"data:text/javascript,export default {}"}}</script>
+<script type="module">
+import * as T from "three"
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
+import { WebGLPathTracer, GradientEquirectTexture } from "three-gpu-pathtracer"
+
+const M = (c, m, r, x = {}) => new T.MeshPhysicalMaterial({ color: c, metalness: m, roughness: r, ...x })
+const WIDE = { ar: 1.95, cam: [0, 12.2, 21.5], look: [0, 0.95, -0.1], fov: 25.5 }
+const TALL = { ar: 0.8, cam: [0, 17, 24], look: [0, 0.78, 0.15], fov: 24.45 }
+
+const LAY = {
+  vmotion: {
+    wide: { ...WIDE, sx: 4.25, sw: 4.6, sd: 5.2, bays: 20, vm: [3.1, 1.25, 3.1], vy: 1.95, st: -6.2, stw: 4.4, lap: 5.7 },
+    tall: { ...TALL, sx: 2.12, sw: 3.5, sd: 4.6, bays: 14, vm: [2.5, 1.35, 2.5], vy: 2.0, st: -6.4, stw: 3.7, lap: 6.0, ls: 0.98 },
+  },
+  "ha-drs": {
+    wide: { ...WIDE, look: [0, 0.75, -0.3], fov: (WIDE.fov || 24) * 1.03, sx: 4.75, sw: 3.95, sd: 4.8, bays: 17, vm: [1.6, 1.1, 2.7], off: 0.95, vy: 1.95, st: -6.2, stw: 4.2, sz: 6.35, szw: 3.0 },
+    tall: { ...TALL, ar: 0.86, look: [0, 0.8, -0.05], fov: 24.4, sx: 2.72, sw: 2.5, sd: 4.4, bays: 10, vm: [1.06, 1.25, 2.4], off: 0.6, vy: 2.0, st: -6.2, stw: 3.2, sz: 6.3, szw: 2.3 },
+  },
+  "distributed-firewall": {
+    wide: { ...WIDE, sx: 4.35, sw: 4.7, sd: 5.2, bays: 20, vm: [1.75, 1.1, 2.3], off: 1.12, vy: 1.95, vz: -0.55, gate: 1.05, st: -5.9, stw: 3.4, lap: 5.7 },
+    tall: { ...TALL, sx: 2.12, sw: 3.6, sd: 4.8, bays: 14, vm: [1.4, 1.2, 2.1], off: 0.84, vy: 2.0, vz: -0.55, gate: 0.95, st: -6.0, stw: 2.8, lap: 6.0, ls: 0.98 },
+  },
+  avi: {
+    wide: { ...WIDE, cam: [0, 15.2, 21], look: [0, 0.35, -0.55], fov: 29.5, sx: 4.6, sw: 4.0, sd: 3.9, sez: 1.3, bays: 17, vm: [2.7, 1.1, 2.5], vy: 1.9, cw: 2.5, cd: 2.3, swz: -2.7, sww: 2.4, ax: 4.9, az: -6.9, aw: 3.7, ad: 3.0, abays: 16, avm: [2.2, 0.95, 1.9], lap: 6.4 },
+    tall: { ...TALL, ar: 0.76, cam: [0, 19, 22.5], look: [0, 0.45, -0.35], fov: 29, sx: 2.62, sw: 2.5, sd: 3.7, sez: 1.4, bays: 10, vm: [1.85, 1.2, 2.2], vy: 1.9, cw: 1.75, cd: 2.0, swz: -2.8, sww: 1.8, ax: 2.75, az: -7.1, aw: 2.45, ad: 3.0, abays: 10, avm: [1.6, 1.0, 1.8], lap: 6.6 },
+  },
+  "live-recovery": {
+    wide: { ...WIDE, look: [0, 0.98, -0.1], sx: 4.7, sw: 4.2, sd: 4.8, bays: 18, vm: [2.8, 1.2, 2.8], vy: 1.95, room: [4.95, 3.65, 5.8], st: -6.0, stx: -0.75, stw: 4.3, snap: [0.66, 1.15, 0.84], lap: 5.9 },
+    tall: { ...TALL, look: [0, 0.95, -0.1], fov: 25.2, sx: 2.28, sw: 3.1, sd: 4.3, bays: 12, vm: [2.2, 1.3, 2.2], vy: 2.0, room: [3.6, 3.75, 5.2], st: -6.4, stx: -1.55, stw: 3.7, snap: [0.56, 1.15, 0.7], lap: 6.0, ls: 0.98 },
+  },
+}
+
+const SCENES = {
+  vmotion({ L, wide, unit, laptop, cable, vm }) {
+    for (const s of [-1, 1]) unit({ x: s * L.sx, w: L.sw, d: L.sd, bays: L.bays })
+    unit({ z: L.st, w: L.stw, h: 1.45, d: 3.2, bays: 4, rows: 3 })
+    laptop(L.lap)
+    for (const [s, k] of [[-1, "a"], [1, "b"]]) { cable.front("u" + k, s); cable.back("d" + k, s); vm("v" + k, s * L.sx, L.vy, 0.1, ...L.vm) }
+  },
+  "ha-drs"({ L, wide, unit, ports, cable, vm, down }) {
+    ;[-1, 0, 1].forEach((s, i) => {
+      const k = "abc"[i], x = s * L.sx
+      unit({ x, w: L.sw, d: L.sd, bays: L.bays, dead: down && i === 0 })
+      vm(k + 1, x - L.off, L.vy, 0.1, ...L.vm); vm(k + 2, x + L.off, L.vy, 0.1, ...L.vm)
+      const f = L.sd / 2, e = s ? x - s * L.sw * 0.24 : L.sw * 0.4, b = L.szw * [-0.34, 0.2, 0.4][i]
+      cable("n" + k, [[b, 0.3, L.sz - 0.7], [b, 0.1, L.sz - 1.1], [b + (e - b) * 0.45, 0.07, f + 0.95], [e, 0.07, f + 0.35], [e, 0.06, f - 0.5]])
+      if (s) cable.back("d" + k, s); else cable("d" + k, [[0, 0.5, L.st + 1.65], [0, 0.12, L.st + 1.95], [0, 0.07, L.st + 2.6], [0, 0.3, -f - 0.3], [0, 0.6, -f + 0.05]])
+    })
+    unit({ z: L.st, w: L.stw, h: 1.45, d: 3.2, bays: 4, rows: 3 })
+    ports(L.sz, L.szw)
+  },
+  "distributed-firewall"({ L, unit, ports, laptop, cable, vm, gate }) {
+    for (const [s, k] of [[-1, "a"], [1, "b"]]) {
+      const x = s * L.sx
+      unit({ x, w: L.sw, d: L.sd, bays: L.bays }); cable.front("u" + k, s); cable.back("d" + k, s)
+      for (const i of [1, 2]) { const vx = x + (i * 2 - 3) * L.off; vm(k + i, vx, L.vy, L.vz, ...L.vm); gate("g" + k + i, vx, L.vy - 0.12, L.gate, L.vm[0], L.vm[1] + 0.24) }
+    }
+    ports(L.st, L.stw); laptop(L.lap)
+  },
+  avi({ L, unit, ports, laptop, cable, vm, down }) {
+    for (const [s, k] of [[-1, "a"], [1, "b"]]) {
+      const x = s * L.sx, f = L.sez + L.sd / 2, i = x - s * L.sw / 2
+      unit({ x, z: L.sez, w: L.sw, d: L.sd, bays: L.bays }); vm("se" + k, x, L.vy, L.sez + 0.1, ...L.vm)
+      cable("u" + k, [[s * 0.4, 0.16, L.lap - 1.02], [s * 0.6, 0.07, L.lap - 1.5], [x - s * L.sw * 0.38, 0.07, f + 1.05], [x - s * L.sw * 0.24, 0.07, f + 0.45], [x - s * L.sw * 0.24, 0.06, f - 0.5]])
+      cable("w" + k, [[i + s * 0.03, 0.5, L.sez - L.sd * 0.3], [i - s * 0.25, 0.14, L.sez - L.sd * 0.42], [i - s * 0.3, 0.07, L.swz + 0.75], [s * (L.sww / 2 + 0.35), 0.1, L.swz + 0.1], [s * (L.sww / 2 - 0.05), 0.3, L.swz]])
+    }
+    for (const y of [0, 0.52, 1.04]) unit({ y, z: L.sez, w: L.cw, h: 0.46, d: L.cd, bays: 8 })
+    ports(L.swz, L.sww, 0.42, 1.1)
+    ;[-1, 0, 1].forEach((s, i) => {
+      const x = s * L.ax, f = L.az + L.ad / 2, b = s * (L.sww / 2 - 0.3)
+      unit({ x, z: L.az, w: L.aw, d: L.ad, bays: L.abays, dead: down && i === 1 }); vm("s" + (i + 1), x, 1.85, L.az + 0.05, ...L.avm)
+      cable("s" + (i + 1), [[b, 0.3, L.swz - 0.5], [b, 0.1, L.swz - 0.8], [b + (x - b) * 0.55, 0.07, f + 0.75], [x - s * L.aw * 0.2, 0.07, f + 0.3], [x - s * L.aw * 0.2, 0.06, f - 0.4]])
+    })
+    laptop(L.lap)
+  },
+  "live-recovery"({ L, unit, laptop, cable, vm, room, snap }) {
+    for (const [s, k] of [[-1, "a"], [1, "b"]]) { unit({ x: s * L.sx, w: L.sw, d: L.sd, bays: L.bays }); vm("v" + k, s * L.sx, L.vy, 0.1, ...L.vm); cable.back("d" + k, s) }
+    unit({ x: L.stx, z: L.st, w: L.stw, h: 1.45, d: 3.2, bays: 4, rows: 3 })
+    for (let i = 0; i < 5; i++) snap("t" + (i + 1), L.stx + (i - 2) * L.snap[2], 1.85, L.st + 0.5, L.snap[0], L.snap[1])
+    room(L.sx, 0.15, ...L.room); laptop(L.lap)
+    cable("m", [[0, 0.16, L.lap - 1.02 * (L.ls || 1)], [0, 0.07, L.lap - 1.7], [0, 0.07, 1.5], [0, 0.07, -1.5], [L.stx * 0.6, 0.07, L.st + 2.6], [L.stx, 0.1, L.st + 1.95], [L.stx, 0.5, L.st + 1.65]])
+  },
+}
+
+const build = (scene, layout, theme, variant) => {
+  const L = LAY[scene][layout], wide = layout === "wide", dark = theme === "dark", on = variant === "on", down = variant === "down"
+  const S = new T.Scene(), A = { cables: {}, vm: {}, unit: [], gate: {} }
+  const add = (g, m, x, y, z, p = S) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); p.add(o); return o }
+  const box = (w, h, d, r = 0.03) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.01, h / 2.01, d / 2.01))
+  const steel = M(dark ? "#7c848d" : "#b4bac0", 1, 0.36), steel2 = M(dark ? "#5d646c" : "#989fa7", 1, 0.45), black = M("#0c0e11", 0.3, 0.5)
+  const carrier = M("#1b1f24", 0.65, 0.42), latch = M("#4b535c", 0.9, 0.35), slot = M("#030405", 0, 0.9), rubber = M(dark ? "#3a424b" : "#30363d", 0, 0.55)
+  const led = (c, i) => M("#000", 0, 1, { emissive: c, emissiveIntensity: i })
+  const blue = led("#2f8dff", 7), green = led("#37e08a", 5), amber = led("#ff8a1f", 8), dim = M("#15181b", 0, 0.6)
+  const glass = M("#ffffff", 0, 0.04, { transmission: 1, ior: 1.35, thickness: 0.05 })
+  add(new T.PlaneGeometry(400, 400), M(dark ? "#12171d" : "#e9edf1", 0, dark ? 0.38 : 0.5), 0, 0, 0).rotation.x = -Math.PI / 2
+
+  // 랙 서버와 스토리지. dead면 불이 꺼지고 앞쪽 표시등만 주황색입니다.
+  const unit = ({ x = 0, y = 0, z = 0, w, h = 0.98, d, bays, rows = 1, dead }) => {
+    A.unit.push([x, y + 0.09, z, w, h, d])
+    const g = new T.Group(); g.position.set(x, y + 0.09, z); S.add(g)
+    add(box(w, h, d, 0.035), steel, 0, h / 2, 0, g)
+    add(box(w - 0.1, 0.02, d * 0.6, 0.008), steel2, 0, h + 0.006, -d * 0.14, g)
+    add(box(0.62, 0.03, 0.2, 0.012), black, 0, h + 0.02, d * 0.08, g)
+    add(box(0.4, 0.03, 0.05, 0.01), steel2, 0, h + 0.036, d * 0.08, g)
+    for (let i = 0; i < 9; i++) add(box(w * 0.06, 0.012, 0.045, 0.004), slot, -w * 0.36 + i * w * 0.09, h + 0.018, -d * 0.39, g)
+    const fz = d / 2 + 0.03
+    add(box(w + 0.02, h + 0.01, 0.12, 0.03), black, 0, h / 2, fz, g)
+    for (const s of [-1, 1]) {
+      add(box(0.2, h - 0.03, 0.2, 0.04), carrier, s * (w / 2 - 0.09), h / 2, fz + 0.05, g)
+      add(box(0.05, h * 0.5, 0.05, 0.02), latch, s * (w / 2 - 0.09), h / 2, fz + 0.17, g)
+    }
+    add(new T.CylinderGeometry(0.035, 0.035, 0.03, 20), dead ? amber : blue, w / 2 - 0.09, h * 0.86, fz + 0.155, g).rotation.x = Math.PI / 2
+    const iw = w - 0.5, bw = iw / bays, bh = (h - 0.1) / rows
+    for (let r = 0; r < rows; r++) for (let i = 0; i < bays; i++) {
+      const bx = -iw / 2 + bw * (i + 0.5), by = 0.05 + bh * (r + 0.5), lamp = dead ? dim : (rows === 1 ? (i * 7) % 5 : (i + r) % 4) ? green : blue
+      add(box(bw * 0.9, bh * 0.93, 0.1, 0.018), carrier, bx, by, fz + 0.07, g)
+      if (rows === 1) {
+        for (let k = 0; k < 5; k++) add(box(bw * 0.5, 0.028 * h, 0.02, 0.006), slot, bx, by + bh * (0.02 + k * 0.075), fz + 0.118, g)
+        add(box(bw * 0.46, bh * 0.24, 0.05, 0.016), latch, bx, by - bh * 0.27, fz + 0.125, g)
+        add(box(0.03, 0.03, 0.02, 0.008), lamp, bx, by - bh * 0.08, fz + 0.12, g)
+      } else {
+        for (let k = 0; k < 9; k++) add(box(0.03, bh * 0.5, 0.02, 0.006), slot, bx - bw * 0.3 + k * bw * 0.06, by, fz + 0.118, g)
+        add(box(bw * 0.2, bh * 0.4, 0.05, 0.016), latch, bx + bw * 0.3, by, fz + 0.125, g)
+        add(box(0.035, 0.035, 0.02, 0.008), lamp, bx + bw * 0.42, by + bh * 0.28, fz + 0.12, g)
+      }
+    }
+    for (const a of [-1, 1]) for (const b of [-1, 1]) add(new T.CylinderGeometry(0.14, 0.16, 0.1, 20), black, a * (w / 2 - 0.4), -0.04, b * (d / 2 - 0.4), g)
+  }
+  // 네트워크 스위치
+  const ports = (z, w, h = 0.48, d = 1.5) => {
+    const g = new T.Group(); g.position.set(0, 0.06, z); S.add(g)
+    A.ports = [0, 0.06, z, w, h, d]
+    add(box(w, h, d, 0.04), steel, 0, h / 2, 0, g); add(box(w - 0.06, h - 0.06, 0.06, 0.02), black, 0, h / 2, d / 2, g)
+    const n = Math.round((w - 0.5) / 0.2)
+    for (let i = 0; i < n; i++) for (const r of [0, 1]) {
+      const x = -((n - 1) * 0.2) / 2 + i * 0.2, y = h * (0.3 + r * 0.38)
+      add(box(0.15, h * 0.24, 0.03, 0.01), slot, x, y, d / 2 + 0.025, g)
+      if ((i * 5 + r * 3) % 4) add(box(0.028, 0.022, 0.02, 0.006), green, x + 0.05, y + h * 0.16, d / 2 + 0.035, g)
+    }
+  }
+  const laptop = (z) => {
+    const g = new T.Group(); g.position.set(0, 0, z); g.scale.setScalar(L.ls || 1); S.add(g)
+    const alu = M(dark ? "#8b939c" : "#c3c8ce", 1, 0.33), key = M("#1a1e23", 0.1, 0.6)
+    add(box(3.1, 0.1, 2.05, 0.045), alu, 0, 0.07, 0, g)
+    add(box(2.72, 0.012, 0.98, 0.005), black, 0, 0.122, -0.33, g)
+    for (let r = 0; r < 5; r++) for (let i = 0; i < 13; i++) add(box(0.178, 0.02, 0.158, 0.012), key, -1.236 + i * 0.206, 0.135, -0.72 + r * 0.19, g)
+    add(box(1.05, 0.008, 0.62, 0.004), M(dark ? "#7a828b" : "#b2b8bf", 1, 0.26), 0, 0.122, 0.6, g)
+    const lid = new T.Group(); lid.position.set(0, 0.13, -1.0); lid.rotation.x = -0.3; g.add(lid)
+    add(box(3.1, 2.0, 0.07, 0.035), alu, 0, 1.0, 0, lid)
+    add(box(3.0, 1.9, 0.02, 0.01), black, 0, 1.0, 0.034, lid)
+    const sc = add(new T.PlaneGeometry(2.86, 1.72), M("#0a1420", 0, 0.18, { emissive: "#0c1d30", emissiveIntensity: 1 }), 0, 1.02, 0.047, lid)
+    S.updateMatrixWorld(true)
+    A.screen = [[-1.43, 0.86], [1.43, 0.86], [1.43, -0.86], [-1.43, -0.86]].map((p) => sc.localToWorld(new T.Vector3(p[0], p[1], 0)))
+  }
+  const cable = (name, pts, r = 0.055) => {
+    const c = new T.CatmullRomCurve3(pts.map((p) => new T.Vector3(...p)), false, "catmullrom", 0.5)
+    add(new T.TubeGeometry(c, 90, r, 10), rubber, 0, 0, 0).userData.tube = true
+    A.cables[name] = c.getSpacedPoints(48).map((p) => p.clone().add(new T.Vector3(0, r, 0)))
+  }
+  // 노트북에서 서버 안쪽 옆면으로 가는 선, 스토리지에서 서버 뒤로 가는 선
+  cable.front = (name, s) => {
+    const ix = L.sx - L.sw / 2, ls = L.ls || 1
+    cable(name, [[s * 0.35, 0.16, L.lap - 1.02 * ls], [s * (wide ? 0.36 : 0.3), 0.07, L.lap - 1.7], [s * (wide ? 0.4 : 0.17), 0.07, 1.9], [s * (wide ? ix * 0.5 + 0.12 : 0.14), 0.07, 0.2], [s * (wide ? ix - 0.32 : 0.2), 0.22, -0.65], [s * (ix + 0.05), 0.55, -0.8]])
+  }
+  cable.back = (name, s) => {
+    const h = L.stw / 2, f = L.sd / 2, e = L.sx + 0.1, x = L.stx || 0, far = Math.min(h + (wide ? 1.3 : 0.6), Math.abs(s * e - x) + 0.2)
+    cable(name, [[x + s * (h - 0.02), 0.4, L.st - 0.2], [x + s * (h + 0.45), 0.2, L.st - 0.1], [x + s * far, 0.07, L.st + 0.55], [s * (e + (wide ? 0.1 : 0)), 0.07, L.st + 1.7], [s * e, 0.4, -f - 0.35], [s * e, 0.6, -f + 0.05]])
+  }
+  // 가상 머신: 얇은 유리판 다섯 장. 유리는 on 사진에만 있습니다.
+  const vm = (name, x, y, z, w, h, d) => {
+    A.vm[name] = [x, y + h / 2, z, w, h, d]
+    if (on) for (let i = 0; i < 5; i++) add(new RoundedBoxGeometry(w, 0.05, d, 4, 0.024), glass, x, y + (h * i) / 4, z)
+  }
+  // 가상 머신 앞의 방화벽: 세워 둔 유리판
+  const gate = (name, x, y, z, w, h) => {
+    A.gate[name] = [x, y + h / 2, z, w, h]
+    if (!on) return
+    add(new RoundedBoxGeometry(w, h, 0.07, 4, 0.034), glass, x, y + h / 2, z)
+    for (const s of [-1, 1]) add(box(0.05, h + 0.06, 0.1, 0.02), steel, x + s * (w / 2 + 0.02), y + h / 2, z)
+  }
+  // 스냅샷: 스토리지 위에 세운 유리 카드
+  const snap = (name, x, y, z, w, h) => { A.vm[name] = [x, y + h / 2, z, w, h, 0]; if (on) add(new RoundedBoxGeometry(w, h, 0.07, 4, 0.034), glass, x, y + h / 2, z) }
+  // 클린룸: 금속 뼈대에 유리를 끼운 방
+  const room = (x, z, w, h, d) => {
+    A.room = [x, 0, z, w, h, d]
+    const r = 0.06, frame = M(dark ? "#8d969f" : "#a9b0b7", 1, 0.3), wall = M("#ffffff", 0, 0.03, { transmission: 1, ior: 1.18, thickness: 0.04 })
+    for (const a of [-1, 1]) for (const b of [-1, 1]) {
+      add(box(r * 2, h, r * 2, 0.04), frame, x + (a * w) / 2, h / 2, z + (b * d) / 2)
+      add(box(w, r * 2, r * 2, 0.04), frame, x, a > 0 ? h : r, z + (b * d) / 2)
+      add(box(r * 2, r * 2, d, 0.04), frame, x + (b * w) / 2, a > 0 ? h : r, z)
+    }
+    for (const a of [-1, 1]) { add(box(w - 0.1, h - 0.1, 0.03, 0.01), wall, x, h / 2, z + (a * d) / 2); add(box(0.03, h - 0.1, d - 0.1, 0.01), wall, x + (a * w) / 2, h / 2, z) }
+  }
+  SCENES[scene]({ L, wide, unit, ports, laptop, cable, vm, gate, snap, room, down })
+
+  const area = (c, i, w, h, p) => { const l = new T.RectAreaLight(c, i, w, h); l.position.set(...p); l.lookAt(0, 0, 0); S.add(l) }
+  if (dark) { area("#dfeaff", 5.5, 22, 8, [0, 14, -10]); area("#cfe0ff", 3.6, 6, 12, [-17, 8, 6]); area("#ffffff", 3.2, 18, 7, [6, 15, 13]) }
+  else { area("#ffffff", 4.2, 22, 9, [0, 15, -9]); area("#fff6ea", 2.4, 7, 12, [-18, 9, 7]); area("#ffffff", 1.6, 14, 7, [10, 15, 12]) }
+  const env = new GradientEquirectTexture()
+  env.topColor.set(dark ? "#2a3440" : "#ffffff"); env.bottomColor.set(dark ? "#07090c" : "#cfd6dd"); env.exponent = 1.6; env.update()
+  S.environment = env; S.environmentIntensity = dark ? 0.9 : 0.72; S.background = new T.Color(dark ? "#12171d" : "#eef1f4")
+  const cam = new T.PerspectiveCamera(L.fov, L.ar, 0.1, 200)
+  cam.position.set(...L.cam); cam.lookAt(...L.look); cam.updateMatrixWorld(true); cam.updateProjectionMatrix()
+  return { S, cam, A, L }
+}
+
+window.anchors = (scene, layout) => {
+  const { S, cam, A, L } = build(scene, layout, "light", "off"), n = (v) => +v.toFixed(3)
+  S.updateMatrixWorld(true)
+  const solid = []; S.traverse((o) => { if (o.isMesh && !o.userData.tube && !o.material.transmission) solid.push(o) })
+  const seen = (v) => { const d = v.clone().sub(cam.position), len = d.length(); return !new T.Raycaster(cam.position, d.normalize(), 0.1, len - 0.12).intersectObjects(solid, false).length }
+  const o = { ar: L.ar, m: new T.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).elements.map((v) => +v.toFixed(6)), unit: A.unit.map((u) => u.map(n)), vm: {}, gate: {}, cables: {} }
+  for (const k in A.vm) o.vm[k] = A.vm[k].map(n)
+  for (const k in A.gate) o.gate[k] = A.gate[k].map(n)
+  if (A.ports) o.ports = A.ports.map(n)
+  if (A.room) o.room = A.room.map(n)
+  if (A.screen) o.screen = A.screen.map((v) => v.toArray().map(n))
+  for (const k in A.cables) { // 가장 길게 이어져 보이는 구간만 남깁니다.
+    const f = A.cables[k].map(seen); let best = [0, 0], s = -1
+    f.forEach((v, i) => { if (v) { if (s < 0) s = i; if (i - s + 1 > best[1] - best[0]) best = [s, i + 1] } else s = -1 })
+    o.cables[k] = A.cables[k].map((v, i) => { const q = v.clone().project(cam); return [+((q.x + 1) / 2).toFixed(4), +((1 - q.y) / 2).toFixed(4), i >= best[0] && i < best[1] ? 1 : 0] })
+  }
+  return o
+}
+window.prog = {}
+window.render = async (scene, layout, theme, variant, W, samples) => {
+  const { S, cam, L } = build(scene, layout, theme, variant), H = Math.round(W / L.ar)
+  const r = new T.WebGLRenderer({ preserveDrawingBuffer: true })
+  r.setPixelRatio(1); r.setSize(W, H); r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = theme === "dark" ? 1.15 : 1
+  document.body.replaceChildren(r.domElement)
+  const pt = new WebGLPathTracer(r)
+  Object.assign(pt, { bounces: 9, transmissiveBounces: 14, filterGlossyFactor: 0.35, renderScale: 1, minSamples: 1, fadeDuration: 0, dynamicLowRes: false, rasterizeScene: false, renderDelay: 0 })
+  pt.tiles.set(3, 3); pt.setScene(S, cam)
+  const gl = r.getContext(), px = new Uint8Array(4)
+  const ch = new MessageChannel(), next = () => new Promise((f) => { ch.port1.onmessage = f; ch.port2.postMessage(0) })
+  while (pt.samples < samples) { pt.renderSample(); window.prog.s = pt.samples; gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); await next() }
+  // 아주 약하게 흐려 남은 잡티를 없앤 뒤 webp로 저장합니다.
+  const c = document.createElement("canvas"); c.width = W; c.height = H
+  const g = c.getContext("2d"); g.filter = "blur(0.6px)"; g.drawImage(r.domElement, 0, 0)
+  window.prog.done = c.toDataURL("image/webp", 0.84).split(",")[1]
+  r.dispose()
+}
+window.out = {}
+window.all = async (jobs) => { for (const j of jobs) { window.prog = {}; await window.render(...j); window.out[j.slice(0, 4).join("|")] = window.prog.done } window.out.done = 1 }
+window.ready = true
+</script>
