@@ -4,7 +4,7 @@
     <nav aria-labelledby="foot-topic"><p class="foot-h" id="foot-topic">주제</p><ul>{{ range hugo.Data.categories }}<li><a href="{{ printf "topics/%s/" .id | relURL }}">{{ .name }}</a></li>{{ end }}</ul></nav>
     <nav aria-labelledby="foot-prod"><p class="foot-h" id="foot-prod">제품</p><ul><li><a href="{{ "products/" | relURL }}">제품 포트폴리오</a></li><li><a href="{{ "products/compare/" | relURL }}">제품 비교</a></li><li><a href="{{ "products/license-changes/" | relURL }}">라이선스 변경 이력</a></li><li><a href="{{ "part1/licenses/" | relURL }}">Tanzu와 TrueSource 라이선스</a></li></ul></nav>
     <nav aria-labelledby="foot-lib"><p class="foot-h" id="foot-lib">자료실</p><ul><li><a href="{{ "series/" | relURL }}">구축 가이드 시리즈</a></li><li><a href="{{ "troubleshooting/" | relURL }}">문제 해결</a></li><li><a href="{{ "commands/" | relURL }}">명령어 모음</a></li><li><a href="{{ "tags/" | relURL }}">태그</a></li><li><a href="{{ "saved/" | relURL }}">북마크와 최근 읽은 글</a></li></ul></nav>
-    <nav aria-labelledby="foot-me"><p class="foot-h" id="foot-me">연락처와 구독</p><ul><li><a href="{{ "about/" | relURL }}">소개</a></li><li><a href="https://github.com/huntedhappy">GitHub</a></li><li><a href="https://linkedin.com/in/huntedhappy">LinkedIn</a></li><li><a href="mailto:huntedhappy@gmail.com">이메일</a></li><li><a href="{{ "index.xml" | relURL }}">RSS</a></li></ul></nav>
+    <nav aria-labelledby="foot-me"><p class="foot-h" id="foot-me">연락처와 구독</p><ul><li><a href="https://github.com/huntedhappy">GitHub</a></li><li><a href="https://linkedin.com/in/huntedhappy">LinkedIn</a></li><li><a href="mailto:huntedhappy@gmail.com">이메일</a></li><li><a href="{{ "index.xml" | relURL }}">RSS</a></li></ul></nav>
   </div>
   <p class="foot-n">개인 블로그이며 Broadcom의 공식 자료가 아닙니다. 제품과 라이선스 정보는 각 페이지에 적은 날짜에 공개 문서로 확인한 내용입니다.</p>
 </footer>

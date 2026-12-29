@@ -67,7 +67,6 @@ menu:
     - { identifier: lib-tags, parent: library, name: 태그, url: /tags/, weight: 6 }
     - { identifier: lib-saved, parent: library, name: 북마크와 최근 읽은 글, url: /saved/, weight: 7 }
     # 하나는 pageRef여야 합니다. 모두 url이면 휴대폰 메뉴에 모든 페이지가 펼쳐집니다.
-    - { identifier: about, name: 소개, pageRef: /about, weight: 5 }
     - { name: Search, weight: 6, params: { type: search } }
     - { name: GitHub, weight: 7, url: "https://github.com/huntedhappy", params: { icon: github } }
     - { name: 화면 밝기, weight: 8, params: { type: theme-toggle } }
