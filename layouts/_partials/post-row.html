@@ -1,4 +1,3 @@
-{{- /* 일반 글: 아이콘, 제목, 태그, 날짜. 지원이 끝났거나 예전 버전이면 함께 적습니다. */ -}}
-{{- $icon := "document-text" }}{{ $m := partialCached "data/post-meta.html" . .RelPermalink -}}
-{{- range .Params.tags }}{{ with index hugo.Data.post_icons . }}{{ $icon = . }}{{ break }}{{ end }}{{ end -}}
-<a class="prow{{ if $m.mod }} hm{{ end }}" href="{{ .RelPermalink }}"><span class="ico">{{ partial "icon.html" $icon }}</span><span class="b"><span class="t">{{ .LinkTitle }}</span><span class="d">{{ delimit (first 3 .Params.tags) ", " }}{{ if in (slice "eos" "archive") $m.status }}<em>{{ (index hugo.Data.post_status $m.status).label }}</em>{{ end }}</span></span>{{ partial "post-time.html" . }}</a>
+{{- /* 일반 글: 대표 이미지(pic을 적었으면 그 그림), 제목, 태그, 날짜. 지원이 끝났거나 예전 버전이면 함께 적습니다. */ -}}
+{{- $m := partialCached "data/post-meta.html" . .RelPermalink -}}
+<a class="prow{{ if $m.mod }} hm{{ end }}" href="{{ .RelPermalink }}"><span class="rt">{{ if and .Params.cover (not .Params.pic) }}{{ partial "img.html" (dict "src" .Params.cover "alt" "" "widths" (slice 240) "cap" true "sizes" "104px") }}{{ else }}{{ partial "pic.html" (.Params.pic | default "doc") }}{{ end }}</span><span class="b"><span class="t">{{ .LinkTitle }}</span><span class="d">{{ delimit (first 3 .Params.tags) ", " }}{{ if in (slice "eos" "archive") $m.status }}<em>{{ (index hugo.Data.post_status $m.status).label }}</em>{{ end }}</span></span>{{ partial "post-time.html" . }}</a>

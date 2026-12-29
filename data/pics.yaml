@@ -1,0 +1,138 @@
+# 그림에 쓰는 아이콘의 이름과 출처입니다. 파일은 assets/pics/logo(색이 있는 공식 로고)와 assets/pics/line(한 색 선 그림)에 있습니다.
+# 로고는 각 회사와 프로젝트의 상표이므로 모양과 색을 바꾸지 않습니다.
+vcf: { name: VMware Cloud Foundation, source: vmware.com 제품 페이지 }
+vsphere: { name: vSphere, source: vmware.com 제품 페이지 }
+vsan: { name: vSAN, source: vmware.com 제품 페이지 }
+nsx: { name: NSX, source: vmware.com 제품 페이지 }
+automation: { name: VCF Automation, source: vmware.com 제품 페이지 }
+operations: { name: VCF Operations, source: vmware.com 제품 페이지 }
+hcx: { name: HCX, source: vmware.com 제품 페이지 }
+avi: { name: Avi Load Balancer, source: vmware.com 제품 페이지 }
+vks: { name: VKS, source: vmware.com 제품 페이지 }
+live-recovery: { name: VMware Live Recovery, source: vmware.com 제품 페이지 }
+vdefend: { name: vDefend, source: vmware.com 제품 페이지 }
+distributed-firewall: { name: Distributed Firewall, source: vmware.com 제품 페이지 }
+atp: { name: Advanced Threat Prevention, source: vmware.com 제품 페이지 }
+hyperarmor: { name: HyperArmor, source: vmware.com 제품 페이지 }
+private-ai: { name: Private AI Services, source: vmware.com 제품 페이지 }
+tanzu: { name: Tanzu, source: vmware.com 제품 페이지 }
+kubernetes: { name: Kubernetes, source: dashboard-icons }
+harbor: { name: Harbor, source: CNCF artwork }
+argo-cd: { name: Argo CD, source: CNCF artwork }
+postgresql: { name: PostgreSQL, source: dashboard-icons }
+mysql: { name: MySQL, source: dashboard-icons }
+rabbitmq: { name: RabbitMQ, source: dashboard-icons }
+valkey: { name: Valkey, source: dashboard-icons }
+nvidia: { name: NVIDIA, source: dashboard-icons }
+linux: { name: Linux, source: dashboard-icons }
+windows: { name: Windows, source: dashboard-icons }
+apple: { name: macOS, source: dashboard-icons }
+terraform: { name: Terraform, source: dashboard-icons }
+git: { name: Git, source: dashboard-icons }
+gitlab: { name: GitLab, source: dashboard-icons }
+jenkins: { name: Jenkins, source: dashboard-icons }
+minio: { name: MinIO, source: dashboard-icons }
+nginx: { name: NGINX, source: dashboard-icons }
+ansible: { name: Ansible, source: dashboard-icons }
+salt: { name: Salt, source: dashboard-icons }
+sql-server: { name: SQL Server, source: dashboard-icons }
+jfrog: { name: JFrog Artifactory, source: dashboard-icons }
+python: { name: Python, source: dashboard-icons }
+java: { name: Java, source: dashboard-icons }
+npm: { name: npm, source: dashboard-icons }
+openshift: { name: OpenShift, source: Simple Icons }
+contour: { name: Contour, source: CNCF artwork }
+buildpacks: { name: Buildpacks, source: CNCF artwork }
+spring: { name: Spring, source: Simple Icons }
+cloud-foundry: { name: Cloud Foundry, source: Simple Icons }
+mcp: { name: MCP, source: Simple Icons }
+sonatype: { name: Sonatype Nexus, source: Simple Icons }
+pod: { name: 파드, source: Kubernetes 공식 아이콘 }
+k8s-secret: { name: Secret, source: Kubernetes 공식 아이콘 }
+ingress: { name: Ingress, source: Kubernetes 공식 아이콘 }
+node: { name: 노드, source: Kubernetes 공식 아이콘 }
+control-plane: { name: 쿠버네티스 제어부, source: Kubernetes 공식 아이콘 }
+server: { name: 서버, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+servers: { name: 서버 여러 대, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+vm: { name: 가상 머신, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+vcenter: { name: vCenter, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+nsx-manager: { name: NSX Manager, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+nsx-gateway: { name: NSX 게이트웨이, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+virtual-switch: { name: 가상 스위치, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+switch: { name: 스위치, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+router: { name: 라우터, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+firewall: { name: 방화벽, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+load-balancer: { name: 로드 밸런서, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+datastore: { name: 데이터스토어, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+disk: { name: 디스크, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+database: { name: 데이터베이스, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+database-server: { name: 데이터베이스 서버, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+user: { name: 사용자, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+group: { name: 팀, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+license: { name: 라이선스, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+cloud: { name: 클라우드, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+internet: { name: "외부망, 인터넷", source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+vmc-aws: { name: VMware Cloud on AWS, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+appliance: { name: 가상 어플라이언스, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+app: { name: 앱, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+template: { name: 템플릿 이미지, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+identity: { name: 신원, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+cog: { name: 컨트롤러, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+catalog: { name: 카탈로그, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+replication: { name: 복제, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+site-recovery: { name: 사이트 복구, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+carrier: { name: 통신사, source: VMware 구성도 아이콘(h0bbel/vmware-stencils) }
+package: { name: "설치 파일, 패키지", source: Lucide }
+package-check: { name: 검증된 패키지, source: Lucide }
+clipboard-check: { name: 정책 확인, source: Lucide }
+clipboard-list: { name: "계획, 정책", source: Lucide }
+file-code: { name: 설정 파일, source: Lucide }
+file-text: { name: 문서, source: Lucide }
+files: { name: 문서 여러 개, source: Lucide }
+file-search: { name: 문서 찾기, source: Lucide }
+file-x: { name: 막은 파일, source: Lucide }
+file-archive: { name: 압축 파일, source: Lucide }
+file-chart-column: { name: 보고서, source: Lucide }
+refresh-cw: { name: 상태 맞추기, source: Lucide }
+cable: { name: 네트워크 연장, source: Lucide }
+download: { name: 수집, source: Lucide }
+layout-dashboard: { name: 화면, source: Lucide }
+monitor: { name: 관리 화면, source: Lucide }
+terminal: { name: 명령줄, source: Lucide }
+scroll-text: { name: 기록, source: Lucide }
+chart-line: { name: 분석, source: Lucide }
+route: { name: 경로, source: Lucide }
+server-off: { name: 멈춘 서버, source: Lucide }
+sliders-horizontal: { name: 설정, source: Lucide }
+shield-ban: { name: 공격 차단, source: Lucide }
+shield-check: { name: "규정 준수, 확인", source: Lucide }
+shield-plus: { name: 검사와 치료, source: Lucide }
+scan-search: { name: 검사, source: Lucide }
+archive-restore: { name: 백업과 복구, source: Lucide }
+history: { name: 여러 시점, source: Lucide }
+message-circle-question-mark: { name: 질문, source: Lucide }
+bot: { name: 에이전트, source: Lucide }
+brain: { name: 모델, source: Lucide }
+library: { name: "목록, 저장소", source: Lucide }
+search: { name: 검색, source: Lucide }
+gpu: { name: GPU, source: Lucide }
+binary: { name: 벡터, source: Lucide }
+wrench: { name: 관리 작업, source: Lucide }
+vault: { name: 금고, source: Lucide }
+video: { name: 녹화, source: Lucide }
+activity: { name: 상태 관찰, source: Lucide }
+workflow: { name: 작업 흐름, source: Lucide }
+list-tree: { name: 순서와 조건, source: Lucide }
+circle-dollar-sign: { name: 예산, source: Lucide }
+arrow-left-right: { name: 연결, source: Lucide }
+square-kanban: { name: 일감, source: Lucide }
+container: { name: 컨테이너, source: Lucide }
+bug: { name: 취약점, source: Lucide }
+flask-conical: { name: 테스트, source: Lucide }
+code-xml: { name: 코드, source: Lucide }
+git-pull-request: { name: 변경 요청, source: Lucide }
+hammer: { name: 빌드, source: Lucide }
+badge-check: { name: "증명, 지원 확인", source: Lucide }
+network: { name: 일 나누기, source: Lucide }
+key: { name: 키, source: Lucide }
+eks: { name: Amazon EKS, source: Simple Icons }

@@ -5,6 +5,7 @@ weight: 4
 description: "Tanzu Application Platform(TAP) 공급망의 소스 테스트를 Tekton 기본 구성 대신 Jenkins와 연동하는 방법과 결과를 정리했습니다."
 aliases: ["/tap-jenkins/", "/ko/tap-jenkins/"]
 cover: /images/covers/tap-jenkins.png
+pic: jenkins
 tags: ["Tanzu", "TAP", "Jenkins", "CI/CD"]
 changed: "TAP 1.5.2 기준입니다. TAP 1.6부터 SOURCE_REVISION 형식이 달라져 Jenkinsfile에서 커밋을 잘라내는 부분을 바꿔야 합니다."
 lastmod: 2026-12-26T10:48:34+09:00

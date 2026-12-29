@@ -1,0 +1,8 @@
+{{- /* 구조 그림. data/pictures.yaml의 id를 받습니다. 그림이 없으면 아무것도 내지 않습니다. */ -}}
+{{- with index hugo.Data.pictures . -}}
+<figure class="fig"><div class="fg">
+  {{- range .rows }}{{ if or (reflect.IsSlice .) (reflect.IsMap .) }}{{ $rev := reflect.IsMap . }}{{ $row := . }}{{ if $rev }}{{ $row = .rev }}{{ end }}{{ $z := 0 }}{{ range $row }}{{ if reflect.IsMap . }}{{ $z = add $z 1 }}{{ end }}{{ end -}}
+  <div class="fr n{{ $z }}{{ if $rev }} rev{{ end }}">{{ range $row }}{{ if reflect.IsMap . }}{{ partial "picture-zone.html" . }}{{ else }}{{ partial "picture-link.html" . }}{{ end }}{{ end }}</div>
+  {{- else }}{{ partial "picture-link.html" . }}{{ end }}{{ end -}}
+</div><figcaption>{{ .alt }}</figcaption></figure>
+{{- end -}}

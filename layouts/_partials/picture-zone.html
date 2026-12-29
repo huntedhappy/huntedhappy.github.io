@@ -1,0 +1,4 @@
+{{- /* 그림의 칸 하나. in이 있으면 안에 칸을 더 넣습니다. */ -}}
+<div class="fz{{ if .me }} me{{ end }}" style="--w:{{ if .in }}{{ $k := 0 }}{{ range .in }}{{ $k = add $k (len .i) }}{{ end }}{{ add $k 1 }}{{ else }}{{ add (len .i) 1 }}{{ end }}"><p class="ft">{{ .t }}{{ with .s }}<small>{{ . }}</small>{{ end }}</p>
+{{- with .i }}<ul class="fi">{{ range . }}<li>{{ partialCached "pic.html" (index . 0) (index . 0) }}<span>{{ index . 1 }}</span></li>{{ end }}</ul>{{ end }}
+{{- with .in }}<div class="fn">{{ range . }}{{ partial "picture-zone.html" . }}{{ end }}</div>{{ end }}</div>

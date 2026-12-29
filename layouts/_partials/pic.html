@@ -1,0 +1,3 @@
+{{- /* 아이콘 하나. 이름은 data/pics.yaml에 있습니다. logo 폴더는 공식 로고(그대로 씀), line 폴더는 한 색 선 그림입니다. */ -}}
+{{- if not (index hugo.Data.pics .) }}{{ errorf "data/pics.yaml에 없는 아이콘입니다: %s" . }}{{ end -}}
+{{- with resources.GetMatch (printf "pics/logo/%s.*" .) }}{{ $r := . }}{{ if in (slice "jpeg" "png") .MediaType.SubType }}{{ $r = .Resize "160x" }}{{ end }}<img class="pic" src="{{ $r.RelPermalink }}" alt="" width="48" height="48" loading="lazy" decoding="async">{{ else }}{{ with resources.Get (printf "pics/line/%s.svg" .) }}{{ .Content | strings.TrimSpace | safeHTML }}{{ else }}{{ errorf "아이콘 파일이 없습니다: %s" . }}{{ end }}{{ end -}}

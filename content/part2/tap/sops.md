@@ -5,6 +5,7 @@ weight: 7
 description: "Tanzu Application Platform(TAP)을 GitOps 방식으로 설치하는 방법입니다. SOPS와 Age로 비밀 값을 암호화해 Git에서 배포하는 과정을 정리했습니다."
 aliases: ["/sops/", "/ko/sops/"]
 cover: /images/covers/sops.png
+pic: key
 tags: ["Tanzu", "TAP", "GitOps", "SOPS"]
 changed: "TAP 1.5 기준입니다. GitOps 설치는 1.12 문서에서도 아직 베타이며 운영 환경에는 쓰지 말라고 안내합니다. registry.tanzu.vmware.com은 2024년 7월 29일에 닫혔습니다. 지금은 Broadcom 저장소(tanzu.packages.broadcom.com)에서 이미지를 받아 자기 저장소로 옮긴 뒤 설치해야 합니다."
 lastmod: 2026-12-26T10:48:34+09:00

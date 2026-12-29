@@ -1,0 +1,2 @@
+{{- /* 주제 카드의 아이콘. data/categories.yaml의 pic이 목록이면 들어 있는 제품을 모아 보여 줍니다. */ -}}
+{{- if reflect.IsSlice .pic }}<span class="pcs n{{ len .pic }}">{{ range .pic }}<span class="pc" title="{{ (index hugo.Data.pics .).name }}">{{ partial "pic.html" . }}</span>{{ end }}</span>{{ else }}<span class="pc">{{ partial "pic.html" .pic }}</span>{{ end -}}

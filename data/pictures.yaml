@@ -1,0 +1,566 @@
+# 제품 페이지의 구조 그림입니다. 제품 id마다 하나, 세부 항목은 "제품/항목"으로 적습니다.
+# 내용은 data/products의 how, architecture, sections에 적은 것만 씁니다. 제품 설명을 고치면 여기도 함께 봅니다.
+# icon: 제품 카드와 제목 옆에 나오는 아이콘 / alt: 그림을 한 문장으로 설명한 글(그림 아래에 나옵니다)
+# rows: 위에서 아래로 한 줄씩. 줄이 글자면 위아래를 잇는 화살표, 목록이면 왼쪽에서 오른쪽으로 놓습니다.
+#   목록 안의 글자는 옆으로 잇는 화살표입니다. 앞에 <>를 붙이면 양쪽, ^를 붙이면 위쪽 화살표입니다.
+#   위아래 화살표는 가운데 칸을 가리킵니다. 오른쪽 끝 칸을 가리키려면 >를 더 붙입니다(>실행, ^>전달).
+#   rev: 넓은 화면에서는 오른쪽에서 왼쪽으로, 좁은 화면에서는 위에서 아래로 놓는 줄. 화살표는 앞 칸을 가리킵니다.
+#   칸: t 이름, s 짧은 설명, me 이 제품이면 true(파란 칸), i [아이콘, 이름] 목록, in 안에 넣을 칸 목록
+# 아이콘 이름은 data/pics.yaml에 있습니다. 이름이 있는 제품과 기술은 그 공식 아이콘만 쓰고, 뜻이 맞는 것이 없으면 새로 넣습니다.
+
+# ── VMware ──
+vcf:
+  icon: vcf
+  alt: VCF Operations와 VCF Automation 한 벌이 여러 Instance를 관리합니다. Instance는 관리 도메인 하나와 업무용 워크로드 도메인으로 이루어집니다.
+  rows:
+    - - { t: VCF Fleet, s: 한 벌의 관리 도구가 맡는 전체 범위, me: true, i: [[operations, VCF Operations], [automation, VCF Automation]] }
+    - 관리
+    - - t: VCF Instance
+        s: 설치 단위. 하나 이상 둡니다
+        me: true
+        in:
+          - { t: 관리 도메인, s: VCF를 움직이는 구성요소, i: [[vcf, SDDC Manager], [vcenter, vCenter], [nsx-manager, NSX Manager], [servers, ESX]] }
+          - { t: 워크로드 도메인, s: 업무용. 필요한 만큼 추가, i: [[vm, 가상 머신], [kubernetes, 쿠버네티스], [vcenter, vCenter], [servers, ESX]] }
+vcf/installer:
+  alt: 처음 설치할 때 쓰는 도구입니다. 관리 도메인을 새로 만들거나 이미 쓰던 vCenter 환경을 VCF로 전환합니다.
+  rows:
+    - - { t: VCF Installer, me: true, i: [[appliance, 설치 도구], [package, 설치 파일]] }
+      - 둘 중 하나
+      - { t: 결과, i: [[servers, 새 관리 도메인], [vcenter, 기존 vCenter 전환]] }
+vcf/lifecycle:
+  alt: 관리 구성요소는 Fleet 단위로, 핵심 구성요소는 Instance 단위로 업데이트합니다.
+  rows:
+    - - { t: VCF Operations, me: true, i: [[package, 설치 파일], [clipboard-check, 업데이트 계획]] }
+      - 업데이트
+      - { t: Fleet 단위, i: [[operations, VCF Operations], [automation, VCF Automation]] }
+      - { t: Instance 단위, i: [[vcenter, vCenter], [nsx, NSX], [server, ESX]] }
+vcf/hcx:
+  alt: 가상 머신을 켜 둔 채로 옮기고, 네트워크를 늘려 IP 주소를 그대로 쓰게 합니다.
+  rows:
+    - - { t: 기존 사이트나 클러스터, i: [[vm, 가상 머신]] }
+      - 켜 둔 채 이동
+      - { t: HCX, me: true, i: [[hcx, 이동 작업], [cable, 네트워크 연장]] }
+      - 같은 IP로 실행
+      - { t: 새 사이트나 클러스터, i: [[vm, 가상 머신]] }
+vvf:
+  icon: vsphere
+  alt: vCenter가 서버와 가상 머신을 관리하고 VCF Operations가 상태를 봅니다. NSX와 VCF Automation은 들어 있지 않습니다.
+  rows:
+    - - { t: 운영과 라이선스, me: true, i: [[operations, VCF Operations for VVF], [license, 라이선스 서버]] }
+      - { t: 제어, me: true, i: [[vcenter, vCenter]] }
+    - 관리
+    - - { t: 실행, me: true, i: [[vm, 가상 머신], [vks, VKS(필요하면)], [servers, ESX 클러스터], [vsan, vSAN]] }
+vcfe:
+  icon: vcf
+  alt: 관리 도구는 본사에 두고, 현장의 작은 서버에서 가상 머신과 쿠버네티스를 실행합니다.
+  rows:
+    - - { t: 본사, i: [[operations, VCF Operations], [automation, VCF Automation], [vcenter, vCenter]] }
+      - <>지연 300ms, 10Mbps 조건
+      - t: 현장
+        s: 지점, 매장, 공장
+        me: true
+        in:
+          - { t: 1노드, i: [[server, ESX 1대]] }
+          - { t: 3노드, i: [[servers, ESX 3대], [vsan, vSAN]] }
+vcfe/edge-architecture:
+  alt: 공식 설계 문서에 나오는 네 가지 구성입니다. 이 밖에 2노드 vSAN 구성도 있습니다.
+  rows:
+    - - { t: 1노드, me: true, i: [[server, ESX 1대]] }
+      - { t: 2노드, me: true, i: [[server, ESX], [server, ESX], [datastore, 외부 스토리지]] }
+      - { t: 3노드, me: true, i: [[servers, ESX 3대], [vsan, vSAN]] }
+      - { t: 4노드, me: true, i: [[servers, ESX 4대], [vcf, VCF 한 벌]] }
+vcf-operations:
+  icon: operations
+  alt: 각 현장의 Cloud proxy가 지표와 로그를 모아 오면, VCF Operations가 분석해 화면과 경보로 보여 줍니다.
+  rows:
+    - - { t: 대상, i: [[vcenter, vCenter], [servers, ESX], [vsan, vSAN], [nsx, NSX], [vks, VKS]] }
+      - 지표와 로그
+      - { t: Cloud proxy, me: true, i: [[download, 수집]] }
+      - 전달
+      - { t: VCF Operations, me: true, i: [[database, 저장과 분석], [layout-dashboard, 화면과 경보]] }
+vcf-automation:
+  icon: automation
+  alt: 사용자가 신청하면 정책과 승인을 거쳐 Supervisor와 NSX가 실제 자원을 만듭니다.
+  rows:
+    - - { t: 사용자, i: [[layout-dashboard, 조직 포털], [terminal, 명령줄], [terraform, Terraform]] }
+      - 신청
+      - { t: VCF Automation, me: true, i: [[catalog, 카탈로그], [clipboard-check, 정책과 승인]] }
+      - 통과한 신청
+      - { t: Supervisor와 NSX, i: [[vm, 가상 머신], [kubernetes, 쿠버네티스], [nsx, 네트워크]] }
+    - ">실행"
+    - - { t: vSphere와 vSAN, i: [[servers, ESX 서버], [vsan, 스토리지]] }
+vcf-operations-for-networks:
+  icon: operations
+  alt: 스위치와 방화벽이 보낸 통신 기록을 모아 경로와 앱 묶음, 추천 규칙을 계산합니다.
+  rows:
+    - - { t: 대상, i: [[vcenter, vCenter], [nsx, NSX], [virtual-switch, 가상 스위치], [switch, 물리 스위치], [firewall, 방화벽]] }
+      - "IPFIX, NetFlow"
+      - { t: 수집기, me: true, i: [[scroll-text, 통신 기록과 설정]] }
+      - 전달
+      - { t: 플랫폼, me: true, i: [[chart-line, 분석], [route, 경로와 추천 규칙]] }
+vsphere:
+  icon: vsphere
+  alt: vCenter가 ESX 여러 대를 클러스터로 묶고, 가상 머신은 켜 둔 채 서버 사이를 옮겨 다닙니다.
+  rows:
+    - - { t: vCenter, s: "클러스터, 권한, 배치 관리", me: true, i: [[vcenter, 관리 서버]] }
+    - 관리
+    - - { t: ESX 1, me: true, i: [[vm, 가상 머신], [server, 서버]] }
+      - <>vMotion
+      - { t: ESX 2, me: true, i: [[vm, 가상 머신], [server, 서버]] }
+    - 함께 씀
+    - - { t: 공유 스토리지, s: vSAN이나 외부 스토리지, i: [[datastore, 데이터스토어]] }
+vsphere/vmotion:
+  alt: 실행 중인 가상 머신을 끄지 않고 다른 ESX로 옮깁니다. 디스크를 옮기는 것은 Storage vMotion입니다.
+  rows:
+    - - { t: ESX 1, i: [[server, 옮기기 전]] }
+      - 켜 둔 채 이동
+      - { t: ESX 2, me: true, i: [[vm, 실행 중인 가상 머신], [server, 옮긴 뒤]] }
+vsphere/ha-drs:
+  alt: HA는 서버가 멈췄을 때, DRS는 한 서버에 부하가 몰렸을 때 움직입니다.
+  rows:
+    - - { t: "HA: 서버가 멈춤", i: [[server-off, 멈춘 서버]] }
+      - 다시 켬
+      - { t: 다른 서버, me: true, i: [[vm, 다시 켠 가상 머신], [server, ESX]] }
+    - - { t: "DRS: 부하가 몰림", i: [[vm, 가상 머신], [server, 바쁜 서버]] }
+      - 옮겨 나눔
+      - { t: 여유 있는 서버, me: true, i: [[vm, 옮긴 가상 머신], [server, ESX]] }
+vsan:
+  icon: vsan
+  alt: 서버마다 달린 디스크를 모아 저장소 하나처럼 보여 주고, 데이터는 정책대로 여러 서버에 나눠 둡니다.
+  rows:
+    - - { t: 가상 머신, s: 디스크마다 정책을 고름, i: [[vm, 가상 머신], [clipboard-list, 스토리지 정책]] }
+    - 저장
+    - - t: vSAN 데이터스토어
+        s: 클러스터 전체가 한 저장소로 보임
+        me: true
+        in:
+          - { t: ESX 1, i: [[server, 서버], [disk, 디스크]] }
+          - { t: ESX 2, i: [[server, 서버], [disk, 디스크]] }
+          - { t: ESX 3, i: [[server, 서버], [disk, 디스크]] }
+
+# ── 쿠버네티스 ──
+supervisor:
+  icon: kubernetes
+  alt: 개발팀이 YAML로 요청하면 Supervisor가 정해 둔 한도 안에서 가상 머신과 쿠버네티스를 만듭니다.
+  rows:
+    - - { t: 개발팀, i: [[user, 개발자], [file-code, YAML]] }
+      - 요청
+      - { t: Supervisor 제어부, s: 제어용 가상 머신 1대 또는 3대, me: true, i: [[refresh-cw, 원하는 상태로 맞춤]] }
+      - 만들기
+      - { t: vSphere Namespace, s: 팀마다 정한 한도와 권한, me: true, i: [[vm, 가상 머신], [pod, vSphere Pod], [vks, VKS 클러스터]] }
+    - ">실행"
+    - - { t: ESX 클러스터, i: [[servers, ESX 서버], [datastore, 공유 스토리지]] }
+supervisor/supervisor-services:
+  alt: 관리자가 한 번 설치하면 여러 팀이 함께 씁니다. Argo CD와 Secret Store는 VVF에 없습니다.
+  rows:
+    - - { t: Supervisor Services, s: 한 번 설치, me: true, i: [[harbor, Harbor], [contour, Contour], [argo-cd, Argo CD], [k8s-secret, Secret Store], [vks, VKS]] }
+      - 함께 씀
+      - { t: 네임스페이스, i: [[group, A팀], [group, B팀]] }
+vks:
+  icon: vks
+  alt: 클러스터 정의를 보내면 VKS가 준비된 이미지로 가상 머신을 만들어 클러스터 하나로 묶습니다.
+  rows:
+    - - { t: 사용자, i: [[user, 개발자], [file-code, 클러스터 정의]] }
+      - 요청
+      - { t: VKS, s: Supervisor에서 실행, me: true, i: [[refresh-cw, 만들고 맞춤], [template, VKr 이미지]] }
+      - 만들기
+      - { t: 워크로드 클러스터, me: true, i: [[control-plane, 제어부], [node, 작업 노드], [pod, 앱]] }
+    - ">실행"
+    - - { t: vSphere, i: [[vm, 가상 머신 실행], [virtual-switch, 네트워크], [datastore, 스토리지]] }
+vks/cluster-api:
+  alt: 컨트롤러가 적어 둔 모양과 실제 클러스터를 계속 비교해 맞춥니다.
+  rows:
+    - - { t: 원하는 모양, i: [[file-code, YAML]] }
+      - 읽기
+      - { t: Cluster API 컨트롤러, me: true, i: [[refresh-cw, 비교하고 맞춤]] }
+      - <>상태 확인과 수정
+      - { t: 실제 클러스터, i: [[kubernetes, 제어부와 노드]] }
+tkg:
+  icon: tanzu
+  alt: 전용 관리 클러스터가 Cluster API로 다른 클러스터를 만듭니다. 앱은 관리 클러스터에 올리지 않습니다.
+  rows:
+    - - { t: 관리자, i: [[terminal, Tanzu CLI]] }
+      - 명령
+      - { t: 관리 클러스터, me: true, i: [[kubernetes, Cluster API]] }
+      - 만들기
+      - { t: 워크로드 클러스터, s: 앱이 올라가는 곳, me: true, i: [[kubernetes, 클러스터 A], [kubernetes, 클러스터 B]] }
+
+# ── 네트워크 ──
+nsx:
+  icon: nsx
+  alt: NSX Manager가 정한 네트워크를 각 ESX의 가상 스위치가 처리합니다. 물리 스위치는 그 안의 네트워크를 몰라도 됩니다.
+  rows:
+    - - { t: NSX Manager, s: 네트워크를 정의하는 곳, me: true, i: [[nsx-manager, 제어부]] }
+    - 설정 전달
+    - - { t: ESX 1, me: true, i: [[vm, 가상 머신], [virtual-switch, 가상 스위치]] }
+      - <>터널
+      - { t: ESX 2, me: true, i: [[vm, 가상 머신], [virtual-switch, 가상 스위치]] }
+      - <>외부 통신
+      - { t: Edge 또는 VNA, s: "외부 연결, NAT", me: true, i: [[nsx-gateway, 게이트웨이]] }
+    - 연결
+    - - { t: 물리 네트워크, i: [[switch, 스위치], [router, 라우터], [internet, 외부망]] }
+nsx/nsx-vpc:
+  alt: VPC끼리의 통신과 외부 연결은 Transit Gateway가 맡습니다. VPC 하나는 Transit Gateway 하나에만 연결됩니다.
+  rows:
+    - - { t: VPC A, i: [[vm, 서브넷의 가상 머신]] }
+      - <>
+      - { t: Transit Gateway, me: true, i: [[nsx-gateway, VPC와 외부를 연결]] }
+      - <>
+      - { t: VPC B, i: [[vm, 서브넷의 가상 머신]] }
+    - <>외부 연결
+    - - { t: 외부망, i: [[internet, 사내망이나 인터넷]] }
+avi:
+  icon: avi
+  alt: 사용자 요청은 Service Engine이 받아 서버로 나눕니다. Controller는 설정과 분석만 맡고 사용자 트래픽은 지나가지 않습니다.
+  rows:
+    - - { t: Avi Controller, s: 3노드로 묶는 제어부, me: true, i: [[sliders-horizontal, 설정], [chart-line, 분석]] }
+    - <>설정과 처리 기록
+    - - { t: 사용자, i: [[user, 요청]] }
+      - 접속
+      - { t: Service Engine, s: 하나가 멈추면 다른 것이 이어받음, me: true, i: [[load-balancer, 부하 분산], [shield-ban, 공격 차단]] }
+      - 나눠 보냄
+      - { t: 애플리케이션, i: [[server, 서버], [pod, 파드]] }
+avi/ako:
+  alt: AKO는 클러스터 안에서 설정만 옮기고, 실제 트래픽은 클러스터 밖의 Service Engine이 처리합니다.
+  rows:
+    - - { t: 쿠버네티스 설정, i: [[kubernetes, "Service, Ingress, Gateway"]] }
+      - 읽기
+      - { t: AKO, s: 파드로 실행, me: true, i: [[pod, AKO 파드]] }
+      - 등록
+      - { t: Avi, i: [[sliders-horizontal, Controller], [load-balancer, Service Engine]] }
+avi/waf:
+  alt: 요청 내용을 검사해 SQL 삽입 같은 공격을 막고 나머지만 앱으로 보냅니다.
+  rows:
+    - - { t: 들어오는 요청, i: [[user, 사용자], [internet, 인터넷]] }
+      - 검사
+      - { t: WAF, s: Service Engine에서 동작, me: true, i: [[shield-ban, 공격 차단]] }
+      - 통과한 요청
+      - { t: 웹 앱, i: [[app, 앱]] }
+
+# ── 보안 ──
+hyperarmor:
+  icon: hyperarmor
+  alt: ESX마다 넣은 에이전트가 규칙대로 막습니다. 가상 머신 안에는 설치하지 않습니다.
+  rows:
+    - - { t: Management Console, s: 가상 머신으로 설치, me: true, i: [[monitor, 관리 화면], [clipboard-list, 그룹과 정책]] }
+    - "<>>정책과 결과"
+    - - { t: ESX로 들어오는 시도, i: [[terminal, SSH 로그인], [file-x, 승인하지 않은 파일]] }
+      - 규칙대로 판단
+      - { t: HyperArmor Agent, s: ESX마다 설치, me: true, i: [[server, ESX 1], [server, ESX 2], [server, ESX 3]] }
+vdefend:
+  icon: vdefend
+  alt: 구역 경계는 Gateway Firewall이, 가상 머신 사이는 ESX 안의 Distributed Firewall이 검사합니다.
+  rows:
+    - - { t: NSX Manager, i: [[nsx-manager, 그룹과 규칙]] }
+    - 규칙 전달
+    - - { t: 외부망, i: [[internet, 밖에서 온 통신]] }
+      - 검사
+      - { t: Gateway Firewall, s: 구역 경계와 외부망 앞, me: true, i: [[nsx-gateway, NSX Edge]] }
+      - 통과
+      - { t: Distributed Firewall, s: ESX 안에서 가상 머신마다, me: true, i: [[vm, 가상 머신], [distributed-firewall, 검사], [vm, 가상 머신]] }
+    - 통신 기록
+    - - { t: Security Services Platform, s: 따로 설치하는 분석 서버, me: true, i: [[scan-search, 이상 통신 찾기], [atp, 흐름 분석과 NDR]] }
+vdefend/distributed-firewall:
+  alt: 가상 머신의 네트워크 카드 앞에서 검사하므로 같은 네트워크 안의 통신도 막을 수 있습니다.
+  rows:
+    - - { t: 가상 머신 A, i: [[vm, 웹 서버]] }
+      - 통신 시작
+      - { t: Distributed Firewall, s: ESX 안에서 검사, me: true, i: [[distributed-firewall, 규칙]] }
+      - 허용된 통신
+      - { t: 가상 머신 B, i: [[database-server, DB 서버]] }
+vdefend/gateway-firewall:
+  alt: 구역 경계를 지나는 통신을 검사합니다. VVF에서는 쓸 수 없습니다.
+  rows:
+    - - { t: 다른 구역이나 외부망, i: [[internet, 밖]] }
+      - 검사
+      - { t: Gateway Firewall, s: NSX Edge에서 동작, me: true, i: [[firewall, 경계]] }
+      - 허용된 통신
+      - { t: 보호할 구역, i: [[vm, 가상 머신], [server, 물리 서버]] }
+ccm:
+  icon: salt
+  alt: 서버의 설정이 바뀌면 바로 Salt Master에 알려지고, Master가 정해 둔 상태로 되돌립니다.
+  rows:
+    - - { t: 관리자, i: [[user, 기준 정하기]] }
+      - 접속
+      - { t: Salt Server, me: true, i: [[file-chart-column, 화면과 보고서]] }
+      - 정책
+      - { t: Salt Master, me: true, i: [[salt, 작업을 내리는 제어부]] }
+      - <>변경 알림과 되돌리기
+      - { t: 서버, s: 안에 Salt Minion 설치, i: [[linux, Linux], [windows, Windows], [apple, macOS]] }
+
+# ── 복구 ──
+vcf-disaster-recovery:
+  icon: site-recovery
+  alt: 평소에는 가상 머신을 복제해 두고, 사고가 나면 복구 계획대로 복구 사이트에서 켭니다.
+  rows:
+    - - { t: Protection and Recovery, s: 두 사이트에 설치, me: true, i: [[clipboard-list, 복구 계획], [site-recovery, 시험과 복구]] }
+    - ">복구 실행"
+    - - { t: 보호 사이트, i: [[vm, 업무용 가상 머신], [datastore, 스토리지]] }
+      - 복제
+      - { t: 복구 사이트, i: [[replication, 순서대로 켜는 복제본], [datastore, 스토리지]] }
+live-recovery:
+  icon: live-recovery
+  alt: 지울 수 없는 스냅샷에서 시점을 고르고, 격리된 클린룸에서 검사한 뒤 깨끗한 것만 되돌립니다.
+  rows:
+    - - { t: 보호 사이트, i: [[vm, 업무용 가상 머신]] }
+      - 스냅샷
+      - { t: 스냅샷 보관, s: vSAN ESA 필요, me: true, i: [[history, 지울 수 없는 시점들]] }
+      - 시점 선택
+      - { t: 클린룸, s: NSX VPC로 격리, me: true, i: [[shield-plus, 켜서 검사와 치료]] }
+      - 깨끗한 것만
+      - { t: 운영 환경, i: [[vm, 되살린 가상 머신]] }
+live-recovery-cloud:
+  icon: live-recovery
+  alt: 사내 가상 머신을 클라우드 저장소에 복제해 두고, 사고가 나면 VMware Cloud on AWS에서 켭니다.
+  rows:
+    - - { t: 관리 화면, s: Orchestrator, me: true, i: [[clipboard-list, 복구 계획과 검사]] }
+    - 관리
+    - - { t: 사내 vSphere, i: [[vm, 가상 머신], [appliance, 연결용 가상 머신]] }
+      - 암호화해 전송
+      - { t: 클라우드 저장소, me: true, i: [[history, 여러 시점의 복제본]] }
+      - 사고가 나면
+      - { t: VMware Cloud on AWS, me: true, i: [[vmc-aws, 복구 환경], [vm, 켠 가상 머신]] }
+advanced-cyber-compliance:
+  icon: shield-check
+  alt: 한 제품으로 팔던 두 기능이 지금은 각각 다른 제품으로 나뉘었습니다.
+  rows:
+    - - { t: 이전 제품, me: true, i: [[shield-check, Advanced Cyber Compliance]] }
+      - 둘로 나뉨
+      - { t: 규정 준수, i: [[salt, Compliance and Configuration Management]] }
+      - { t: 사이버 복구, i: [[live-recovery, VMware Live Recovery]] }
+
+# ── AI ──
+private-ai-services:
+  icon: private-ai
+  alt: 에이전트가 질문과 가까운 문서 조각을 찾아 모델에 함께 넘기고, 모델이 그 내용을 바탕으로 답합니다.
+  rows:
+    - - { t: 사용자, i: [[message-circle-question-mark, 질문]] }
+      - <>질문과 답
+      - { t: Agent Builder, s: "모델, 지침, 문서 검색을 묶음", me: true, i: [[bot, 에이전트]] }
+      - <>모델과 검색
+      - t: 모델과 문서
+        me: true
+        in:
+          - { t: 모델, i: [[brain, Model Runtime], [library, Model Store]] }
+          - { t: 문서 검색, i: [[search, Data Indexing and Retrieval], [postgresql, PostgreSQL]] }
+    - 실행
+    - - { t: Supervisor와 VKS, i: [[kubernetes, 쿠버네티스], [gpu, GPU가 있는 ESX]] }
+private-ai-services/model-runtime:
+  alt: 저장소의 모델을 불러와 실행하고 API로 내보냅니다.
+  rows:
+    - - { t: Model Store, i: [[harbor, Harbor의 모델]] }
+      - 불러오기
+      - { t: Model Runtime, s: "vLLM, llama.cpp, Infinity", me: true, i: [[brain, 모델 실행]] }
+      - <>API
+      - { t: 사용하는 곳, i: [[bot, 에이전트], [app, 앱]] }
+private-ai-services/data-indexing:
+  alt: 위는 문서를 미리 준비하는 과정, 아래는 질문이 들어왔을 때의 과정입니다.
+  rows:
+    - - { t: 사내 문서, i: [[files, 문서]] }
+      - 조각내기
+      - { t: 벡터로 바꾸기, me: true, i: [[binary, 숫자 배열]] }
+      - 저장
+      - { t: PostgreSQL, s: pgvector 사용, i: [[postgresql, 벡터 저장]] }
+    - - { t: 질문, i: [[user, 사용자]] }
+      - 찾기
+      - { t: 가까운 조각 찾기, me: true, i: [[file-search, 관련 문서]] }
+      - 함께 넘김
+      - { t: 모델, i: [[brain, 답 만들기]] }
+private-ai-foundation:
+  icon: nvidia
+  alt: 카탈로그에서 신청하면 가상 머신이나 VKS 클러스터가 만들어지고 NVIDIA GPU가 붙습니다.
+  rows:
+    - - { t: 사용자, i: [[user, 개발자], [catalog, AI 카탈로그]] }
+      - 신청
+      - { t: 실행 환경, me: true, i: [[vm, 딥러닝 가상 머신], [vks, GPU가 달린 VKS]] }
+    - "^>GPU 연결"
+    - - { t: NVIDIA 소프트웨어, me: true, i: [[nvidia, GPU Operator], [nvidia, vGPU 드라이버]] }
+    - 바탕
+    - - { t: 하드웨어, i: [[servers, ESX 서버], [gpu, NVIDIA GPU]] }
+private-ai-foundation/gpu-vgpu:
+  alt: vGPU는 한 장을 여러 가상 머신이 나눠 쓰고, 직접 연결은 한 대가 통째로 씁니다.
+  rows:
+    - - { t: vGPU, s: 나눠 쓰기. vMotion 가능, me: true, i: [[vm, 가상 머신 1], [vm, 가상 머신 2], [vm, 가상 머신 3], [gpu, GPU 한 장]] }
+      - { t: 직접 연결, s: 통째로 쓰기. 옮기려면 끄기, i: [[vm, 가상 머신], [gpu, GPU 한 장]] }
+data-services-manager:
+  icon: database
+  alt: 사용자가 신청하면 자원 정책 안에서 데이터베이스를 만들고, 그 뒤의 백업과 패치도 이어서 맡습니다.
+  rows:
+    - - { t: 사용자, i: [[user, 신청], [monitor, "화면, API"]] }
+      - "종류, 버전, 크기"
+      - { t: Data Services Manager, me: true, i: [[wrench, "만들기, 백업, 패치"], [clipboard-list, 자원 정책]] }
+      - <>생성과 관리
+      - { t: 데이터베이스 가상 머신, s: 한 대 또는 세 대, i: [[postgresql, PostgreSQL], [mysql, MySQL], [sql-server, SQL Server]] }
+
+# ── 다른 Broadcom 제품 ──
+agentminder:
+  icon: bot
+  alt: 에이전트의 모든 요청은 AI Gateway를 지나고, 정책이 허용한 것만 도구로 넘어갑니다.
+  rows:
+    - - { t: AI 에이전트, i: [[bot, 신원과 임무 제시]] }
+      - 도구 호출
+      - { t: AI Gateway, me: true, i: [[shield-check, 확인과 기록]] }
+      - 허용된 것만
+      - { t: 도구, i: [[mcp, MCP 서버], [app, 사내 시스템]] }
+    - <>허용할지 확인
+    - - { t: 정책 판단과 관리, s: Kubernetes나 OpenShift에 설치, me: true, i: [[clipboard-list, 정책과 임무], [identity, 에이전트 신원]] }
+privileged-access-management:
+  icon: vault
+  alt: 관리자가 PAM에 로그인해 대상을 고르면, PAM이 금고의 비밀번호로 대신 접속합니다.
+  rows:
+    - - { t: 요청하는 쪽, i: [[user, 관리자], [terminal, 스크립트]] }
+      - 로그인
+      - { t: PAM 어플라이언스, me: true, i: [[vault, 비밀번호 금고], [clipboard-check, 정책 확인], [video, 작업 녹화]] }
+      - 대신 접속
+      - { t: 대상, i: [[servers, 서버], [switch, 네트워크 장비], [cloud, 클라우드]] }
+network-observability:
+  icon: activity
+  alt: 사내망은 DX NetOps가, 바깥 경로는 AppNeta가 재고 결과를 NetOps Portal 한 화면에 모읍니다.
+  rows:
+    - - { t: 사내망, i: [[router, 라우터], [switch, 스위치]] }
+      - 성능과 장애
+      - { t: DX NetOps, s: 사내에 설치, me: true, i: [[activity, 장비 분석]] }
+    - - { t: 바깥 경로, i: [[carrier, 통신사], [cloud, 클라우드]] }
+      - 경로 측정
+      - { t: AppNeta, s: 곳곳에 측정 지점, me: true, i: [[route, 경로 분석]] }
+    - ">한 화면에 모음"
+    - - { t: NetOps Portal, me: true, i: [[layout-dashboard, 대시보드], [file-chart-column, 보고서]] }
+automic-automation:
+  icon: workflow
+  alt: 엔진이 순서와 조건을 보고 에이전트에 실행을 지시하고, 결과를 받아 다음 작업을 정합니다.
+  rows:
+    - - { t: Automic Web Interface, me: true, i: [[workflow, 작업 흐름 만들기]] }
+      - 정의
+      - { t: Automation Engine, me: true, i: [[list-tree, 순서와 조건 판단], [scroll-text, 작업 기록]] }
+      - <>실행 지시와 결과
+      - { t: 에이전트를 둔 곳, i: [[servers, 서버], [app, ERP 같은 프로그램]] }
+valueops:
+  icon: square-kanban
+  alt: ConnectALL이 경영 쪽 계획과 개발 쪽 일감을 맞추고, Insights가 모인 데이터를 지표로 보여 줍니다.
+  rows:
+    - - { t: Clarity, s: 경영, me: true, i: [[circle-dollar-sign, 투자와 예산]] }
+      - <>
+      - { t: ConnectALL, s: 연결, me: true, i: [[arrow-left-right, 데이터 맞추기]] }
+      - <>
+      - { t: Rally, s: 개발, me: true, i: [[square-kanban, 일감과 진행]] }
+    - 모인 데이터
+    - - { t: Insights, me: true, i: [[chart-line, 지표 화면]] }
+
+# ── Tanzu ──
+tanzu-platform:
+  icon: tanzu
+  alt: 개발자가 cf push를 하면 빌드부터 실행까지 플랫폼이 맡고, 사용자 요청은 Gorouter가 앱으로 보냅니다.
+  rows:
+    - - { t: 플랫폼 팀, me: true, i: [[tanzu, Tanzu Hub], [tanzu, Tanzu Operations Manager]] }
+    - 설치와 관리
+    - - { t: 개발자, i: [[user, 개발자], [cloud-foundry, cf push]] }
+      - 소스
+      - { t: 빌드, me: true, i: [[buildpacks, 빌드팩]] }
+      - 띄우기
+      - { t: 앱 실행, s: Diego Cell, me: true, i: [[container, 컨테이너]] }
+    - ^>앱으로 전달
+    - rev:
+        - { t: Gorouter, me: true, i: [[router, 앱 찾기]] }
+        - 전달
+        - { t: 로드 밸런서, i: [[load-balancer, 부하 분산]] }
+        - 접속
+        - { t: 사용자, i: [[user, 앱 사용자]] }
+tanzu-hub:
+  icon: tanzu
+  alt: 여러 실행 환경의 앱 정보를 모으고, Broadcom의 취약점 분석 결과를 내 환경의 버전과 맞춰 보여 줍니다.
+  rows:
+    - - { t: 모으는 곳, i: [[tanzu, foundation], [vcf, VCF], [library, 라이브러리 목록]] }
+      - "앱, 지표, 로그"
+      - { t: Tanzu Hub, me: true, i: [[tanzu, 모아서 맞춰 보기]] }
+      - 보여 줌
+      - { t: 화면, me: true, i: [[activity, 앱 상태], [bug, 취약점]] }
+    - ^취약점 분석 결과
+    - - { t: Broadcom, i: [[file-text, Tanzu 구성요소 분석]] }
+tanzu-application-platform:
+  icon: tanzu
+  alt: 소스가 바뀌거나 바탕 이미지에 패치가 나오면 같은 과정을 다시 거쳐 새 이미지를 배포합니다.
+  rows:
+    - - { t: 개발자, i: [[user, 개발자], [git, Git 소스]] }
+      - 작업 정의
+      - { t: 공급망, me: true, i: [[flask-conical, 테스트], [container, 이미지 빌드], [scan-search, 취약점 검사]] }
+      - 배포
+      - { t: 쿠버네티스, i: [[pod, 앱]] }
+tanzu-data-intelligence:
+  icon: tanzu
+  alt: 데이터를 받아 저장하고 분석하는 흐름입니다. 모두 써야 하는 것은 아닙니다.
+  rows:
+    - - { t: 수집, me: true, i: [[workflow, Data Flow], [rabbitmq, RabbitMQ]] }
+      - 저장
+      - { t: 저장, me: true, i: [[postgresql, Postgres], [mysql, MySQL], [datastore, Data Lake]] }
+      - 분석
+      - { t: 분석, me: true, i: [[tanzu, Greenplum]] }
+    - 빨리 답해야 하는 데이터
+    - - { t: 빠른 조회, s: 메모리에 보관, me: true, i: [[tanzu, GemFire], [valkey, Valkey]] }
+tanzu-data-intelligence/greenplum:
+  alt: 코디네이터가 일을 나눠 주면 세그먼트가 각자 가진 데이터를 동시에 계산합니다.
+  rows:
+    - - { t: 사용자, i: [[user, SQL 질의]] }
+      - <>질의와 결과
+      - { t: 코디네이터, me: true, i: [[network, 일 나누기]] }
+      - <>동시에 계산
+      - { t: 세그먼트, me: true, i: [[database, 데이터 1], [database, 데이터 2], [database, 데이터 3]] }
+application-advisor:
+  icon: tanzu
+  alt: 저장소의 의존성을 읽어 올릴 순서를 정하고, 고친 코드를 변경 요청으로 올립니다.
+  rows:
+    - - { t: Git 저장소, i: [[spring, Spring 앱 소스]] }
+      - 의존성 읽기
+      - { t: Application Advisor, me: true, i: [[clipboard-list, 업그레이드 계획], [code-xml, 코드 고치기]] }
+      - 변경 요청
+      - { t: 개발자, i: [[git-pull-request, 검토하고 합치기]] }
+tanzu-build-service:
+  icon: tanzu
+  alt: 소스, 빌드팩, 바탕 이미지 가운데 하나가 바뀌면 이미지를 다시 만듭니다.
+  rows:
+    - - { t: 소스, i: [[git, Git 저장소], [file-archive, 압축 파일]] }
+      - 가져오기
+      - { t: Tanzu Build Service, s: 쿠버네티스에서 실행, me: true, i: [[cog, kpack], [buildpacks, 빌드팩]] }
+      - 올리기
+      - { t: 이미지 저장소, i: [[container, 컨테이너 이미지]] }
+
+# ── TrueSource ──
+truesource-spring-enterprise:
+  icon: spring
+  alt: 연장 지원 버전의 라이브러리를 사내 저장소를 거쳐 받습니다. 개발자는 쓰던 빌드 도구를 그대로 씁니다.
+  rows:
+    - - { t: Spring Enterprise 저장소, me: true, i: [[spring, 연장 지원 라이브러리]] }
+      - 토큰으로 연결
+      - { t: 사내 저장소, i: [[jfrog, Artifactory], [sonatype, Nexus]] }
+      - 받기
+      - { t: 개발, i: [[user, 개발자], [spring, Spring 앱]] }
+    - ^>버전 올리기
+    - - { t: 함께 쓰는 도구, me: true, i: [[tanzu, Application Advisor], [tanzu, Tanzu Build Service]] }
+truesource-trusted-artifacts:
+  icon: package-check
+  alt: 공개된 소스를 Broadcom이 다시 빌드하고 증명서, SBOM, 서명을 붙여 전용 저장소에 올립니다.
+  rows:
+    - - { t: 오픈소스, i: [[git, 공개된 소스]] }
+      - 가져오기
+      - { t: Broadcom 빌드, me: true, i: [[hammer, 다시 빌드], [badge-check, "증명서, SBOM, 서명"]] }
+      - 올리기
+      - { t: 전용 저장소, s: "npm, Java, Python, 이미지", me: true, i: [[npm, npm], [java, Java], [python, Python], [container, 이미지]] }
+      - 토큰으로 연결
+      - { t: 고객, i: [[library, 사내 저장소], [user, 개발자]] }
+truesource-data-services:
+  icon: database
+  alt: 데이터 엔진 네 가지를 기술 지원과 함께 씁니다. 실행할 곳에 따라 관리 도구가 다릅니다.
+  rows:
+    - - { t: 관리, i: [[database, Data Services Manager], [kubernetes, 쿠버네티스 Operator]] }
+      - "만들기, 백업, 패치"
+      - { t: 데이터 엔진, me: true, i: [[postgresql, Postgres], [mysql, MySQL], [valkey, Valkey], [rabbitmq, RabbitMQ]] }
+    - ">실행"
+    - - { t: 실행하는 곳, i: [[server, 물리 서버], [vm, 가상 머신], [kubernetes, 쿠버네티스], [cloud, 클라우드]] }
+truesource-hub:
+  icon: scan-search
+  alt: Git 저장소의 의존성을 읽어 Spring 앱의 지원 상태와 취약점을 보여 줍니다.
+  rows:
+    - - { t: Git 서비스, i: [[git, 저장소의 의존성]] }
+      - 읽기
+      - { t: TrueSource Hub, s: VKS나 EKS에 설치, me: true, i: [[spring, Spring 앱 관리], [postgresql, 내장 Postgres]] }
+      - 보여 줌
+      - { t: 화면, me: true, i: [[badge-check, 지원 상태], [bug, 취약점]] }

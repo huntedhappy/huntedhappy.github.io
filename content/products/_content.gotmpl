@@ -10,7 +10,7 @@
 {{- end -}}
 {{- range $file, $list := hugo.Data.products -}}
   {{- range $list -}}
-    {{- $md := printf "## 어떤 제품인가요\n\n%s\n\n" .overview -}}
+    {{- $md := printf "{{< product picture >}}\n\n## 어떤 제품인가요\n\n%s\n\n" .overview -}}
     {{- if .uses }}{{ $md = printf "%s## 이럴 때 씁니다\n\n{{< product uses >}}\n\n" $md }}{{ end -}}
     {{- $md = printf "%s## 주요 기능\n\n{{< product features >}}\n\n" $md -}}
     {{- with .sections -}}

@@ -5,6 +5,7 @@ weight: 1
 description: "사용자 2,000명 규모의 GitLab 참조 구조를 설치하는 방법입니다. PostgreSQL, Redis, Gitaly, 애플리케이션 서버를 나누어 구성하는 설정을 순서대로 정리했습니다."
 aliases: ["/git/", "/ko/git/"]
 cover: /images/covers/git.png
+pic: gitlab
 tags: ["GitLab", "PostgreSQL", "Redis", "MinIO"]
 changed: "GitLab 16.8.1 기준입니다. GitLab 18.0부터 git_data_dirs 설정이 없어져 그대로 쓸 수 없습니다. MinIO 공개 저장소는 2026년 4월에 보관 처리되어 더는 관리되지 않습니다."
 lastmod: 2026-12-28T00:22:22+09:00

@@ -4,6 +4,7 @@
 # sets: 제품이 많은 주제를 다시 나눈 것. products와 items를 이 안에 적습니다. / addon: true면 첫 화면 맨 아래에 넓은 카드로 나옵니다.
 # sets의 text: 묶음 설명
 # old: 합쳐서 없어진 주제의 id. 옛 주소를 이 주제로 넘깁니다.
+# pic: 카드에 나오는 아이콘(data/pics.yaml의 이름). 목록으로 적으면 들어 있는 제품 아이콘을 모아 크게 보여 줍니다.
 # concepts: 특정 제품의 기능이 아닌 일반 기술 주제
 - id: vmware
   name: VMware by Broadcom
@@ -11,6 +12,7 @@
   description: VCF를 중심으로 한 가상화, 네트워크, 보안, 데이터, 애플리케이션 제품
   groups:
     - id: vcf
+      pic: [vsphere, vsan, nsx, vks, operations, automation]
       name: VMware Cloud Foundation
       icon: cloud
       description: 회사 안에 클라우드를 통째로 만드는 제품입니다. 서버, 스토리지, 네트워크를 소프트웨어로 묶고 설치, 업데이트, 자원 신청까지 한 체계로 운영합니다.
@@ -55,6 +57,7 @@
       tags: [VxRail]
       compare: [vcf-vvf-vcfe]
     - id: vvf
+      pic: [vsphere, vsan, vks, operations]
       name: VMware vSphere Foundation
       icon: server
       description: 서버 가상화가 중심인 제품입니다. 가상 머신과 쿠버네티스를 운영할 수 있고, VCF에 있는 네트워크 가상화와 자원 신청 포털은 빠져 있습니다.
@@ -63,6 +66,7 @@
         - { name: VVF에 들어 있는 제품, products: [vsphere, vsan, vks, supervisor, vcf-operations, vcf-disaster-recovery] }
       compare: [vcf-vvf-vcfe]
     - id: tanzu
+      pic: [tanzu, cloud-foundry, buildpacks, postgresql, rabbitmq, valkey]
       name: Tanzu
       icon: collection
       description: 개발자가 만든 앱을 빌드해 배포하고 운영하는 플랫폼입니다. 데이터를 모아 분석하는 제품도 Tanzu 이름으로 나옵니다.
@@ -81,6 +85,7 @@
       tags: [Tanzu, TMC]
       compare: [tanzu-platform-tdi, tanzu-platform-truesource, hub]
     - id: truesource
+      pic: [spring, java, python, npm, postgresql, rabbitmq]
       name: TrueSource
       icon: badge-check
       description: 오픈소스를 기업에서 오래 쓰도록 돕는 제품입니다. Spring과 데이터베이스, 라이브러리의 검증된 배포본과 기술 지원을 제공합니다.
@@ -88,6 +93,7 @@
       tags: [TrueSource]
       compare: [tanzu-platform-truesource, hub]
     - id: add-on
+      pic: [avi, vdefend, hyperarmor, live-recovery, salt, nvidia]
       name: 추가 SKU
       icon: view-grid-add
       description: VCF와 VVF만으로 부족할 때 골라서 더 사는 제품입니다. 고급 로드 밸런서, 방화벽, ESX 서버 보호, 랜섬웨어 복구처럼 기본 라이선스에 없는 것을 모았습니다.
@@ -131,6 +137,7 @@
   description: VKS부터 EKS, OpenShift까지 클러스터를 만들고 운영한 기록
   groups:
     - id: vks
+      pic: vks
       name: vSphere Kubernetes Service
       icon: cube-transparent
       description: VKS와 Supervisor로 클러스터를 만들고 올리기
@@ -142,16 +149,19 @@
         - [vSphere Supervisor, supervisor, ""]
         - [Supervisor Services, supervisor, supervisor-services]
     - id: tkg
+      pic: tanzu
       name: TKG
       icon: archive
       description: VKS 이전 방식의 구성, 인증, IPAM 기록
       products: [tkg]
     - id: public-kubernetes
+      pic: [eks, openshift]
       name: EKS와 OpenShift
       icon: cloud
       description: 다른 회사의 쿠버네티스 설치 기록
       tags: [EKS, OpenShift]
     - id: kubernetes-networking
+      pic: ingress
       name: Service와 인그레스
       icon: switch-horizontal
       description: L4, L7 연동과 Gateway API
@@ -160,11 +170,13 @@
         - [Avi Kubernetes Operator, avi, ako]
         - [Gateway API, avi, gateway-api]
     - id: backup-storage
+      pic: archive-restore
       name: 백업과 스토리지
       icon: database
       description: Kasten K10, MinIO
       tags: [Kasten, MinIO]
     - id: kubernetes-basics
+      pic: kubernetes
       name: 쿠버네티스 전체 글
       icon: book-open
       description: 쿠버네티스 태그가 붙은 모든 글
@@ -175,34 +187,34 @@
   icon: refresh
   description: 소스 저장소, 빌드, 이미지 저장소, 배포 자동화
   groups:
-    - { id: gitops, name: Argo CD와 GitOps, icon: refresh, description: "Git에 적은 상태대로 배포하기", tags: [Argo CD, GitOps] }
-    - { id: source, name: GitLab, icon: code, description: "소스 저장소 설치와 구성", tags: [GitLab] }
-    - { id: ci, name: Jenkins와 CI/CD, icon: cog, description: "빌드와 배포 파이프라인", tags: [Jenkins, CI/CD] }
-    - { id: registry, name: Harbor, icon: cube, description: "컨테이너 이미지 저장소", tags: [Harbor] }
-    - { id: supply-chain, name: TAP 공급망, icon: collection, description: "Tanzu Application Platform으로 빌드와 배포", products: [tanzu-application-platform] }
+    - { id: gitops, pic: argo-cd, name: Argo CD와 GitOps, icon: refresh, description: "Git에 적은 상태대로 배포하기", tags: [Argo CD, GitOps] }
+    - { id: source, pic: gitlab, name: GitLab, icon: code, description: "소스 저장소 설치와 구성", tags: [GitLab] }
+    - { id: ci, pic: jenkins, name: Jenkins와 CI/CD, icon: cog, description: "빌드와 배포 파이프라인", tags: [Jenkins, CI/CD] }
+    - { id: registry, pic: harbor, name: Harbor, icon: cube, description: "컨테이너 이미지 저장소", tags: [Harbor] }
+    - { id: supply-chain, pic: tanzu, name: TAP 공급망, icon: collection, description: "Tanzu Application Platform으로 빌드와 배포", products: [tanzu-application-platform] }
 
 - id: network-security
   name: Network & Security
   icon: shield-check
   description: 네트워크 기초부터 로드 밸런서, WAF, 인증까지
   groups:
-    - { id: network-basics, name: 네트워크 기초, icon: globe-alt, description: "TCP/IP, VXLAN, TLS", tags: [네트워크] }
-    - { id: load-balancing, name: 로드 밸런서, icon: switch-horizontal, description: "Avi와 NSX의 부하 분산", products: [avi, nsx], compare: [nsx-lb-avi] }
-    - { id: web-security, name: 웹 보안과 WAF, icon: shield-check, description: "OWASP, NGINX App Protect", tags: [WAF, OWASP, 보안] }
-    - { id: authentication, name: 인증과 계정, icon: key, description: "LDAP, OIDC, Keycloak, Okta", tags: [LDAP, OIDC] }
-    - { id: platform-security, name: 플랫폼 보안, icon: lock-closed, description: "HyperArmor, vDefend, 규정 준수", products: [hyperarmor, vdefend, ccm], compare: [hyperarmor-vdefend-avi] }
-    - { id: vulnerabilities, name: 취약점 관리, icon: exclamation, description: "앱에 든 라이브러리의 CVE 찾기와 올리기", tags: [CVE] }
+    - { id: network-basics, pic: internet, name: 네트워크 기초, icon: globe-alt, description: "TCP/IP, VXLAN, TLS", tags: [네트워크] }
+    - { id: load-balancing, pic: load-balancer, name: 로드 밸런서, icon: switch-horizontal, description: "Avi와 NSX의 부하 분산", products: [avi, nsx], compare: [nsx-lb-avi] }
+    - { id: web-security, pic: firewall, name: 웹 보안과 WAF, icon: shield-check, description: "OWASP, NGINX App Protect", tags: [WAF, OWASP, 보안] }
+    - { id: authentication, pic: identity, name: 인증과 계정, icon: key, description: "LDAP, OIDC, Keycloak, Okta", tags: [LDAP, OIDC] }
+    - { id: platform-security, pic: shield-check, name: 플랫폼 보안, icon: lock-closed, description: "HyperArmor, vDefend, 규정 준수", products: [hyperarmor, vdefend, ccm], compare: [hyperarmor-vdefend-avi] }
+    - { id: vulnerabilities, pic: bug, name: 취약점 관리, icon: exclamation, description: "앱에 든 라이브러리의 CVE 찾기와 올리기", tags: [CVE] }
 
 - id: infrastructure
   name: Infrastructure & Server
   icon: server
   description: 가상화, 스토리지, 웹 서버와 데이터베이스
   groups:
-    - { id: vsphere, name: vSphere, icon: chip, description: "서버 가상화와 클러스터", products: [vsphere] }
-    - { id: storage, name: vSAN과 HCI, icon: database, description: "vSAN, VxRail 구성", products: [vsan], tags: [HCI] }
-    - { id: object-storage, name: 오브젝트 스토리지, icon: archive, description: "MinIO 설치와 구성", tags: [Object Storage] }
-    - { id: web-server, name: 웹 서버와 데이터베이스, icon: server, description: "NGINX, PHP, WordPress, MySQL", tags: [NGINX, PHP] }
-    - { id: automation, name: 설치 자동화, icon: terminal, description: "Ansible로 구성하기", tags: [Ansible] }
+    - { id: vsphere, pic: vsphere, name: vSphere, icon: chip, description: "서버 가상화와 클러스터", products: [vsphere] }
+    - { id: storage, pic: vsan, name: vSAN과 HCI, icon: database, description: "vSAN, VxRail 구성", products: [vsan], tags: [HCI] }
+    - { id: object-storage, pic: minio, name: 오브젝트 스토리지, icon: archive, description: "MinIO 설치와 구성", tags: [Object Storage] }
+    - { id: web-server, pic: nginx, name: 웹 서버와 데이터베이스, icon: server, description: "NGINX, PHP, WordPress, MySQL", tags: [NGINX, PHP] }
+    - { id: automation, pic: ansible, name: 설치 자동화, icon: terminal, description: "Ansible로 구성하기", tags: [Ansible] }
 
 - id: private-ai
   name: Private AI
@@ -210,6 +222,7 @@
   description: 사내에서 AI 모델과 에이전트를 실행하는 데 필요한 제품과 기술
   groups:
     - id: vcf-private-ai
+      pic: private-ai
       name: VCF Private AI Services
       icon: sparkles
       description: 모델 저장, 실행, 문서 검색, 에이전트
@@ -220,6 +233,7 @@
         - [Data Indexing and Retrieval, private-ai-services, data-indexing]
         - [Agent Builder, private-ai-services, agent-builder]
     - id: gpu
+      pic: nvidia
       name: GPU와 NVIDIA
       icon: chip
       description: Private AI Foundation with NVIDIA와 vGPU
@@ -229,6 +243,7 @@
         - [GPU / vGPU, private-ai-foundation, gpu-vgpu]
       compare: [pais-paif]
     - id: ai-topics
+      pic: brain
       name: 일반 AI 기술
       icon: light-bulb
       description: RAG, Vector Database, AI Infrastructure
@@ -238,6 +253,7 @@
         - [Vector Database, "문장을 숫자 배열(벡터)로 바꿔 저장하고 뜻이 가까운 것을 찾는 데이터베이스입니다. VCF에서는 pgvector를 켠 PostgreSQL을 씁니다."]
         - [AI Infrastructure, "GPU 서버, 고속 네트워크, 모델 저장소처럼 AI를 실행하는 바탕입니다. 작은 모델은 CPU만으로도 실행할 수 있습니다."]
     - id: agents
+      pic: bot
       name: 에이전트 보안
       icon: identification
       description: AI 에이전트의 신원과 권한
