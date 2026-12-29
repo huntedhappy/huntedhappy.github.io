@@ -146,9 +146,12 @@ function kit(stage) {
 
   // 이름표(HTML)와 캔버스 글자
   K.put = (k, p, dy = 0, up) => { const e = $(k); if (!e) return; e.style.left = p[0] + "px"; e.style.top = p[1] + dy + "px"; e.classList.toggle("up", !!up) }
-  K.above = (k, name, dy = -8) => { const [x, y, z, , h, d] = G.vm[name]; const p = K.project([x, y + h / 2, z - d / 2]); K.put(k, [p[0], Math.max(p[1] + dy, 40)], 0, true) }
+  K.above = (k, name, dy = -8, dx = 0) => { const [x, y, z, , h, d] = G.vm[name]; const p = K.project([x, y + h / 2, z - d / 2]); K.put(k, [p[0] + dx, Math.max(p[1] + dy, 40)], 0, true) }
+  // 좁은 화면에서 가상 머신 이름을 구름 아래 덮개 위에 놓습니다.
+  K.onLid = (k, name, i, dy = 0) => { const [x, , z, , , d] = G.vm[name]; K.put(k, K.project([x, K.top(i).y, z + d / 2 + 0.1]), dy) }
   K.below = (k, i, dy = 6, dx = 0) => { const [x, , z, , , d] = G.unit[i]; K.put(k, K.project([x + dx, 0, z + d / 2 + 0.35]), dy) }
   K.text = (k, v, tone = "") => { const e = $(k).lastElementChild; if (e.textContent !== v) e.textContent = v; if (e.dataset.tone !== tone) e.dataset.tone = tone }
+  K.title = (k, v) => { $(k).firstChild.data = v }
   K.show = (k, a) => { $(k).style.opacity = a }
   const font = (px, w = 600) => `${w} ${px}px ${getComputedStyle(stage).fontFamily}`
   K.halo = (text, p, kind, a = 1) => {

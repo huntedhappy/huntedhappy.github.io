@@ -6,7 +6,8 @@ start("avi", {
     // 장비 순서: 0 SE 1, 1 SE 2, 2~4 Controller, 5~7 서버
     const APP = 5, GAP = 0.15, LEG = [0.75, 0.55, 0.6]
     const layout = () => {
-      K.below("e1", 0, 5, K.wide ? -0.5 : -0.65); K.below("e2", 1, 5, K.wide ? 0.5 : 0.65)
+      const out = K.wide ? 0.9 : 0.65
+      K.below("e1", 0, 5, -out); K.below("e2", 1, 5, out)
       for (const n of [1, 2, 3]) K.above("s" + n, "s" + n, -5)
       const c = K.top(4); K.put("ct", K.project([0, c.y, c.front - 0.45]), -10)
     }

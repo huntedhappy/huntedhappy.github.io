@@ -8,7 +8,7 @@ start("distributed-firewall", {
       const side = K.wide ? 0 : 0.75
       K.below("ha", 0, 6, -side); K.below("hb", 1, 6, side)
       const [, y, z, , h, d] = K.G.ports
-      if (K.wide) K.put("net", K.project([0, y + h, z - d / 2]), -6, true); else K.put("net", K.project([0.1, y + h, z]), -9)
+      if (K.wide) K.put("net", K.project([0, y + h, z - d / 2]), -6, true); else K.put("net", K.project([0.4, y, z + d / 2 + 0.1]), 1)
     }
     // 방화벽 유리판의 네 모서리와 점
     const quad = ([x, y, z, w, h]) => [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([a, b]) => [x + (a * w) / 2, y + (b * h) / 2, z])

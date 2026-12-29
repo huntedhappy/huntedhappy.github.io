@@ -6,7 +6,7 @@ start("live-recovery", {
     const BADSNAP = { 4: 0.35, 5: 0.7 } // 네 번째, 다섯 번째 시점은 이미 감염돼 있습니다.
     const layout = () => {
       const [x, , z, , , d] = K.G.vm.va
-      if (K.wide) K.above("va", "va"); else K.put("va", K.project([x, K.top(0).y, z + d * 0.72]), -19)
+      if (K.wide) K.above("va", "va"); else K.put("va", K.project([x, K.top(0).y, z + d * 0.72]), -26)
       const s = K.top(2), t = K.G.vm.t3, r = K.G.room
       K.put("st", K.project([s.x, t[1] + t[4] / 2, t[2]]), -8, true)
       K.put("rm", K.project([r[0], r[4], r[2] - r[5] / 2]), -8, true)

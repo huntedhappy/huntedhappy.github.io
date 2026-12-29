@@ -4,9 +4,13 @@ start("ha-drs", {
   draw(K) {
     const DEAD = 5.4, BOOT = 11.2, UP = 15.6, BUSY = 17.2, MOVE = 22.2, DONE = 26.8, BEAT = 1.2
     const HOST = ["ha", "hb", "hc"], WIRE = ["na", "nb", "nc"], DISK = ["da", "db", "dc"], STORE = 3
+    // 케이블을 피해 이름표를 옆으로 옮긴 거리
+    const side = (i) => (K.wide ? [0, -0.42, 0.12] : [-0.1, -0.24, 0.05])[i]
+    const name = (k, vm, i) => (K.wide ? K.above(k, vm, -8, { c1: -0.034 * K.W, b2: 4 }[vm] || 0) : K.onLid(k, vm, i, -17))
     const layout = () => {
-      HOST.forEach((k, i) => K.below(k, i, 4, K.wide ? 0 : -0.1))
-      K.above("v2", "b1"); K.above("v3", "c1")
+      HOST.forEach((k, i) => K.below(k, i, 4, side(i)))
+      K.title("hb", K.W < 420 ? "ESX 2" : "ESX 2 (대표)") // 좁으면 케이블 사이에 들어가지 않습니다. 대표라는 설명은 첫 단계 글에 있습니다.
+      name("v2", "b1", 1); name("v3", "c1", 2)
       const s = K.top(STORE), [, , z, w] = K.G.ports
       K.put("st", K.project([0, s.y, s.back]), -6, true)
       if (K.wide) K.put("net", K.project([w / 2 + 1.55, 0.2, z]), -8); else K.put("net", K.project([0, 0.45, z]), -9)
@@ -46,17 +50,17 @@ start("ha-drs", {
       K.flush()
 
       const moving = t >= MOVE && t < DONE, at = t < BOOT ? "a1" : t < DONE ? "b2" : "c2"
-      K.above("v1", at)
+      name("v1", at, "abc".indexOf(at[0]))
       K.text("v1", t < DEAD ? "실행 중" : t < BOOT ? "꺼짐" : t < UP ? "켜는 중" : moving ? "옮기는 중" : "실행 중", t >= DEAD && t < UP ? "hot" : "")
       HOST.forEach((k, i) => {
         const v = Math.round(cpu[i]), bad = !i && t >= DEAD
-        K.text(k, bad ? (t < 10.2 ? "신호 없음" : "고장") : `부하 ${v}%`, bad || v > 80 ? "hot" : "")
+        K.text(k, bad ? (t < 10.2 ? "신호 없음" : "고장") : `${K.W < 420 ? "" : "부하 "}${v}%`, bad || v > 80 ? "hot" : "")
         gauge(k, bad ? 0 : v / 100)
       })
     }
     // 이름표 아래의 부하 막대
     const gauge = (k, v) => {
-      const i = HOST.indexOf(k), top = K.top(i), p = K.project([top.x + (K.wide ? 0 : -0.1), 0, top.front + 0.35]), w = K.wide ? 76 : 50, y = p[1] + (K.wide ? 47 : 43), g = K.g
+      const i = HOST.indexOf(k), top = K.top(i), p = K.project([top.x + side(i), 0, top.front + 0.35]), w = K.W < 420 ? 36 : K.wide ? 64 : 50, y = p[1] + (K.wide ? 47 : 43), g = K.g
       K.over(true); g.globalAlpha = 1; g.lineCap = "round"; g.lineWidth = K.wide ? 5 : 4
       for (const [u, c] of [[1, K.dark ? "#ffffff26" : "#0f233820"], [v, v > 0.8 ? K.color.hot : K.color.blue]]) if (u > 0.01) { g.strokeStyle = c; g.beginPath(); g.moveTo(p[0] - w / 2, y); g.lineTo(p[0] - w / 2 + w * u, y); g.stroke() }
       K.over(false)
