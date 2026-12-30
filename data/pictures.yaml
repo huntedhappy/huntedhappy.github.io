@@ -14,9 +14,9 @@
 # ── VMware ──
 vcf:
   icon: vcf
-  alt: VCF Operations와 VCF Automation 한 벌이 여러 Instance를 관리합니다. Instance는 관리 도메인 하나와 업무용 워크로드 도메인으로 이루어집니다. 새로 만든 워크로드 도메인의 vCenter는 관리 도메인에서 실행됩니다.
+  alt: VCF Operations와 VCF Automation 한 벌이 여러 Instance를 관리합니다. 이 둘도 첫 번째 Instance의 관리 도메인에서 실행됩니다. Instance는 관리 도메인 하나와 업무용 워크로드 도메인으로 이루어집니다. 새로 만든 워크로드 도메인의 vCenter는 관리 도메인에서 실행됩니다.
   rows:
-    - - { t: VCF Fleet, s: 한 벌의 관리 도구가 맡는 전체 범위, me: true, i: [[operations, VCF Operations], [automation, VCF Automation]] }
+    - - { t: VCF Fleet 관리 도구, s: 첫 Instance의 관리 도메인에서 실행, me: true, i: [[operations, VCF Operations], [automation, VCF Automation]] }
     - 관리
     - - t: VCF Instance
         s: 설치 단위. 하나 이상 둡니다
@@ -55,7 +55,7 @@ vvf:
     - - { t: 실행, me: true, i: [[vm, 가상 머신], [vks, VKS(필요하면)], [servers, ESX 클러스터], [vsan, vSAN]] }
 vcfe:
   icon: vcf
-  alt: 관리 도구는 본사에 두고, 현장의 작은 서버에서 가상 머신과 쿠버네티스를 실행합니다.
+  alt: 관리 도구를 본사에 두고, 현장의 작은 서버에서 가상 머신과 쿠버네티스를 실행하는 구성입니다. 관리 도구까지 현장에 두는 구성도 있습니다.
   rows:
     - - { t: 본사, i: [[operations, VCF Operations], [automation, VCF Automation], [vcenter, vCenter]] }
       - <>지연 300ms, 10Mbps 조건
@@ -74,7 +74,7 @@ vcfe/edge-architecture:
       - { t: 4노드, me: true, i: [[servers, ESX 4대], [vcf, VCF 한 벌]] }
 vcf-operations:
   icon: operations
-  alt: 각 현장의 Cloud proxy가 지표와 로그를 모아 오면, VCF Operations가 분석해 화면과 경보로 보여 줍니다.
+  alt: 각 현장의 Cloud proxy가 지표와 로그를 모아 오면, VCF Operations가 분석해 화면과 경보로 보여 줍니다. 로그는 Cloud proxy를 거치지 않고 바로 보낼 수도 있습니다.
   rows:
     - - { t: 대상, i: [[vcenter, vCenter], [servers, ESX], [vsan, vSAN], [nsx, NSX], [vks, VKS]] }
       - 지표와 로그
