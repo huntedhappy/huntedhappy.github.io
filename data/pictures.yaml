@@ -14,7 +14,7 @@
 # ── VMware ──
 vcf:
   icon: vcf
-  alt: VCF Operations와 VCF Automation 한 벌이 여러 Instance를 관리합니다. Instance는 관리 도메인 하나와 업무용 워크로드 도메인으로 이루어집니다.
+  alt: VCF Operations와 VCF Automation 한 벌이 여러 Instance를 관리합니다. Instance는 관리 도메인 하나와 업무용 워크로드 도메인으로 이루어집니다. 새로 만든 워크로드 도메인의 vCenter는 관리 도메인에서 실행됩니다.
   rows:
     - - { t: VCF Fleet, s: 한 벌의 관리 도구가 맡는 전체 범위, me: true, i: [[operations, VCF Operations], [automation, VCF Automation]] }
     - 관리
@@ -22,8 +22,8 @@ vcf:
         s: 설치 단위. 하나 이상 둡니다
         me: true
         in:
-          - { t: 관리 도메인, s: VCF를 움직이는 구성요소, i: [[vcf, SDDC Manager], [vcenter, vCenter], [nsx-manager, NSX Manager], [servers, ESX]] }
-          - { t: 워크로드 도메인, s: 업무용. 필요한 만큼 추가, i: [[vm, 가상 머신], [kubernetes, 쿠버네티스], [vcenter, vCenter], [servers, ESX]] }
+          - { t: 관리 도메인, s: 관리 도구가 실행되는 곳, i: [[vcf, SDDC Manager], [vcenter, 관리용 vCenter], [vcenter, 업무용 vCenter], [nsx-manager, NSX Manager], [servers, ESX]] }
+          - { t: 워크로드 도메인, s: 업무용. 필요한 만큼 추가, i: [[vm, 가상 머신], [kubernetes, 쿠버네티스], [servers, ESX]] }
 vcf/installer:
   alt: 처음 설치할 때 쓰는 도구입니다. 관리 도메인을 새로 만들거나 이미 쓰던 vCenter 환경을 VCF로 전환합니다.
   rows:

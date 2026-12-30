@@ -41,12 +41,12 @@
       sources: [vcf-installer, vcf-taxonomy, compare]
     - id: management-domain
       name: Management Domain
-      text: VCF를 움직이는 구성요소가 올라가는 도메인입니다. SDDC Manager, vCenter, NSX Manager와 ESX 서버가 있고, 첫 번째 Instance의 관리 도메인에는 VCF Operations, VCF Automation, 라이선스 서버도 함께 올라갑니다. VCF Installer가 설치할 때 만듭니다.
+      text: VCF를 움직이는 구성요소가 올라가는 도메인입니다. SDDC Manager, vCenter, NSX Manager와 ESX 서버가 있습니다. 새로 만든 워크로드 도메인의 vCenter와 NSX Manager도 여기서 실행됩니다. 첫 번째 Instance의 관리 도메인에는 VCF Operations, VCF Automation, 라이선스 서버도 함께 올라갑니다. VCF Installer가 설치할 때 만듭니다.
       sources: [vcf-taxonomy, vcf-domains]
     - id: workload-domain
       name: Workload Domain
-      text: 업무용 가상 머신과 쿠버네티스를 실행하는 도메인입니다. VCF Operations에서 새로 만들거나 기존 vCenter를 가져옵니다. 도메인마다 vCenter가 하나씩 있고, NSX Manager는 다른 도메인과 같이 쓰거나 새로 둘 수 있습니다. 만든 뒤에는 vSphere Client에서 클러스터와 서버를 더하거나 뺍니다.
-      sources: [vcf-taxonomy, vcf-domains]
+      text: 업무용 가상 머신과 쿠버네티스를 실행하는 도메인입니다. VCF Operations에서 새로 만들거나 기존 vCenter를 가져옵니다. 도메인마다 전용 vCenter가 하나씩 있고, NSX Manager는 다른 도메인과 같이 쓰거나 새로 둘 수 있습니다. 새로 만들 때 이 vCenter와 NSX Manager 가상 머신은 워크로드 도메인이 아니라 관리 도메인에 설치됩니다. 가져온 vCenter는 원래 실행되던 곳에 그대로 있을 수 있습니다. 만든 뒤에는 vSphere Client에서 클러스터와 서버를 더하거나 뺍니다.
+      sources: [vcf-taxonomy, vcf-domains, vcf-domain-create, vcf-domain-import]
     - id: services-runtime
       name: VCF Services Runtime
       text: VCF 9.1에서 새로 생긴 관리 서비스의 실행 환경입니다. 쿠버네티스 클러스터 위에서 수명 주기, 로그, 실시간 지표, 소프트웨어 저장소 같은 관리 기능이 돌아갑니다. Instance마다 하나씩 있고, 첫 번째 Instance에는 Fleet 전체를 맡는 구성요소도 있습니다. 로그 관리와 실시간 지표는 설치한 뒤에 따로 추가합니다.
@@ -74,7 +74,7 @@
   architecture:
     - ["VCF Fleet", "VCF Operations와 VCF Automation 한 벌이 관리하는 전체 범위. Instance를 하나 이상 둡니다."]
     - ["VCF Instance", "관리 도메인 하나와 워크로드 도메인으로 이루어진 설치 단위"]
-    - ["관리 도메인", "SDDC Manager, vCenter, NSX Manager와 관리 서비스가 올라가는 곳"]
+    - ["관리 도메인", "SDDC Manager, vCenter, NSX Manager와 관리 서비스가 올라가는 곳. 새로 만든 워크로드 도메인의 vCenter도 여기에 설치됩니다."]
     - ["워크로드 도메인", "업무용 가상 머신과 쿠버네티스가 올라가는 곳"]
   related_products:
     - [vvf, "NSX, VCF Automation, VCF Operations for networks가 빠진 구성입니다. 가상 네트워크와 신청 포털이 필요 없을 때 봅니다."]
