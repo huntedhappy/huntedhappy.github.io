@@ -27,7 +27,7 @@ VMware에서 기본적으로 제공하는 이미지외에 별도로 Custom Image
 
 2.1 버전 Custom Image 생성 [Custom-Image(현재 공개된 2.5 문서)](https://techdocs.broadcom.com/us/en/vmware-tanzu/standalone-components/tanzu-kubernetes-grid/2-5/tkg/mgmt-byoi-linux.html)
 
-TANZU 버전별 Sample Download [Sample Downloads ](https://developer.vmware.com/samples)
+이미지 빌더 설정 파일 [TKG Image Builder, Broadcom Communities](https://community.broadcom.com/vmware-code/viewdocument/tkg-image-builder-for-kubernetes-v1-18?CommunityKey=d743a854-b7b6-437f-9698-4dd8983b11cf&tab=librarydocuments). 버전별 링크는 바로 위의 2.5 문서에 모여 있습니다.
 
 > 사전에 도커가 설치 되어 있어야 함
 
