@@ -6,6 +6,7 @@
 # old: 합쳐서 없어진 주제의 id. 옛 주소를 이 주제로 넘깁니다.
 # pic: 카드에 나오는 아이콘(data/pics.yaml의 이름). 목록으로 적으면 들어 있는 제품 아이콘을 모아 크게 보여 줍니다.
 # concepts: 특정 제품의 기능이 아닌 일반 기술 주제
+# title: 주제 페이지의 제목. 제품이나 글과 이름이 같을 때만 적습니다(검색 결과에서 구분). 메뉴와 카드에는 name이 나옵니다.
 - id: vmware
   name: VMware by Broadcom
   icon: cloud
@@ -14,6 +15,7 @@
     - id: vcf
       pic: [vsphere, vsan, nsx, vks, operations, automation]
       name: VMware Cloud Foundation
+      title: VCF 제품과 글
       icon: cloud
       description: 회사 안에 클라우드를 통째로 만드는 제품입니다. 서버, 스토리지, 네트워크를 소프트웨어로 묶고 설치, 업데이트, 자원 신청까지 한 체계로 운영합니다.
       old: [virtualization-storage, kubernetes, networking, vcf-edge]
@@ -59,6 +61,7 @@
     - id: vvf
       pic: [vsphere, vsan, vks, operations]
       name: VMware vSphere Foundation
+      title: VVF 제품과 글
       icon: server
       description: 서버 가상화가 중심인 제품입니다. 가상 머신과 쿠버네티스를 운영할 수 있고, VCF에 있는 네트워크 가상화와 자원 신청 포털은 빠져 있습니다.
       sets:
@@ -68,6 +71,7 @@
     - id: tanzu
       pic: [tanzu, cloud-foundry, buildpacks, postgresql, rabbitmq, valkey]
       name: Tanzu
+      title: Tanzu 제품과 글
       icon: collection
       description: 개발자가 만든 앱을 빌드해 배포하고 운영하는 플랫폼입니다. 데이터를 모아 분석하는 제품도 Tanzu 이름으로 나옵니다.
       products: [tanzu-platform, tanzu-hub, tanzu-application-platform, tanzu-data-intelligence, application-advisor, tanzu-build-service]
@@ -87,6 +91,7 @@
     - id: truesource
       pic: [spring, java, python, npm, postgresql, rabbitmq]
       name: TrueSource
+      title: TrueSource 제품과 글
       icon: badge-check
       description: 오픈소스를 기업에서 오래 쓰도록 돕는 제품입니다. Spring과 데이터베이스, 라이브러리의 검증된 배포본과 기술 지원을 제공합니다.
       products: [truesource-spring-enterprise, truesource-trusted-artifacts, truesource-data-services, data-services-manager, truesource-hub]
@@ -139,6 +144,7 @@
     - id: vks
       pic: vks
       name: vSphere Kubernetes Service
+      title: VKS 제품과 글
       icon: cube-transparent
       description: VKS와 Supervisor로 클러스터를 만들고 올리기
       products: [vks, supervisor]
@@ -190,7 +196,7 @@
     - { id: gitops, pic: argo-cd, name: Argo CD와 GitOps, icon: refresh, description: "Git에 적은 상태대로 배포하기", tags: [Argo CD, GitOps] }
     - { id: source, pic: gitlab, name: GitLab, icon: code, description: "소스 저장소 설치와 구성", tags: [GitLab] }
     - { id: ci, pic: jenkins, name: Jenkins와 CI/CD, icon: cog, description: "빌드와 배포 파이프라인", tags: [Jenkins, CI/CD] }
-    - { id: registry, pic: harbor, name: Harbor, icon: cube, description: "컨테이너 이미지 저장소", tags: [Harbor] }
+    - { id: registry, pic: harbor, name: Harbor, title: Harbor 글, icon: cube, description: "컨테이너 이미지 저장소", tags: [Harbor] }
     - { id: supply-chain, pic: tanzu, name: TAP 공급망, icon: collection, description: "Tanzu Application Platform으로 빌드와 배포", products: [tanzu-application-platform] }
 
 - id: network-security
@@ -198,7 +204,7 @@
   icon: shield-check
   description: 네트워크 기초부터 로드 밸런서, WAF, 인증까지
   groups:
-    - { id: network-basics, pic: internet, name: 네트워크 기초, icon: globe-alt, description: "TCP/IP, VXLAN, TLS", tags: [네트워크] }
+    - { id: network-basics, pic: internet, name: 네트워크 기초, title: 네트워크 기초 글, icon: globe-alt, description: "TCP/IP, VXLAN, TLS", tags: [네트워크] }
     - { id: load-balancing, pic: load-balancer, name: 로드 밸런서, icon: switch-horizontal, description: "Avi와 NSX의 부하 분산", products: [avi, nsx], compare: [nsx-lb-avi] }
     - { id: web-security, pic: firewall, name: 웹 보안과 WAF, icon: shield-check, description: "OWASP, NGINX App Protect", tags: [WAF, OWASP, 보안] }
     - { id: authentication, pic: identity, name: 인증과 계정, icon: key, description: "LDAP, OIDC, Keycloak, Okta", tags: [LDAP, OIDC] }
@@ -224,6 +230,7 @@
     - id: vcf-private-ai
       pic: private-ai
       name: VCF Private AI Services
+      title: VCF Private AI 제품과 글
       icon: sparkles
       description: 모델 저장, 실행, 문서 검색, 에이전트
       products: [private-ai-services]

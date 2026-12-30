@@ -3,6 +3,6 @@
   {{- $.AddPage (dict "kind" "section" "path" .id "title" .name "weight" (add $i 1) "description" .description "params" (dict "category" .id)) -}}
   {{- range $j, $g := .groups -}}
     {{- $old := slice }}{{ range .old }}{{ $old = $old | append (printf "/topics/%s/%s/" $c.id .) }}{{ end -}}
-    {{- $.AddPage (dict "kind" "page" "path" (printf "%s/%s" $c.id .id) "title" .name "weight" (add $j 1) "description" .description "aliases" $old "params" (dict "category" $c.id "group" .id)) -}}
+    {{- $.AddPage (dict "kind" "page" "path" (printf "%s/%s" $c.id .id) "title" (.title | default .name) "linkTitle" .name "weight" (add $j 1) "description" .description "aliases" $old "params" (dict "category" $c.id "group" .id)) -}}
   {{- end -}}
 {{- end -}}
