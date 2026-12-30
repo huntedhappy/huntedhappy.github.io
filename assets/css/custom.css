@@ -70,7 +70,7 @@ html:not(.dark) .content pre :is(.c,.c1,.ch,.cm,.cs,.cp){color:#57616b}
 /* 공통 틀: 첫 화면, 제품, 주제, 목록 */
 :root{--navy:#12305a;--soft:#f4f7fb;--hov:#eaf1f9;--inc:#e6f1fb;--inc-t:#0b4a80;--sep:#f0f2f5;--sep-t:#3c4650;--sku:#fdf0d5;--sku-t:#6b4400;--lim:#fbe9e0;--lim-t:#7d3411;--chk:#fbe7ee;--chk-t:#86213f;--leg:#eceaf6;--leg-t:#473c78}
 .dark{--navy:#a9cdf5;--soft:#161b21;--hov:#1c2530;--inc:#14304a;--inc-t:#b9dbfa;--sep:#262c33;--sep-t:#cdd5dd;--sku:#3d2f10;--sku-t:#f6dca6;--lim:#41271a;--lim-t:#f7ccb5;--chk:#42202c;--chk-t:#f6c3d3;--leg:#2c2844;--leg-t:#d2caf5}
-.hextra-nav-container img{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover;background:#fff}@media(max-width:479px){.hextra-nav-container a:has(>img){font-size:.95rem;letter-spacing:-.02em;white-space:nowrap}.hextra-nav-container nav{padding-inline:1rem;gap:0}}
+.hextra-nav-container img{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover;background:#fff}@media(max-width:479px){.hextra-nav-container a:has(>img){font-size:.95rem;letter-spacing:-.02em;white-space:nowrap}.hextra-nav-container nav{padding-inline:1rem;gap:0}}@media(max-width:359px){.hextra-nav-container a:has(>img){font-size:.75rem;gap:.25rem}.hextra-nav-container img{width:26px;height:26px}.hextra-nav-container nav{padding-inline:.5rem}}
 .wrap{width:100%;max-width:var(--page);margin:0 auto;padding:1.5rem 1.5rem 5rem;line-height:1.6}
 .wrap>section,.wrap>.sib{margin-top:3.25rem}.wrap h2{font-size:1.5rem;font-weight:700;line-height:1.35;letter-spacing:-.015em;scroll-margin-top:5rem}.wrap h3{scroll-margin-top:5rem}
 .wrap ul,.wrap ol{list-style:none;margin:0;padding:0}
