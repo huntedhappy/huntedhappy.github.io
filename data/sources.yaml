@@ -280,3 +280,16 @@ vsphere-livepatch: { kind: blog, title: "What's New with vSphere in VMware Cloud
 avi-algo: { kind: docs, title: "Avi Load Balancing Algorithms", date: "2026-12-01", url: "https://techdocs.broadcom.com/us/en/vmware-security-load-balancing/avi-load-balancer/avi-load-balancer/30-2/vmware-avi-load-balancer-configuration-guide/load-balancing-overview/load-balancing-algorithms.html" }
 avi-health: { kind: docs, title: "Avi Health Monitoring", date: "2026-12-04", url: "https://techdocs.broadcom.com/us/en/vmware-security-load-balancing/avi-load-balancer/avi-load-balancer/32-1/vmware-avi-load-balancer-configuration-guide/load-balancing-overview/health-monitoring.html" }
 vsphere-ha-fail: { kind: docs, title: "vSphere HA Host Failure Types", date: "2026-11-16", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vsphere-availability/creating-and-using-vsphere-ha-clusters/how-vsphere-ha-works/host-failure-types-and-detection.html" }
+
+# Veeam Kasten
+veeam-license: { kind: spd, title: "Veeam Licensing Policy", date: "", url: "https://www.veeam.com/legal/licensing-policy.html" }
+kasten-overview: { kind: docs, title: "Veeam Kasten for Kubernetes Overview", date: "9.0.13", url: "https://docs.kasten.io/latest/" }
+kasten-protect: { kind: docs, title: "Protecting Applications", date: "9.0.13", url: "https://docs.kasten.io/latest/usage/protect" }
+kasten-storage: { kind: docs, title: "Storage Integration: vSphere", date: "9.0.13", url: "https://docs.kasten.io/latest/install/storage" }
+kasten-migration: { kind: docs, title: "Migrating Applications", date: "9.0.13", url: "https://docs.kasten.io/latest/usage/migration" }
+kasten-immutable: { kind: docs, title: "Immutable Backups Workflow", date: "9.0.13", url: "https://docs.kasten.io/latest/usage/immutable" }
+kasten-support: { kind: docs, title: "Supported Kubernetes Versions", date: "9.0.13", url: "https://docs.kasten.io/latest/operating/support" }
+kasten-free: { kind: docs, title: "Advanced Install Options: Free License", date: "9.0.13", url: "https://docs.kasten.io/latest/install/advanced" }
+kasten-multicluster: { kind: docs, title: "Multi-Cluster License Management", date: "9.0.13", url: "https://docs.kasten.io/latest/multicluster/concepts/license" }
+kasten-cbt: { kind: kb, title: "Changed Block Tracking for Guest Cluster (KB 4599)", date: "2024-06-11", url: "https://www.veeam.com/kb4599" }
+kasten-vks: { kind: blog, title: "Veeam Kasten on VMware vSphere Kubernetes Service", date: "2026-12-11", url: "https://blogs.vmware.com/cloud-foundation/2026/12/11/vcf-breakroom-chats-episode-101-day-2-kubernetes-protection-without-the-guesswork-veeam-kasten-on-vks" }

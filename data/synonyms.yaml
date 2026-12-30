@@ -50,7 +50,6 @@
 
 # 그 밖의 도구
 - [NGINX, 엔진엑스, 엔진X]
-- [Kasten, K10, 카스텐]
 - [MinIO, 미니오]
 - [Keycloak, 키클록]
 - [Okta, 옥타]
@@ -66,3 +65,4 @@
 - [백업, backup]
 - [인증서, certificate]
 - [오류, 에러, error]
+- [Kasten, K10, 카스텐]

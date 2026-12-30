@@ -30,15 +30,15 @@
 
   <section aria-labelledby="catalog" data-filter><h2 id="catalog">전체 제품</h2>
     <div class="fbar"><input type="search" data-q placeholder="제품 이름이나 하는 일" aria-label="제품 찾기">
-      {{- range $k := slice "" "base" "included" "separate" "sku" "docs" "legacy" }}<button type="button" data-f="{{ $k }}" aria-pressed="{{ eq $k "" }}">{{ if $k }}{{ (index hugo.Data.license_status $k).label }}{{ else }}전체{{ end }}</button>{{ end }}</div>
+      {{- range $k := slice "" "base" "included" "separate" "sku" "docs" "legacy" "partner" }}<button type="button" data-f="{{ $k }}" aria-pressed="{{ eq $k "" }}">{{ if $k }}{{ (index hugo.Data.license_status $k).label }}{{ else }}전체{{ end }}</button>{{ end }}</div>
     <p class="fnone" role="status" hidden>맞는 제품이 없습니다.</p>
-    {{- $seen := dict }}{{ range (index hugo.Data.categories 0).groups }}{{ $list := slice }}
+    {{- $seen := dict }}{{ range hugo.Data.categories }}{{ range .groups }}{{ $list := slice }}
     {{- range partial "data/group-products.html" . }}{{ if not (index $seen .) }}{{ $list = $list | append (index $all .) }}{{ $seen = merge $seen (dict . true) }}{{ end }}{{ end }}
     {{- if $list }}
     <section class="cat" data-group><h3>{{ .name }}</h3>
       <ul class="pcards">{{ range $list }}<li data-k="{{ .license_status }}" data-t="{{ lower (printf "%s %s %s %s" .name (.short | default "") .description (delimit (.aliases | default slice) " ")) }}">{{ partial "product-card.html" . }}</li>{{ end }}</ul></section>
-    {{- end }}{{ end }}
-    {{- range $id, $p := $all }}{{ if not (index $seen $id) }}{{ errorf "제품 %s가 data/categories.yaml의 vmware 묶음에 없습니다." $id }}{{ end }}{{ end }}
+    {{- end }}{{ end }}{{ end }}
+    {{- range $id, $p := $all }}{{ if not (index $seen $id) }}{{ errorf "제품 %s가 data/categories.yaml에 없습니다." $id }}{{ end }}{{ end }}
   </section>
   {{- end }}
 </main>

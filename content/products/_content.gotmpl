@@ -3,7 +3,8 @@
   (dict "id" "vmware" "title" "VMware" "text" "VCF와 VVF, 그리고 여기에 붙여 쓰는 네트워크, 보안, 복구, AI 제품입니다.")
   (dict "id" "tanzu" "title" "Tanzu" "text" "앱 플랫폼, 데이터 제품, Spring 업그레이드 도구입니다.")
   (dict "id" "truesource" "title" "TrueSource" "text" "Spring, 데이터 엔진, 오픈소스 라이브러리의 기술 지원 제품입니다.")
-  (dict "id" "broadcom" "title" "그 밖의 Broadcom 제품" "text" "VCF에 붙여 쓸 수 있는 권한 관리, 네트워크 관측, 작업 자동화 제품입니다.") -}}
+  (dict "id" "broadcom" "title" "그 밖의 Broadcom 제품" "text" "VCF에 붙여 쓸 수 있는 권한 관리, 네트워크 관측, 작업 자동화 제품입니다.")
+  (dict "id" "partner" "title" "함께 쓰는 다른 회사 제품" "text" "VCF와 VKS 환경에서 함께 쓰는, Broadcom이 아닌 회사의 제품입니다.") -}}
 {{- range $i, $f := $families -}}
   {{- $.AddPage (dict "kind" "section" "path" .id "title" .title "weight" (add $i 1) "description" .text "params" (dict "family" .id)
     "content" (dict "mediaType" "text/markdown" "value" .text)) -}}

@@ -10,9 +10,9 @@
   <div class="pgrid">
     <aside class="pcardx" aria-label="라이선스 요약">
       <p>{{ partial "status.html" $p.license_status }}</p>
-      <dl><div><dt>계산 단위</dt><dd>{{ $p.license_metric }}</dd></div>
+      <dl>{{ with $p.vendor }}<div><dt>만든 회사</dt><dd>{{ . }}</dd></div>{{ end }}<div><dt>계산 단위</dt><dd>{{ $p.license_metric }}</dd></div>
       {{ with $p.aliases }}<div><dt>다른 이름, 이전 이름</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
-      <div><dt>라이선스 원문</dt><dd>{{ with $p.spd }}{{ $s := index hugo.Data.sources . }}<a href="{{ $s.url }}" target="_blank" rel="noopener">{{ $s.title }}</a> ({{ $s.date }}){{ else }}공개된 SPD를 찾지 못함{{ end }}</dd></div>
+      <div><dt>라이선스 원문</dt><dd>{{ with $p.spd }}{{ $s := index hugo.Data.sources . }}<a href="{{ $s.url }}" target="_blank" rel="noopener">{{ $s.title }}</a>{{ with $s.date }} ({{ . }}){{ end }}{{ else }}공개된 SPD를 찾지 못함{{ end }}</dd></div>
       <div><dt>관련 글</dt><dd>{{ with $posts }}<a href="#posts">{{ len . }}편</a>{{ else }}아직 없음{{ end }}</dd></div>
       <div><dt>마지막 검증일</dt><dd>{{ time.Format "2006-01-02" $p.verified_at }}</dd></div></dl>
     </aside>
@@ -25,7 +25,7 @@
       {{ with $posts }}{{ partial "post-list.html" . }}{{ else }}<p>이 제품을 직접 구성해 쓴 글은 아직 없습니다.</p>{{ end }}
       <h2 id="sources">공식 문서와 라이선스 원문</h2>
       {{ partial "source-list.html" (union (cond (ne $p.spd "") (slice $p.spd) slice) $p.documentation) }}
-      <p class="note">{{ time.Format "2006년 1월 2일" $p.verified_at }}에 공개된 문서로 확인했습니다. 실제 계약 조건은 주문서와 계약할 때 적용되는 SPD를 따릅니다.</p>
+      <p class="note">{{ time.Format "2006년 1월 2일" $p.verified_at }}에 공개된 문서로 확인했습니다. 실제 계약 조건은 {{ with $p.vendor }}{{ . }}과 맺는 계약{{ else }}주문서와 계약할 때 적용되는 SPD{{ end }}를 따릅니다.</p>
     </div>
   </div>
 </main>
