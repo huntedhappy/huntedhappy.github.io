@@ -181,6 +181,7 @@
       icon: database
       description: Velero와 Kasten으로 하는 쿠버네티스 백업, MinIO
       products: [velero, kasten]
+      compare: [velero-kasten]
       tags: [Kasten, MinIO]
     - id: kubernetes-basics
       pic: kubernetes

@@ -62,7 +62,7 @@
       text: |-
         Velero는 볼륨 데이터를 암호화하지만 모든 백업에 정해진 같은 키를 씁니다. 공식 문서도 저장소에 들어갈 수 있는 사람은 누구나 백업을 풀 수 있다고 경고합니다. 저장소의 접근 권한과 저장소 자체의 암호화를 따로 챙겨야 합니다.
 
-        오브젝트 잠금처럼 백업을 지울 수 없게 하는 기능도 정식으로 지원하지 않습니다. AWS S3에서는 백업이 되기도 하지만, 백업을 지워도 예전 버전이 남아 용량이 계속 늘 수 있습니다. 이 기능이 꼭 필요하면 [Kasten](/products/partner/kasten/#vcf-backup)과 비교해 보세요.
+        오브젝트 잠금처럼 백업을 지울 수 없게 하는 기능도 정식으로 지원하지 않습니다. AWS S3에서는 백업이 되기도 하지만, 백업을 지워도 예전 버전이 남아 용량이 계속 늘 수 있습니다. 이 기능이 꼭 필요하면 [Kasten과 비교](/products/compare/velero-kasten/)해 보세요.
       sources: [velero-fsb, velero-limits]
   architecture:
     - ["보호할 클러스터", "앱과 Velero가 함께 실행됩니다. 노드마다 데이터를 옮기는 에이전트가 하나씩 있습니다."]
@@ -139,18 +139,8 @@
       text: |-
         VCF에도 VKS 클러스터를 백업하는 기능이 있습니다. VCF Automation의 클러스터 관리 화면에서 켜면 오픈소스인 [Velero](/products/partner/velero/)가 클러스터에 설치됩니다. 예약 백업, 네임스페이스만 골라 백업하기, 다른 클러스터로 복원, 백업 전후에 할 일 정하기는 둘 다 됩니다.
 
-        | 다른 점 | VCF 기본 백업(Velero) | Veeam Kasten |
-        |---|---|---|
-        | 비용 | VCF와 VCF Edge에 포함 | 워커 노드당 구독 |
-        | 쓸 수 있는 곳 | VCF Automation이 관리하는 VKS 클러스터 | VKS, OpenShift 등 지원하는 쿠버네티스 |
-        | 저장소 | AWS S3, S3 호환 저장소 | S3, Azure, Google Cloud, NFS, SMB, Veeam 저장소 |
-        | 볼륨 | 파일 시스템 백업이 기본. CSI 스냅샷도 선택 가능 | 스냅샷을 만든 뒤 내보내기 |
-        | 지울 수 없는 백업 | Velero가 지원하지 않음 | 1~90일 동안 보호 |
-
-        파일 시스템 백업은 실행 중인 볼륨을 그대로 읽습니다. 데이터베이스처럼 계속 바뀌는 앱이라면 CSI 스냅샷을 고르는 편이 안전합니다.
-
-        VCF를 쓰고 백업할 곳이 S3라면 기본 백업으로 먼저 시작해 볼 만합니다. VCF Automation이 없는 VVF에서는 VKS Add-on으로 Velero를 설치하면 되고, 이때도 Broadcom이 지원합니다. 여러 종류의 쿠버네티스를 한 화면에서 관리하거나, NFS에 저장하거나, 백업을 지울 수 없게 잠가야 한다면 Kasten을 검토할 이유가 있습니다.
-      sources: [vks-backup, vks-backup-csi, vks-addons-notes, velero-limits, kasten-protect, kasten-immutable]
+        VKS만 쓰고 백업할 곳이 S3라면 추가 비용이 없는 Velero로 먼저 시작해 볼 만합니다. 백업을 지울 수 없게 잠그거나, NFS에 저장하거나, 여러 종류의 쿠버네티스를 한 화면에서 관리해야 한다면 Kasten을 검토할 이유가 있습니다. 비용, 저장소, 지원 범위의 차이는 [Velero와 Kasten 비교](/products/compare/velero-kasten/)에 한 표로 정리했습니다.
+      sources: [vks-backup, kasten-protect, kasten-immutable, kasten-multicluster]
     - id: immutable
       name: 지울 수 없는 백업
       text: 오브젝트 잠금을 지원하는 AWS S3, S3 호환 저장소, Azure에서 쓸 수 있습니다. 보호 기간은 1일에서 90일 사이로 정합니다. 공격을 알아채고 복구를 시작하는 데 걸리는 시간보다 길게 잡아야 합니다. 보호 기간은 백업을 며칠 동안 남길지 정하는 보관 기간과 다른 값입니다.
