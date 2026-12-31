@@ -32,7 +32,6 @@ git: { name: Git, source: dashboard-icons }
 gitlab: { name: GitLab, source: dashboard-icons }
 jenkins: { name: Jenkins, source: dashboard-icons }
 minio: { name: MinIO, source: dashboard-icons }
-kasten: { name: Veeam Kasten, source: docs.kasten.io 아이콘 }
 nginx: { name: NGINX, source: dashboard-icons }
 ansible: { name: Ansible, source: dashboard-icons }
 salt: { name: Salt, source: dashboard-icons }

@@ -607,7 +607,7 @@ truesource-hub:
 
 # ── 다른 회사 제품 ──
 kasten:
-  icon: kasten
+  icon: archive-restore
   alt: 스냅샷은 원본과 함께 사라질 수 있습니다. 클러스터 밖에 내보낸 백업이 있으면 다른 클러스터에서 앱과 데이터를 다시 만듭니다.
   motion: kasten
   labels:
@@ -629,6 +629,6 @@ kasten/vks-volumes:
   rows:
     - - { t: vSphere, i: [[vcenter, vCenter], [disk, 볼륨과 스냅샷]] }
       - 블록 읽기
-      - { t: VKS 클러스터, me: true, i: [[pod, 앱 파드], [kasten, Kasten]] }
+      - { t: VKS 클러스터, me: true, i: [[pod, 앱 파드], [archive-restore, Kasten]] }
       - 내보내기
       - { t: 외부 저장소, i: [[vault, 백업]] }
