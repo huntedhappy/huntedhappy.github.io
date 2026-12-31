@@ -38,12 +38,80 @@
 
         두 방법 모두 S3나 S3 호환 저장소를 먼저 준비해야 합니다. 백업할 클러스터와 다른 장비에 두어야 함께 잃지 않습니다.
 
+        VCF CLI로 설치할 때는 저장소 정보를 `velero-data-values.yaml`에 적습니다. 저장소가 사설 인증서를 쓰면 `caCert`도 넣습니다.
+
+        ```yaml
+        backupStorageLocation:
+          bucket: velero-backup
+          config:
+            region: minio
+            s3ForcePathStyle: "true"
+            s3Url: https://s3.example.com
+          credential: |
+            [default]
+            aws_access_key_id=<ACCESS_KEY>
+            aws_secret_access_key=<SECRET_KEY>
+        ```
+
+        ```bash
+        # Supervisor에서 설치할 수 있는 버전을 봅니다.
+        vcf context use supervisor:my-namespace
+        vcf addon available list velero
+
+        # 위 결과의 ADDON-RELEASE-NAME을 넣어 설치합니다.
+        vcf addon install create velero \
+          --cluster-name my-cluster -n my-namespace \
+          --addon-release-name <ADDON-RELEASE-NAME> \
+          --values-config-file velero-data-values.yaml -y
+
+        # 클러스터에서 파드가 Running, 저장소가 Available인지 봅니다.
+        vcf context use my-cluster-ctx:my-cluster
+        kubectl -n velero get pod
+        kubectl -n velero get backupstoragelocation
+        ```
+
+        Broadcom 문서의 명령을 옮긴 것이고 직접 실행한 결과는 아닙니다. 문서의 예시는 1.18.1이라 버전을 그대로 베끼지 말고 목록에 나온 최신 버전을 씁니다.
+
         Supervisor의 Velero vSphere Operator로 설치하는 예전 방법은 문서에 지원 중단 예정(Deprecated)으로 적혀 있습니다.
-      sources: [vks-backup, vks-velero-methods, vks-addons-notes]
+      sources: [vks-velero-install, vks-velero-values, vks-backup, vks-velero-methods, vks-addons-notes]
+    - id: commands
+      name: 백업하고 되살리는 명령
+      text: |-
+        앱 이름이 `shop`인 네임스페이스를 예로 들었습니다. Velero 명령줄 도구는 Broadcom 지원 포털에서 클러스터의 Velero와 같은 버전을 받습니다.
+
+        ```bash
+        # 정의와 볼륨 데이터를 오브젝트 저장소에 백업합니다.
+        velero backup create shop-1 \
+          --include-namespaces shop \
+          --snapshot-move-data --wait
+
+        # 결과와 볼륨마다 옮긴 양을 봅니다.
+        velero backup describe shop-1 --details
+        kubectl -n velero get datauploads \
+          -l velero.io/backup-name=shop-1
+
+        # 6시간마다 백업합니다.
+        velero schedule create shop-6h \
+          --schedule="0 */6 * * *" \
+          --include-namespaces shop \
+          --snapshot-move-data
+
+        # 다른 네임스페이스로 되살려 봅니다.
+        velero restore create shop-test \
+          --from-backup shop-1 --wait \
+          --namespace-mappings shop:shop-test
+        ```
+
+        `--snapshot-move-data`를 빠뜨리지 않아야 합니다. 이 옵션이 없으면 볼륨 데이터는 스냅샷으로만 남고 오브젝트 저장소에는 정의만 올라갑니다. 스냅샷은 원본 볼륨과 같은 스토리지에 있어서 스토리지를 잃으면 함께 사라집니다. Broadcom 문서의 스냅샷 백업 예시에도 이 옵션이 없고, Add-on 설정에도 기본으로 켜는 항목이 없어 명령마다 붙입니다.
+
+        마지막 명령처럼 다른 이름으로 되살리면 운영 중인 앱을 건드리지 않고 백업이 쓸 만한지 확인할 수 있습니다. 되살린 앱이 운영 데이터베이스나 외부 서비스에 접속하지 않는지는 먼저 살펴야 합니다.
+
+        이 명령들도 공식 문서로 확인한 것이고 직접 실행한 결과는 아닙니다.
+      sources: [vks-velero-cli, vks-velero-use, velero-move-118, velero-csi, velero-restore, vks-velero-values]
     - id: volumes
       name: 볼륨을 백업하는 세 가지 방법
       text: |-
-        VKS 문서는 CSI 스냅샷을 권합니다. 읽는 곳이 달라서 결과도 달라집니다.
+        VKS 문서는 CSI 스냅샷을 권합니다. 읽는 곳이 달라서 결과도 달라집니다. CSI 스냅샷을 고를 때는 데이터를 저장소로 옮기는 [옵션](#commands)을 함께 켭니다.
 
         | 방법 | 읽는 곳 | 시점 일치 | 알맞은 볼륨 |
         |---|---|---|---|
@@ -64,6 +132,15 @@
 
         오브젝트 잠금처럼 백업을 지울 수 없게 하는 기능도 정식으로 지원하지 않습니다. AWS S3에서는 백업이 되기도 하지만, 백업을 지워도 예전 버전이 남아 용량이 계속 늘 수 있습니다. 이 기능이 꼭 필요하면 [Kasten과 비교](/products/compare/velero-kasten/)해 보세요.
       sources: [velero-fsb, velero-limits]
+    - id: security
+      name: 알려진 보안 문제와 버전
+      text: |-
+        2026년 12월 2일에 공개된 보안 권고(GHSA-cg37-w6fr-ccp4)는 오픈소스 1.18.4까지 해당합니다. 오브젝트 저장소에 쓸 수 있는 공격자가 조작한 백업을 넣어 두면, Velero가 클러스터의 다른 볼륨을 읽어 저장소로 내보낼 수 있습니다. 오픈소스는 1.18.5와 1.19.0에서 고쳤습니다.
+
+        VKS Add-on의 최신 버전은 2026년 11월 18일에 나온 1.18.4+vmware.2입니다. 이 수정이 들어 있는지는 릴리스 노트에 적혀 있지 않습니다. 새 Add-on이 나오거나 Broadcom에서 답을 받을 때까지는 저장소의 쓰기 권한을 Velero 계정에만 주고, 버킷을 다른 용도와 함께 쓰지 않는 편이 안전합니다.
+
+        1.18.3보다 낮은 버전에는 문제가 두 가지 더 있습니다. 조작한 백업에 적힌 명령이 파드에서 실행될 수 있고, 저장소를 여러 개 쓰면 인증 정보가 섞일 수 있습니다. 먼저 1.18.4로 올립니다.
+      sources: [velero-ghsa-pvb, velero-ghsa-hooks, velero-ghsa-store, velero-1185, vks-addons-notes]
   architecture:
     - ["보호할 클러스터", "앱과 Velero가 함께 실행됩니다. 노드마다 데이터를 옮기는 에이전트가 하나씩 있습니다."]
     - ["스토리지", "볼륨이 있는 곳. 스냅샷은 데이터를 옮기는 동안만 여기에 있습니다."]
@@ -72,7 +149,7 @@
   related_products:
     - [vks, "Velero가 Add-on으로 들어 있습니다."]
     - [vcf-automation, "여러 클러스터의 백업을 화면에서 예약하고 복원합니다."]
-    - [kasten, "따로 사는 백업 제품입니다. 지울 수 없는 백업과 여러 저장소가 필요할 때 비교합니다."]
+    - [kasten, "따로 사는 백업 제품입니다. 지울 수 없는 백업이나 여러 저장소가 필요할 때 비교합니다."]
     - [live-recovery, "가상 머신 단위로 지키고 되살립니다. Velero는 클러스터 안의 앱을 다룹니다."]
   license_status: included
   license_metric: VKS Add-on으로 포함
@@ -81,13 +158,13 @@
 
     오픈소스 Velero는 Apache 2.0 라이선스라 다른 쿠버네티스에서도 무료로 쓸 수 있습니다. 이때 Broadcom의 지원은 받지 않습니다. 백업을 둘 오브젝트 저장소의 비용은 어느 경우든 따로 듭니다.
   restrictions:
-    - VKS Add-on의 버전은 오픈소스보다 늦습니다. 2026년 8월 문서의 최신 Add-on은 1.18.1이고, 오픈소스는 11월에 1.19.0이 나왔습니다.
-    - Add-on 1.18.1은 쿠버네티스 1.33부터 1.36까지 검증했습니다.
+    - VKS Add-on의 버전은 오픈소스보다 늦습니다. 2026년 12월 기준 최신 Add-on은 1.18.4이고, 오픈소스는 11월에 1.18.5와 1.19.0이 나왔습니다.
+    - Add-on 1.18.4는 쿠버네티스 1.33부터 1.37까지 지원합니다.
     - 파일 시스템 백업은 실행 중인 파드에 연결된 볼륨만 읽습니다. hostPath 볼륨은 지원하지 않습니다.
     - 복원할 때 같은 이름의 리소스가 이미 있으면 건너뜁니다. 덮어쓰려면 옵션을 따로 켜야 합니다.
     - vSphere Pod는 Supervisor에 Velero Plugin for vSphere를 설치해야 백업할 수 있습니다. Supervisor 자체의 상태는 백업하지 않습니다.
   spd: vcf-spd
-  documentation: [velero-license, velero-how, velero-move, velero-fsb, velero-limits, velero-providers, velero-cncf, vks-backup, vks-backup-csi, vks-velero-methods, vks-velero-matrix, vks-addons-notes, vsphere-pod-velero]
+  documentation: [vks-velero-install, vks-velero-use, velero-ghsa-pvb, velero-license, velero-how, velero-move, velero-fsb, velero-limits, velero-providers, velero-cncf, vks-backup, vks-backup-csi, vks-velero-methods, vks-velero-matrix, vks-addons-notes, vsphere-pod-velero]
   verified_at: 2026-12-31
   aliases: [Heptio Ark]
   related_tags: []
