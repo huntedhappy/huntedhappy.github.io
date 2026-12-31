@@ -303,6 +303,18 @@ velero-move: { kind: docs, title: "CSI Snapshot Data Movement", date: "1.19", ur
 velero-move-118: { kind: docs, title: "CSI Snapshot Data Movement (1.18)", date: "1.18", url: "https://velero.io/docs/v1.18/csi-snapshot-data-movement/" }
 velero-csi: { kind: docs, title: "Container Storage Interface Snapshot Support", date: "1.18", url: "https://velero.io/docs/v1.18/csi/" }
 velero-restore: { kind: docs, title: "Restore Reference", date: "1.18", url: "https://velero.io/docs/v1.18/restore-reference/" }
+velero-dr: { kind: docs, title: "Disaster Recovery", date: "1.18", url: "https://velero.io/docs/v1.18/disaster-case/" }
+velero-migrate: { kind: docs, title: "Cluster Migration", date: "1.18", url: "https://velero.io/docs/v1.18/migration-case/" }
+velero-locations: { kind: docs, title: "Backup Storage Locations and Volume Snapshot Locations", date: "1.18", url: "https://velero.io/docs/v1.18/locations/" }
+velero-hooks: { kind: docs, title: "Backup Hooks", date: "1.18", url: "https://velero.io/docs/v1.18/backup-hooks/" }
+velero-debug: { kind: docs, title: "Troubleshooting", date: "1.18", url: "https://velero.io/docs/v1.18/troubleshooting/" }
+velero-debug-install: { kind: docs, title: "Debugging Installation Issues", date: "1.18", url: "https://velero.io/docs/v1.18/debugging-install/" }
+velero-debug-restore: { kind: docs, title: "Debugging Restores", date: "1.18", url: "https://velero.io/docs/v1.18/debugging-restores/" }
+velero-backup-118: { kind: docs, title: "Backup Reference", date: "1.18", url: "https://velero.io/docs/v1.18/backup-reference/" }
+velero-hooks-example: { kind: page, title: "Velero v1.18.4 example: nginx-app/with-pv.yaml", date: "", url: "https://github.com/velero-io/velero/blob/v1.18.4/examples/nginx-app/with-pv.yaml" }
+velero-restore-code: { kind: page, title: "Velero v1.18.4 source: restore_controller.go", date: "", url: "https://github.com/velero-io/velero/blob/v1.18.4/pkg/controller/restore_controller.go" }
+vks-velero-upgrade: { kind: docs, title: "Upgrade Velero from Version 1.17 to 1.18 on a VKS Cluster", date: "", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-consumption/latest/managing-vsphere-kuberenetes-service-clusters-and-workloads/backup-and-restore-workloads-using-the-velero-plugin-for-vsphere/velero-18/upgrade-velero-from-version-17-to-18-on-a-cluster(1).html" }
+vcf-cli-addon: { kind: docs, title: "VCF CLI Command Reference: addon", date: "2026-04-13", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-0/building-your-cloud-applications/getting-started-with-the-tools-for-building-applications/installing-and-using-vcf-cli-v9/command-reference2/addon.html" }
 velero-fsb: { kind: docs, title: "File System Backup", date: "1.19", url: "https://velero.io/docs/v1.19/file-system-backup/" }
 velero-limits: { kind: docs, title: "Backup Reference: Cannot support backup data immutability", date: "1.19", url: "https://velero.io/docs/v1.19/backup-reference/" }
 velero-providers: { kind: docs, title: "Velero Providers", date: "1.19", url: "https://velero.io/docs/v1.19/supported-providers/" }
