@@ -42,13 +42,26 @@ const LAY = {
     wide: { ...WIDE, ar: 1.8, cam: [0, 15.4, 21], look: [0, 0.62, -1.3], fov: 27.6, sx: 5.6, sw: 5.1, sd: 3.4, sez: 1.25, bays: 20, pod: 1.08, pods: [1.86, 0.62, -0.62], py: 1.4, kx: -1.9, ks: 0.8, stz: -5.5, std: 3.0, stw: 5.1, vol: [1.62, 0.78, 1.2], card: [0.72, 1.2], cards: [0.28, -0.63, -1.54], vz: -2.6, vw: 4.2, vd: 3.0, vh: 2.15, ob: 1.0, obs: 1.24, lap: 5.65 },
     tall: { ...TALL, ar: 0.62, cam: [0, 20.5, 22.5], look: [0, 0.55, -1.8], fov: 27.6, sx: 2.25, sw: 3.3, sd: 3.3, sez: 1.6, bays: 13, pod: 0.94, pods: [1.08, 0.06, -0.96], py: 1.4, kx: null, ks: 0.74, stz: -3.9, std: 2.8, stw: 3.3, vol: [1.0, 0.62, 1.15], card: [0.56, 1.15], cards: [-0.02, -0.66, -1.3], vz: -8.6, vw: 4.0, vd: 2.9, vh: 2.05, ob: 0.98, obs: 1.2, lap: 6.2, ls: 0.96 },
   },
+  // 노드 세 대짜리 클러스터 하나, 그 뒤의 스토리지, 클러스터 밖의 오브젝트 저장소
+  velero: {
+    wide: { ...WIDE, ar: 1.8, cam: [0, 15.6, 21], look: [-0.1, 0.55, -0.95], fov: 26.6, nx: [-6.3, -2.85, 0.6], sw: 3.2, sd: 3.3, sez: 1.6, bays: 13, py: 1.4, pod: [-0.62, -0.42, 1.14], ag: [0.86, 0.3, 0.62], stx: -2.85, stz: -5.1, stw: 7.0, std: 2.9, vols: [-2.0, 1.45], snx: 1.45, vol: [0.72, 1.15], card: [1.05, 1.15], bx: 5.6, bz: -4.3, bw: 4.9, bh: 1.6, bd: 3.5, doc: [-1.35, 1.25, 1.2], dat: [0.4, 1.6, 0.98], lx: 5.6, lap: 4.75, ls: 1.3, far: true },
+    tall: { ...TALL, ar: 0.6, cam: [0, 21, 22.5], look: [0, 0.4, -2.1], fov: 28.4, nx: [-2.68, 0, 2.68], sw: 2.45, sd: 3.2, sez: -5.45, bays: 9, py: 1.4, pod: [-0.42, -0.55, 0.98], ag: [0.72, 0.1, 0.5], stx: 0, stz: -10.2, stw: 6.2, std: 2.7, vols: [-1.95, 1.05], snx: 1.3, vol: [0.64, 1.1], card: [0.95, 1.1], bx: 0, bz: 1.6, bw: 6.0, bh: 1.2, bd: 3.1, doc: [-1.55, 1.3, 0.86], dat: [0.6, 1.95, 0.92], lx: 0, lap: 6.3, ls: 1.12, far: true },
+  },
 }
 
-// Velero는 같은 장비를 쓰되 자물쇠가 없고, 옮기는 동안만 있는 스냅샷 한 장을 둡니다.
-LAY.velero = { wide: { ...LAY.kasten.wide, card: [1.5, 1.2], cards: [-0.66] }, tall: { ...LAY.kasten.tall, card: [1.2, 1.15], cards: [-0.68] } }
+// 꺾이는 곳을 둥글게 만든 길. 점 사이를 고르게 두어야 선이 접히지 않습니다.
+const bend = (pts, r) => even(pts.flatMap((p, i) => {
+  if (!i || i === pts.length - 1) return [p]
+  const to = (q) => { const l = Math.hypot(...q.map((v, k) => v - p[k])), m = Math.min(r, l * 0.48) / l; return p.map((v, k) => v + (q[k] - v) * m) }, a = to(pts[i - 1]), b = to(pts[i + 1])
+  return [0, 0.2, 0.4, 0.6, 0.8, 1].map((u) => p.map((v, k) => (1 - u) ** 2 * a[k] + 2 * u * (1 - u) * v + u * u * b[k]))
+}))
+const even = (pts) => {
+  const v = pts.map((p) => new T.Vector3(...p)), path = new T.CurvePath()
+  for (let i = 1; i < v.length; i++) if (v[i].distanceTo(v[i - 1]) > 1e-3) path.add(new T.LineCurve3(v[i - 1], v[i]))
+  const n = Math.max(8, Math.round(path.getLength() / 0.3)); return Array.from({ length: n + 1 }, (_, i) => path.getPointAt(i / n).toArray())
+}
 
 const SCENES = {
-  velero: (o) => SCENES.kasten({ ...o, lock: () => {} }),
   vmotion({ L, wide, unit, laptop, cable, vm }) {
     for (const s of [-1, 1]) unit({ x: s * L.sx, w: L.sw, d: L.sd, bays: L.bays })
     unit({ z: L.st, w: L.stw, h: 1.45, d: 3.2, bays: 4, rows: 3 })
@@ -121,6 +134,34 @@ const SCENES = {
     lock(0, 0.66, L.vz + L.vd / 2 + 0.3, down)
     laptop(L.lap)
   },
+  velero({ L, wide, unit, laptop, cable, pod, vol, sheet, agent }) {
+    const f = L.sez + L.sd / 2, b = L.sez - L.sd / 2, q = L.stz + L.std / 2, top = 0.09 + L.bh + 0.3
+    L.nx.forEach((x, i) => {
+      const n = i + 1
+      unit({ x, z: L.sez, w: L.sw, d: L.sd, bays: L.bays })
+      // 앱 파드 둘과 Velero. 노드마다 작은 에이전트가 하나씩 있습니다.
+      if (i < 2) pod("p" + n, x + L.pod[0], L.py, L.sez + L.pod[1], L.pod[2]); else agent("v", x + L.pod[0], L.py - 0.1, L.sez + L.pod[1], L.pod[2])
+      agent("g" + n, x + L.ag[0], L.py - 0.2, L.sez + L.ag[1], L.ag[2])
+      const sx = L.stx + (i - 1) * L.stw * 0.3
+      cable("d" + n, [[sx, 0.5, q + 0.05], [sx, 0.18, q + 0.35], [sx + (x - sx) * 0.3, 0.07, q + 0.8], [x + (sx - x) * 0.2, 0.07, b - 0.8], [x, 0.18, b - 0.3], [x, 0.5, b + 0.05]])
+      // 노드에서 오브젝트 저장소로 가는 선. 앞으로 나와 나란히 갑니다.
+      const px = x + L.sw * 0.3, k = 2 - i
+      const g = f + 1.62 + k * 0.24, h = 2.72 + k * 0.24, z = L.bz + 0.95 - k * 0.32, y = [[px, 0.06, f - 0.4], [px, 0.07, f + 0.2]]
+      cable("e" + n, wide ? bend([...y, [px, 0.07, g], [h, 0.07, g], [h, 0.07, z], [L.bx - L.bw / 2 - 0.1, 0.3, z], [L.bx - L.bw / 2 + 0.05, 0.6, z]], 0.75)
+        : [...y, [px + (i - 1.35) * -0.35, 0.07, f + 0.9], [(i - 1) * 1.7 + 0.35, 0.12, L.bz - L.bd / 2 - 0.4], [(i - 1) * 1.7 + 0.35, 0.5, L.bz - L.bd / 2 + 0.05]])
+    })
+    unit({ x: L.stx, z: L.stz, w: L.stw, h: 1.2, d: L.std, bays: 4, rows: 3 })
+    L.vols.forEach((o, i) => { vol("d" + (i + 1), L.stx + o, 1.62, L.stz + 0.1, ...L.vol); sheet("s" + (i + 1), L.stx + o + L.snx, 1.62, L.stz + 0.15, ...L.card) })
+    // 오브젝트 저장소: 왼쪽에 앱의 정의, 오른쪽에 볼륨 데이터
+    unit({ x: L.bx, z: L.bz, w: L.bw, h: L.bh, d: L.bd, bays: 4, rows: 3 })
+    for (let i = 0; i < 3; i++) sheet("f" + (i + 1), L.bx + L.doc[0] + (i - 1) * 0.14, top, L.bz - 0.85 + i * 0.4, L.doc[1], L.doc[2], true)
+    L.dat.slice(0, 2).forEach((o, i) => pod("o" + (i + 1), L.bx + o, top, L.bz - 0.45, L.dat[2], true))
+    // 명령을 치는 노트북은 클러스터의 API에 연결됩니다.
+    laptop(L.lap, L.lx)
+    const s = L.ls
+    cable("u", bend(wide ? [[L.lx - 1.5 * s, 0.14, L.lap + 0.55], [3.42, 0.07, L.lap + 0.55], [3.42, 0.07, 2.3], [2.35, 0.3, 1.5], [L.nx[2] + L.sw / 2 - 0.05, 0.5, 1.5]]
+      : [[1.5 * s, 0.14, L.lap - 0.3], [3.62, 0.07, L.lap - 0.3], [3.62, 0.07, f + 0.2], [3.62, 0.06, f - 0.4]], wide ? 0.6 : 1.1))
+  },
 }
 
 const build = (scene, layout, theme, variant) => {
@@ -179,8 +220,8 @@ const build = (scene, layout, theme, variant) => {
       if ((i * 5 + r * 3) % 4) add(box(0.028, 0.022, 0.02, 0.006), green, x + 0.05, y + h * 0.16, d / 2 + 0.035, g)
     }
   }
-  const laptop = (z) => {
-    const g = new T.Group(); g.position.set(0, 0, z); g.scale.setScalar(L.ls || 1); S.add(g)
+  const laptop = (z, x = 0) => {
+    const g = new T.Group(); g.position.set(x, 0, z); g.scale.setScalar(L.ls || 1); S.add(g)
     const alu = M(dark ? "#8b939c" : "#c3c8ce", 1, 0.33), key = M("#1a1e23", 0.1, 0.6)
     add(box(3.1, 0.1, 2.05, 0.045), alu, 0, 0.07, 0, g)
     add(box(2.72, 0.012, 0.98, 0.005), black, 0, 0.122, -0.33, g)
@@ -234,13 +275,15 @@ const build = (scene, layout, theme, variant) => {
   }
   // 컨테이너: 유리 큐브. 볼륨: 유리 원판 세 장. 둘 다 on 사진에만 있습니다.
   const tint = (c, far) => M("#ffffff", 0, 0.035, { transmission: 1, ior: 1.16, thickness: 0.3, attenuationColor: c, attenuationDistance: dark ? far * 1.4 : far })
-  const clear = tint("#86b6ff", 2.6), sealed = tint("#5fd69a", 2.2)
+  const clear = tint("#86b6ff", 2.6), sealed = tint("#5fd69a", 2.2), clearSheet = tint("#5f9dff", 0.3), sealedSheet = tint("#3fc987", 0.34)
   const pod = (name, x, y, z, s, safe) => { A.vm[name] = [x, y + s / 2, z, s, s, s, 2]; if (on) add(new RoundedBoxGeometry(s, s, s, 6, s * 0.13), safe ? sealed : clear, x, y + s / 2, z) }
   const vol = (name, x, y, z, r, h) => {
     A.vm[name] = [x, y + h / 2, z, r * 2, h, r * 2, 1]
     const t = h * 0.27, e = 0.05, p = [[0, 0], [r - e, 0], [r - e * 0.3, e * 0.3], [r, e], [r, t - e], [r - e * 0.3, t - e * 0.3], [r - e, t], [0, t]].map((q) => new T.Vector2(...q))
     if (on) for (let i = 0; i < 3; i++) add(new T.LatheGeometry(p, 72), clear, x, y + (h - t) * (i / 2), z)
   }
+  // 색이 있는 유리판: 스냅샷(파랑)과 저장소의 문서(초록)
+  const sheet = (name, x, y, z, w, h, safe) => { A.vm[name] = [x, y + h / 2, z, w, h, 0]; if (on) add(new RoundedBoxGeometry(w, h, 0.11, 4, 0.05), safe ? sealedSheet : clearSheet, x, y + h / 2, z) }
   // 클러스터 안에서 실행되는 백업 프로그램: 초록 큐브
   const agent = (name, x, y, z, s, dead) => {
     A.vm[name] = [x, y + s / 2, z, s, s, s, 2]
@@ -259,10 +302,10 @@ const build = (scene, layout, theme, variant) => {
     add(box(0.34, 0.1, 0.34, 0.03), steel, x, y + 0.56, z - 0.14)
     A.lock = [x, y, z]
   }
-  SCENES[scene]({ L, wide, unit, ports, laptop, cable, vm, gate, snap, room, pod, vol, agent, lock, down })
+  SCENES[scene]({ L, wide, unit, ports, laptop, cable, vm, gate, snap, room, pod, vol, sheet, agent, lock, down })
 
-  const area = (c, i, w, h, p) => { const l = new T.RectAreaLight(c, i, w, h); l.position.set(...p); l.lookAt(0, 0, 0); S.add(l) }
-  if (dark) { area("#dfeaff", 5.5, 22, 8, [0, 14, -10]); area("#cfe0ff", 3.6, 6, 12, [-17, 8, 6]); area("#ffffff", 3.2, 18, 7, [6, 15, 13]) }
+  const area = (c, i, w, h, p, to = [0, 0, 0]) => { const l = new T.RectAreaLight(c, i, w, h); l.position.set(...p); l.lookAt(...to); S.add(l) }
+  if (dark) { area("#dfeaff", 5.5, 22, 8, [0, 14, -10]); area("#cfe0ff", 3.6, 6, 12, [-17, 8, 6]); area("#ffffff", 3.2, 18, 7, [6, 15, 13]); if (L.far) area("#dfeaff", 4.5, 16, 6, [0, 11, -19], [0, 0, -8]) }
   else { area("#ffffff", 4.2, 22, 9, [0, 15, -9]); area("#fff6ea", 2.4, 7, 12, [-18, 9, 7]); area("#ffffff", 1.6, 14, 7, [10, 15, 12]) }
   const env = new GradientEquirectTexture()
   env.topColor.set(dark ? "#2a3440" : "#ffffff"); env.bottomColor.set(dark ? "#07090c" : "#cfd6dd"); env.exponent = 1.6; env.update()

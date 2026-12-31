@@ -183,6 +183,8 @@ function kit(stage) {
     draw({
       at,
       say: (s, u, v, k = "", w = 600, right) => { const p = at(u, v); g.globalAlpha = 1; g.textAlign = right ? "right" : "left"; g.font = font(px, w); g.fillStyle = tone[k]; g.fillText(s, p[0], p[1]) },
+      // 터미널 글자. 좁은 화면에서도 20자가 한 줄에 들어갑니다.
+      type: (s, u, v, k = "") => { const p = at(u, v), q = Math.min(px, ((at(1, v)[0] - at(0, v)[0]) * 0.9) / 12.2); g.globalAlpha = 1; g.textAlign = "left"; g.font = `600 ${q}px ui-monospace, Consolas, Menlo, monospace`; g.fillStyle = tone[k]; g.fillText(s, p[0], p[1]) },
       bar: (u, v0, v1, k = "blue", a = 1, w = 0.045) => { const p = at(u, v0), q = at(u, v1); g.globalAlpha = a; g.lineCap = "round"; g.lineWidth = Math.max(1.5, K.unit * w); g.strokeStyle = k === "blue" ? "#58a9ff" : tone[k]; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke() },
       block: (u0, v0, u1, v1, color) => { g.globalAlpha = 1; g.fillStyle = color; g.beginPath(); [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].forEach(([u, v], i) => { const q = at(u, v); g[i ? "lineTo" : "moveTo"](q[0], q[1]) }); g.fill() },
     })
