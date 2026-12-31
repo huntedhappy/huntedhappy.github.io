@@ -10,7 +10,7 @@
   <div class="pgrid">
     <aside class="pcardx" aria-label="라이선스 요약">
       <p>{{ partial "status.html" $p.license_status }}</p>
-      <dl>{{ with $p.vendor }}<div><dt>만든 회사</dt><dd>{{ . }}</dd></div>{{ end }}<div><dt>계산 단위</dt><dd>{{ $p.license_metric }}</dd></div>
+      <dl>{{ with $p.vendor }}<div><dt>만든 회사</dt><dd>{{ . }}</dd></div>{{ end }}{{ with $p.project }}<div><dt>프로젝트</dt><dd>{{ . }}</dd></div>{{ end }}<div><dt>계산 단위</dt><dd>{{ $p.license_metric }}</dd></div>
       {{ with $p.aliases }}<div><dt>다른 이름, 이전 이름</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
       <div><dt>라이선스 원문</dt><dd>{{ with $p.spd }}{{ $s := index hugo.Data.sources . }}<a href="{{ $s.url }}" target="_blank" rel="noopener">{{ $s.title }}</a>{{ with $s.date }} ({{ . }}){{ end }}{{ else }}공개된 SPD를 찾지 못함{{ end }}</dd></div>
       <div><dt>관련 글</dt><dd>{{ with $posts }}<a href="#posts">{{ len . }}편</a>{{ else }}아직 없음{{ end }}</dd></div>

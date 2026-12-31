@@ -4,6 +4,8 @@ const clamp = (v) => Math.max(0, Math.min(1, v))
 const smooth = (v) => { v = clamp(v); return v * v * (3 - 2 * v) }
 const ramp = (t, from, to) => smooth((t - from) / (to - from))
 const mix = (a, b, u) => a + (b - a) * u
+// a초부터 b초까지 천천히 깜빡입니다.
+const beat = (t, a, b) => (t > a && t < b ? 0.55 + 0.45 * Math.sin((t - a) * 5) : 0) * ramp(t, a, a + 0.3) * (1 - ramp(t, b - 0.3, b))
 // 항상 같은 모양이 나오는 난수
 const rnd = (i) => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x) }
 
@@ -116,6 +118,17 @@ function kit(stage) {
       if (u > 0 && u < 1.06) for (let k = 0; k < 4; k++) { const v = smooth(u - k * 0.022); if (v > 0 && v < 1) K.dot(kind, K.arc(A, B, a, b, lift, v), size * (dark ? 0.9 : 1.15) * (1 - k * 0.14), (dark ? 0.5 : 0.95) - k * (dark ? 0.13 : 0.26)) }
     }
     return (p) => ramp(t, start + p.order * span + trip - 0.1, start + p.order * span + trip + 0.25)
+  }
+  // 한 자리에서 다른 자리로 가는 작은 신호
+  K.signal = (A, B, t, start, back) => {
+    const u = (t - start) / 0.7
+    if (u > 0 && u < 1.1) for (let k = 0; k < 7; k++) { const v = smooth(u - k * 0.03); if (v > 0 && v < 1) K.dot("green", K.arc(A, B, { dy: A.h / 2 }, { dy: B.h / 2 }, 0.55, back ? 1 - v : v), K.unit * 0.16 * (1 - k * 0.1), 1 - k * 0.13) }
+  }
+  // 큐브 둘레의 초록 빛
+  K.aura = (name, a) => {
+    if (a < 0.01) return
+    const [x, y, z, w] = G.vm[name], p = K.project([x, y, z]), r = K.unit * w * 1.05, f = g.createRadialGradient(p[0], p[1], r * 0.45, p[0], p[1], r * 1.5)
+    f.addColorStop(0, K.color.green + "90"); f.addColorStop(1, K.color.green + "00"); g.globalAlpha = a; g.fillStyle = f; g.fillRect(p[0] - r * 1.5, p[1] - r * 1.5, r * 3, r * 3)
   }
   // 빈 호 한 가닥
   K.trail = (A, B, lift, a) => {

@@ -12,17 +12,6 @@ start("kasten", {
       if (K.wide) { K.above("ka", "ka", -5); K.above("kb", "kb", -5) } else { K.onLid("ka", "ka", 0, -5); K.onLid("kb", "kb", 2, -5) }
       K.below("ha", 0, 6, K.wide ? -0.7 : -0.45); K.below("hb", 2, 6, K.wide ? 0.7 : 0.45)
     }
-    // Kasten 큐브에서 나가는 작은 신호
-    const signal = (from, to, t, start, back) => {
-      const u = (t - start) / 0.7
-      if (u > 0 && u < 1.1) for (let k = 0; k < 7; k++) { const v = smooth(u - k * 0.03); if (v > 0 && v < 1) K.dot("green", K.arc(from, to, { dy: from.h / 2 }, { dy: to.h / 2 }, 0.55, back ? 1 - v : v), K.unit * 0.16 * (1 - k * 0.1), 1 - k * 0.13) }
-    }
-    const halo = (name, a) => { // 큐브 둘레의 초록 테두리
-      if (a < 0.01) return
-      const [x, y, z, w] = K.G.vm[name], p = K.project([x, y, z]), g = K.g, r = K.unit * w * 1.05, f = g.createRadialGradient(p[0], p[1], r * 0.45, p[0], p[1], r * 1.5)
-      f.addColorStop(0, K.color.green + "90"); f.addColorStop(1, K.color.green + "00"); g.globalAlpha = a; g.fillStyle = f; g.fillRect(p[0] - r * 1.5, p[1] - r * 1.5, r * 3, r * 3)
-    }
-    const beat = (t, a, b) => (t > a && t < b ? 0.55 + 0.45 * Math.sin((t - a) * 5) : 0) * ramp(t, a, a + 0.3) * (1 - ramp(t, b - 0.3, b))
     const frame = (t) => {
       const down = ramp(t, HIT, HIT + 1.1), lost = ramp(t, HIT + 0.9, HIT + 2.6), live = ramp(t, LIVE - 0.4, LIVE + 0.4), c = K.cloud, ka = c("ka"), kb = c("kb"), va = c("va"), vb = c("vb")
       const sent = SEND.filter((s) => t > s + GO + 1.7).length, taken = TAKE.filter((s) => t > s + 0.9).length
@@ -34,14 +23,14 @@ start("kasten", {
       K.glow(4, "green", 0.45 * ramp(t, LOCK, LOCK + 0.8))
       K.wire("ua", "blue", 0.45 * (1 - down)); K.wire("da", "blue", 0.55 * (1 - down)); K.wire("ea", "blue", (0.15 + 0.5 * ramp(t, SEND[0] - 0.4, SEND[0])) * (1 - down))
       K.wire("ub", "blue", 0.15 + 0.4 * ramp(t, PULL - 0.5, PULL)); K.wire("db", "blue", 0.12 + 0.45 * ramp(t, VOL - 0.4, VOL)); K.wire("eb", "blue", 0.12 + 0.5 * ramp(t, PULL, PULL + 0.4))
-      halo("ka", beat(t, 0.4, 4.8) + beat(t, 6, 10.4) + beat(t, 11.2, 17.6)); halo("kb", beat(t, PULL - 0.3, LIVE))
+      K.aura("ka", beat(t, 0.4, 4.8) + beat(t, 6, 10.4) + beat(t, 11.2, 17.6)); K.aura("kb", beat(t, PULL - 0.3, LIVE))
 
       // 운영 클러스터: 찾은 것은 잠깐 초록으로 바뀝니다.
       const found = (i) => t > FIND[i] + 0.6 && t < 4.9
       const bad = (p, w) => clamp((ramp(t, HIT, HIT + 1.3) * 1.5 - (p.dx / w + 0.5)) * 4) > rnd(p.id + 5)
       const own = (name, i) => { if (lost < 1) K.vm(name, t, { a: 1 - lost, kind: (p) => (bad(p, K.G.vm[name][3]) ? "hot" : found(i) ? "green" : "blue") }) }
       A.pod.forEach(own); own("va", 3)
-      A.pod.forEach((n, i) => { signal(ka, c(n), t, FIND[i]); signal(ka, c(n), t, 4.2 + i * 0.12, true) }); K.pulse("da", "green", (t - FIND[3] + 0.5) / 0.9)
+      A.pod.forEach((n, i) => { K.signal(ka, c(n), t, FIND[i]); K.signal(ka, c(n), t, 4.2 + i * 0.12, true) }); K.pulse("da", "green", (t - FIND[3] + 0.5) / 0.9)
 
       // 스냅샷 세 시점
       TAKE.forEach((s, i) => {

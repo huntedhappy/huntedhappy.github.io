@@ -44,7 +44,11 @@ const LAY = {
   },
 }
 
+// Velero는 같은 장비를 쓰되 자물쇠가 없고, 옮기는 동안만 있는 스냅샷 한 장을 둡니다.
+LAY.velero = { wide: { ...LAY.kasten.wide, card: [1.5, 1.2], cards: [-0.66] }, tall: { ...LAY.kasten.tall, card: [1.2, 1.15], cards: [-0.68] } }
+
 const SCENES = {
+  velero: (o) => SCENES.kasten({ ...o, lock: () => {} }),
   vmotion({ L, wide, unit, laptop, cable, vm }) {
     for (const s of [-1, 1]) unit({ x: s * L.sx, w: L.sw, d: L.sd, bays: L.bays })
     unit({ z: L.st, w: L.stw, h: 1.45, d: 3.2, bays: 4, rows: 3 })

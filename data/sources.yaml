@@ -296,3 +296,16 @@ kasten-vks: { kind: blog, title: "Veeam Kasten on VMware vSphere Kubernetes Serv
 kasten-trial: { kind: page, title: "What's New in Veeam Kasten: Packaging Options", date: "2026-11-25", url: "https://www.veeam.com/environments/containers/kubernetes-backup/latest-release" }
 vks-backup: { kind: docs, title: "Backing Up and Restoring VKS Clusters with VKS Cluster Management", date: "2026-12-18", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-0/organization-management/managing-vks-clusters-with-vks-cluster-management/backup-and-restore-of-vks-clusters.html" }
 vks-backup-csi: { kind: docs, title: "Backing Up and Restoring VKS Cluster Workloads", date: "2026-11-25", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-consumption/latest/managing-vsphere-kuberenetes-service-clusters-and-workloads/backup-and-restore-workloads-using-the-velero-plugin-for-vsphere.html" }
+
+# Velero
+velero-how: { kind: docs, title: "How Velero Works", date: "1.19", url: "https://velero.io/docs/v1.19/how-velero-works/" }
+velero-move: { kind: docs, title: "CSI Snapshot Data Movement", date: "1.19", url: "https://velero.io/docs/v1.19/csi-snapshot-data-movement/" }
+velero-fsb: { kind: docs, title: "File System Backup", date: "1.19", url: "https://velero.io/docs/v1.19/file-system-backup/" }
+velero-limits: { kind: docs, title: "Backup Reference: Cannot support backup data immutability", date: "1.19", url: "https://velero.io/docs/v1.19/backup-reference/" }
+velero-providers: { kind: docs, title: "Velero Providers", date: "1.19", url: "https://velero.io/docs/v1.19/supported-providers/" }
+velero-license: { kind: page, title: "Velero License: Apache License 2.0", date: "", url: "https://github.com/velero-io/velero/blob/main/LICENSE" }
+velero-cncf: { kind: blog, title: "Velero Joins the CNCF Sandbox", date: "2026-07-30", url: "https://velero.io/blog/velero-joins-cncf-sandbox/" }
+vks-velero-matrix: { kind: docs, title: "Version Matrix for Velero", date: "2026-11-25", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-consumption/latest/managing-vsphere-kuberenetes-service-clusters-and-workloads/backup-and-restore-workloads-using-the-velero-plugin-for-vsphere/version-matrix-for-velero.html" }
+vks-velero-methods: { kind: docs, title: "Methods for Installing Velero on VKS Clusters", date: "2026-10-06", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vsphere-supervisor-services-and-standalone-components/latest/managing-vsphere-kuberenetes-service-clusters-and-workloads/backup-and-restore-workloads-using-the-velero-plugin-for-vsphere/methods-for-installaing-velero.html" }
+vks-addons-notes: { kind: docs, title: "VKS Add-ons Release Notes", date: "2026-08-28", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/release-notes/vks-addons-release-notes.html" }
+vsphere-pod-velero: { kind: docs, title: "Backup and Restore vSphere Pods Using the Velero Plugin for vSphere", date: "2026-06-01", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-0/vsphere-supervisor-installation-and-configuration/backing-up-and-restoring-vsphere-supervisor/backup-and-restore-vsphere-pods-using-the-velero-plugin-for-vsphere.html" }

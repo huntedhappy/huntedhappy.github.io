@@ -179,8 +179,8 @@
       pic: archive-restore
       name: 백업과 스토리지
       icon: database
-      description: 쿠버네티스 앱 백업과 MinIO
-      products: [kasten]
+      description: Velero와 Kasten으로 하는 쿠버네티스 백업, MinIO
+      products: [velero, kasten]
       tags: [Kasten, MinIO]
     - id: kubernetes-basics
       pic: kubernetes
