@@ -76,8 +76,8 @@ function kit(stage) {
     if (clouds[name]) return clouds[name]
     const [x, y, z, w, h, d, round] = G.vm[name], gap = K.wide ? 0.232 : 0.272, n = (len) => Math.max(3, Math.round((len - 0.3) / gap) + 1), at = (i, c, len) => (i / (c - 1) - 0.5) * (len - 0.3)
     const pts = [], nx = n(w), push = (dx, dy, dz, l) => { const id = pts.length; pts.push({ id, l, dx, dy, dz, order: (l + 0.75 * rnd(id) + 0.2) / 5, p: K.project([x + dx, y + dy, z + dz]) }) }
-    // 볼륨은 둥근 원판 세 장입니다.
-    if (round) { for (let l = 0; l < 5; l += 2) for (let j = 0, nz = n(d); j < nz; j++) for (let i = 0; i < nx; i++) if (Math.hypot(at(i, nx, w), at(j, nz, d)) < w * 0.45) push(at(i, nx, w), (l / 4 - 0.5) * h * 0.73, at(j, nz, d), l) }
+    // 볼륨은 둥근 원판 세 장(1), 작은 큐브는 점 세 겹(2)입니다.
+    if (round) { for (let l = 0; l < 5; l += 2) for (let j = 0, nz = n(d); j < nz; j++) for (let i = 0; i < nx; i++) if (round > 1 || Math.hypot(at(i, nx, w), at(j, nz, d)) < w * 0.45) push(at(i, nx, w), (l / 4 - 0.5) * h * 0.73, at(j, nz, d), l) }
     else if (d) for (let l = 0; l < 5; l++) for (let j = 0, nz = n(d); j < nz; j++) for (let i = 0; i < nx; i++) push(at(i, nx, w), -h / 2 + (h * l) / 4 + 0.05, at(j, nz, d), l)
     else for (let j = 0, ny = n(h); j < ny; j++) for (let i = 0; i < nx; i++) push(at(i, nx, w), at(j, ny, h), 0.05, (j / ny) * 5)
     return (clouds[name] = Object.assign(pts, { c: [x, y, z], h, name }))
